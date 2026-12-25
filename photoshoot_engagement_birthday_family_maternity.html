@@ -1,0 +1,513 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photoshoot — Visualize Photography</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A3B28',
+        'on-primary': '#FFFFFF',
+        'accent': '#7A734E',
+        'on-accent': '#FFFFFF',
+        'forest-shadow': '#0D130E',
+        'on-forest-shadow': '#FFFFFF',
+        'soft-mist': '#EAEAEA',
+        'on-soft-mist': '#1F2420',
+        'outline-subtle': '#C2C8C0',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F2420',
+        'light-surface-container': '#EAEAEA',
+        'light-on-surface-variant': '#424842',
+        'light-outline': '#C2C8C0',
+        'dark-surface': '#0D130E',
+        'dark-on-surface': '#E5E7E4',
+        'dark-surface-container': '#171D18',
+        'dark-on-surface-variant': '#C2C8C0',
+        'dark-outline': '#5A6059',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '0.2em', fontWeight: '300' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0.18em', fontWeight: '300' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0.18em', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0.15em', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.12em', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.16em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '700ms',
+        'image-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-hover': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Slim Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-dark-surface border-b border-dark-outline/40">
+    <nav class="max-w-[1140px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md" aria-label="Primary Navigation">
+      <a href="index.html#home" class="flex items-center gap-gutter-sm text-on-forest-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+        <svg class="w-7 h-7 text-on-forest-shadow shrink-0" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 52C32 52 8 36.5 8 19.5C8 11.5 14.2 6 21.5 6C26.4 6 30.2 8.7 32 12.6C33.8 8.7 37.6 6 42.5 6C49.8 6 56 11.5 56 19.5C56 36.5 32 52 32 52Z" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M21 15C24.5 18.5 29.5 25 32 31C34.5 25 39.5 18.5 43 15" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-headline text-label-sm uppercase text-on-forest-shadow">VISUALIZE</span>
+          <span class="font-title italic text-label-sm text-dark-on-surface-variant tracking-normal">Photography</span>
+        </div>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-gutter-xl">
+        <li><a href="index.html#home" class="font-body text-label-lg text-dark-on-surface hover:text-accent transition-colors duration-state-change">Home</a></li>
+        <li><a href="#pricelist" class="font-body text-label-lg text-on-forest-shadow underline underline-offset-4 decoration-accent transition-colors duration-state-change">Services</a></li>
+        <li><a href="#photoshoot-gallery" class="font-body text-label-lg text-dark-on-surface hover:text-accent transition-colors duration-state-change">Gallery</a></li>
+        <li><a href="#booking-cta" class="font-body text-label-lg text-dark-on-surface hover:text-accent transition-colors duration-state-change">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#booking-cta" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full border border-on-forest-shadow/60 text-on-forest-shadow px-5 py-2 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-on-forest-shadow hover:text-forest-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span data-design-text-token="label-lg">Book Now</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-dark-outline text-on-forest-shadow">
+          <span class="material-symbols-outlined text-body-lg">menu</span>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" hidden class="md:hidden bg-dark-surface border-t border-dark-outline/40 px-page-margin py-gutter-md">
+      <ul class="flex flex-col gap-gutter-md">
+        <li><a href="index.html#home" class="block font-body text-body-md text-dark-on-surface">Home</a></li>
+        <li><a href="#pricelist" class="block font-body text-body-md text-on-forest-shadow">Services</a></li>
+        <li><a href="#photoshoot-gallery" class="block font-body text-body-md text-dark-on-surface">Gallery</a></li>
+        <li><a href="#booking-cta" class="block font-body text-body-md text-dark-on-surface">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Breadcrumb + Editorial Hero Section -->
+    <section class="relative bg-dark-surface text-on-forest-shadow overflow-hidden">
+      <div class="absolute inset-0 overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwVhzvH1T3swZw5AK2hKrd6VvpGDvgjqbwhYJ7zgZjqIK2m6nlXsVO9uv4EWUWZ358G7vMmu5MRB9yGNIFlU3qzpeCtK9yfwA2J6FgOOi9ZSMq4M6GT3tMeN9yvVVk5sbi7pBPLsVNHGl4OVlrzXgm41v4jW88kgYxp4JGa8BcVjX0fgq0p0LAxoX-rp3_B2iBYyRqBxF9dHrgsC9BKLUU_cGTD696u71EwMK6U-a3ll3xQ_GNA_QYjskzI-8GwdMQ21U" alt="Soft editorial portrait banner in botanical conservatory" class="w-full h-full object-cover object-center opacity-45">
+        <div class="absolute inset-0 bg-gradient-to-b from-dark-surface/80 via-dark-surface/55 to-dark-surface"></div>
+      </div>
+
+      <div class="relative z-10 max-w-[1140px] mx-auto px-page-margin pt-6 pb-20 md:pt-8 md:pb-28">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="mb-10 md:mb-14">
+          <ol class="flex items-center gap-gutter-xs font-body text-label-lg text-dark-on-surface-variant">
+            <li><a href="index.html#home" class="hover:text-on-forest-shadow transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="index.html#services" class="hover:text-on-forest-shadow transition-colors">Services</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-on-forest-shadow" aria-current="page">Photoshoot</li>
+          </ol>
+        </nav>
+
+        <!-- Hero Content -->
+        <div class="flex flex-col items-center text-center gap-gutter-md">
+          <span class="font-title italic text-headline-md text-dark-on-surface">Milestone Sessions</span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-forest-shadow text-balance">PHOTOSHOOT</h1>
+          <p class="font-body text-body-md md:text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+            Little moments, big memories — Engagement, Birthday, Family &amp; Maternity
+          </p>
+          <div class="pt-gutter-xs">
+            <a href="#pricelist" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full border border-on-forest-shadow/60 text-on-forest-shadow px-7 py-2.5 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-on-forest-shadow hover:text-forest-shadow">
+              <span data-design-text-token="label-lg">View Packages</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Curved Wave Divider -->
+      <div class="relative z-10 w-full leading-none overflow-hidden">
+        <svg class="w-full h-12 md:h-16 text-light-surface block" viewBox="0 0 1440 80" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+          <path d="M0,32 C320,84 640,0 960,42 C1180,70 1320,56 1440,28 L1440,80 L0,80 Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Pricelist Overview -->
+    <section id="pricelist" class="py-12 md:py-section bg-light-surface">
+      <div class="max-w-[1140px] mx-auto px-page-margin">
+        <header class="reveal-on-scroll flex flex-col items-center text-center gap-gutter-sm mb-10">
+          <span data-design-text-token="label-sm" class="inline-flex items-center rounded-full border border-light-outline px-4 py-1 font-label text-label-sm uppercase text-accent">PHOTOGRAPHY PACKAGE</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface text-balance">PHOTOSHOOT PACKAGES</h2>
+          <p class="font-title italic text-headline-md text-light-on-surface-variant">Engagement, Birthday, Family &amp; Maternity</p>
+        </header>
+
+        <div class="reveal-on-scroll grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch max-w-4xl mx-auto">
+          <!-- Package 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-light-outline bg-light-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline/60 pb-gutter-md">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Package 1</h3>
+                <span data-design-text-token="label-lg" class="inline-flex items-center rounded-full border border-primary text-primary px-4 py-1 font-body text-label-lg tabular-nums">Rp 800.000</span>
+              </header>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>1 Photographer</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Unlimited Photo</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Free editing</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Softcopy all photo</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Kirim via Google Drive</span></li>
+              </ul>
+            </div>
+            <footer>
+              <a href="https://wa.me/6285798733941?text=Halo%20Visualize%20Photography,%20saya%20tertarik%20booking%20Photoshoot%20Package%201%20(Rp%20800.000)." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center rounded-full border border-primary text-primary bg-light-surface px-6 py-2.5 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-primary hover:text-on-primary">Book Now</a>
+            </footer>
+          </article>
+
+          <!-- Package 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-primary bg-light-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline/60 pb-gutter-md">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Package 2</h3>
+                <span data-design-text-token="label-lg" class="inline-flex items-center rounded-full bg-primary/10 text-primary px-4 py-1 font-body text-label-lg tabular-nums">Rp 1.000.000</span>
+              </header>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>1 Photographer</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Unlimited Photo</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Free editing</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Softcopy all photo</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Kirim via Google Drive</span></li>
+              </ul>
+            </div>
+            <footer>
+              <a href="https://wa.me/6285798733941?text=Halo%20Visualize%20Photography,%20saya%20tertarik%20booking%20Photoshoot%20Package%202%20(Rp%201.000.000)." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-2.5 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-accent">Book Now</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Quick-Filter Pills + Curated Masonry Gallery -->
+    <section id="photoshoot-gallery" class="py-12 md:py-section bg-soft-mist/50">
+      <div class="max-w-[1140px] mx-auto px-page-margin">
+        <header class="reveal-on-scroll flex flex-col items-center text-center gap-gutter-sm mb-8">
+          <span class="font-label text-label-sm uppercase text-accent">Curated Stories</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface text-balance">PORTFOLIO GALLERY</h2>
+          <p class="font-title italic text-headline-md text-light-on-surface-variant">Moments worth keeping forever</p>
+        </header>
+
+        <!-- Category Quick-Filter Pills -->
+        <div role="tablist" aria-label="Photoshoot categories" class="flex flex-wrap items-center justify-center gap-gutter-sm mb-10">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="ps-filter-btn rounded-full bg-primary text-on-primary px-5 py-2 font-body text-label-lg transition-colors duration-state-change">All</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="engagement" class="ps-filter-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-5 py-2 font-body text-label-lg transition-colors duration-state-change hover:border-accent">Engagement</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="maternity" class="ps-filter-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-5 py-2 font-body text-label-lg transition-colors duration-state-change hover:border-accent">Maternity</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="family" class="ps-filter-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-5 py-2 font-body text-label-lg transition-colors duration-state-change hover:border-accent">Family</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="birthday" class="ps-filter-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-5 py-2 font-body text-label-lg transition-colors duration-state-change hover:border-accent">Birthday</button>
+        </div>
+
+        <!-- Masonry-Balanced Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+          <figure data-category="engagement" class="ps-gallery-item reveal-on-scroll group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Engagement Lamaran photo">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOmNg-i11GtAcDSZtYZUtOi6TZu-NEaWXw-yXklY3-faiMswr-uXM433hOCJWuEkN10nu3_sUMYp-wGkNDYkoL6tCg3XndUGL3s4kdvE5LVwl1hxPQj86XAu05KZsI49BlXdYg8w2LBQ-RPICkbQ1WBuugQXbVdLi5ryvFag4H2FwelZ56zmyWk87HgLFycO0ofYcLNUI1pYI0yruHZ45G4PDYsVlmQj90zSU52tMCxh8PbK0F-3OV4tXczheJDQpBfO2s4-M" alt="Indonesian engagement Lamaran couple portrait" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Lamaran Session</span>
+              <span class="font-label text-label-sm uppercase text-accent">Engagement</span>
+            </figcaption>
+          </figure>
+
+          <figure data-category="maternity" class="ps-gallery-item reveal-on-scroll group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Botanical Maternity photo">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_hqSqbIaerbytlDhpFjyMW-noJqoxDLq9wcc1Cn4BKs1SoqcQZY0v3QvzhLDJHPd4-gHwYLceTIEZ7gf6X3tLsk032w334LLpUGTNPXIYdGBghRVvUoiFPoA36Te2EQHriuHXT5K_YLTG0rsPwW_dWZc3T0mvzjuWLNYrKP4zW-wUJnBJKMbTOWuNnJ_2ddQ-eMlGMKiiYzCOJD3egxYPgknua6Rwuy2qkTLoTaPMuLyCQQXPz6QWXVNhnO0" alt="Maternity portrait in botanical conservatory" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Greenhouse Glow</span>
+              <span class="font-label text-label-sm uppercase text-accent">Maternity</span>
+            </figcaption>
+          </figure>
+
+          <figure data-category="family" class="ps-gallery-item reveal-on-scroll group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Garden Family portrait">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXolCZaimcMpBce3d5qA3atNMu6G4dovNLgoutiv6FqSQUD-gk9VPjZeI8x51Jn5_mESVecMeCCAcqaptxLrBIpZJ6A5KK53Dp9Y3zbcAmtmwrFvGLRwO8Jy57nNuyOwex11PCSTWqpbVpNFYK3jhpQ5XY-uF4FIhQu7yLtP4lrEuoixs8AbB1xdt_JkRc-lNMM3DBMB-qfgkh8IgUY6WzP4e0FfzEOEZ47PFtOvVRheFJfOMDX3S9KG3pK2P__ysRzw" alt="Family portrait in sunlit botanical garden" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Sunday Garden</span>
+              <span class="font-label text-label-sm uppercase text-accent">Family</span>
+            </figcaption>
+          </figure>
+
+          <figure data-category="birthday" class="ps-gallery-item reveal-on-scroll group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Intimate Birthday portrait">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkwL-wTk_kszCGE7iGELUuEaU98y8K3PGuTwKIBfLIz1IHTrItMOjizm0RSdTk52j3vBZ07iYgHVkIcyZ7BplJ6yHWstG8wRoN5TRURuhulqihOxEN9ZnHsHWaQRowgvQybLn5prOv8AAqqw4RNVOu-E2mAT3C7aIYYm-PXSBSpaJtyn2Vig9yfM_VDjalDdyM_Ludj9FD8hAElEm5QDKx6wPtYP2NWmR0-ZzuaM8q9_qy-x1gYicT8KOi68iFZFgV7muTkZU" alt="Intimate candlelit birthday dinner portrait" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Candlelit Milestone</span>
+              <span class="font-label text-label-sm uppercase text-accent">Birthday</span>
+            </figcaption>
+          </figure>
+
+          <figure data-category="engagement" class="ps-gallery-item reveal-on-scroll group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Engagement ring detail">
+            <div class="aspect-square overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7lTt5yfduhTJBhKq7aulTV_8oiI6_9rpvBRc5jxiPlOnpAWwrphyNy5nATcR10MSqGwiXVStUHpbNYnOTdgfhX0tdyd-4FnutoVFIAQ4UiDO9omziB7h-yQUoQVY9lD4tUnct5LXbQZ_wsHSPuZxDQy60oDOxxbn4n4bqyuMgH0sQoZ6Dh4U3ccxPwSZ_pq54GMTMoSLiKGOyPdDUFF--BoHBcEjHn4Iybt_0gortC0ynbDrJ_wPPCJWRTWs" alt="Couple holding hands with engagement rings" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Ring Exchange</span>
+              <span class="font-label text-label-sm uppercase text-accent">Engagement</span>
+            </figcaption>
+          </figure>
+
+          <figure data-category="family" class="ps-gallery-item reveal-on-scroll group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Conservatory portrait">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwVhzvH1T3swZw5AK2hKrd6VvpGDvgjqbwhYJ7zgZjqIK2m6nlXsVO9uv4EWUWZ358G7vMmu5MRB9yGNIFlU3qzpeCtK9yfwA2J6FgOOi9ZSMq4M6GT3tMeN9yvVVk5sbi7pBPLsVNHGl4OVlrzXgm41v4jW88kgYxp4JGa8BcVjX0fgq0p0LAxoX-rp3_B2iBYyRqBxF9dHrgsC9BKLUU_cGTD696u71EwMK6U-a3ll3xQ_GNA_QYjskzI-8GwdMQ21U" alt="Soft editorial portrait in conservatory" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Morning Light</span>
+              <span class="font-label text-label-sm uppercase text-accent">Family</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking CTA -->
+    <section id="booking-cta" class="py-12 md:py-16 bg-light-surface">
+      <div class="max-w-[1140px] mx-auto px-page-margin">
+        <div class="reveal-on-scroll rounded border border-light-outline bg-soft-mist/40 p-gutter-lg md:p-gutter-xl flex flex-col lg:flex-row items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs text-center lg:text-left">
+            <span class="font-label text-label-sm uppercase text-accent">Capture Every Milestone</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-md uppercase text-light-on-surface">BOOK YOUR PHOTOSHOOT SESSION</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Chat with our team on WhatsApp to pick your date, location, and session style.</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md shrink-0">
+            <a href="https://wa.me/6285798733941?text=Halo%20Visualize%20Photography,%20saya%20ingin%20booking%20sesi%20Photoshoot." target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-6 py-3 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-accent">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
+              <span class="tabular-nums">+62 857-9873-3941</span>
+            </a>
+            <a href="https://wa.me/6285793712317?text=Halo%20Visualize%20Photography,%20saya%20ingin%20booking%20sesi%20Photoshoot." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-primary text-primary bg-light-surface px-6 py-3 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-primary hover:text-on-primary">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
+              <span class="tabular-nums">+62 857-9371-2317</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Organic Wave Divider into Minimalist Dark Forest Footer -->
+  <div class="bg-light-surface leading-none overflow-hidden">
+    <svg class="w-full h-12 md:h-16 text-dark-surface block" viewBox="0 0 1440 80" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+      <path d="M0,48 C360,0 720,88 1080,32 C1260,4 1380,28 1440,42 L1440,80 L0,80 Z"></path>
+    </svg>
+  </div>
+
+  <!-- Minimalist Dark Forest Footer -->
+  <footer class="bg-dark-surface text-dark-on-surface py-12 md:py-16">
+    <div class="max-w-[1140px] mx-auto px-page-margin flex flex-col items-center text-center gap-gutter-lg">
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <svg class="w-10 h-10 text-on-forest-shadow" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 52C32 52 8 36.5 8 19.5C8 11.5 14.2 6 21.5 6C26.4 6 30.2 8.7 32 12.6C33.8 8.7 37.6 6 42.5 6C49.8 6 56 11.5 56 19.5C56 36.5 32 52 32 52Z" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M20.5 14.5C24.5 18.5 29.5 25 32 31.5C34.5 25 39.5 18.5 43.5 14.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-headline text-title-md uppercase text-on-forest-shadow">VISUALIZE</span>
+        <span class="font-title italic text-title-lg text-dark-on-surface-variant">Photography</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-gutter-md font-body text-body-md text-dark-on-surface-variant">
+        <span class="tabular-nums">+62 857-9873-3941</span>
+        <span aria-hidden="true">·</span>
+        <span class="tabular-nums">+62 857-9371-2317</span>
+        <span aria-hidden="true">·</span>
+        <span>@visualize_photo</span>
+      </div>
+
+      <p class="font-title italic text-headline-md text-on-forest-shadow">Let’s work together!</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Preview Modal -->
+  <div id="lightbox-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/90 flex items-center justify-center p-page-margin" role="dialog" aria-modal="true" aria-label="Photoshoot preview">
+    <div class="relative max-w-3xl w-full flex flex-col items-center gap-gutter-md">
+      <button id="lightbox-close" type="button" aria-label="Close preview" class="self-end inline-flex items-center justify-center w-10 h-10 rounded-full border border-on-forest-shadow/60 text-on-forest-shadow hover:bg-on-forest-shadow hover:text-forest-shadow transition-colors">
+        <span class="material-symbols-outlined text-body-lg">close</span>
+      </button>
+      <img id="lightbox-img" src alt class="max-h-[768px] w-auto rounded object-contain" data-stitch-vh="max-h-[768px]===max-h-[75vh]">
+      <p id="lightbox-caption" class="font-title italic text-title-lg text-on-forest-shadow"></p>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.hasAttribute('hidden');
+        if (isOpen) {
+          mobileMenu.setAttribute('hidden', '');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          mobileMenu.removeAttribute('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.setAttribute('hidden', '');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal-on-scroll');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Category Quick-Filter Pills
+    const filterBtns = document.querySelectorAll('.ps-filter-btn');
+    const galleryItems = document.querySelectorAll('.ps-gallery-item');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterBtns.forEach((b) => {
+          b.setAttribute('aria-selected', 'false');
+          b.className = 'ps-filter-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-5 py-2 font-body text-label-lg transition-colors duration-state-change hover:border-accent';
+        });
+        btn.setAttribute('aria-selected', 'true');
+        btn.className = 'ps-filter-btn rounded-full bg-primary text-on-primary px-5 py-2 font-body text-label-lg transition-colors duration-state-change';
+
+        galleryItems.forEach((item) => {
+          const cat = item.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            item.removeAttribute('hidden');
+          } else {
+            item.setAttribute('hidden', '');
+          }
+        });
+      });
+    });
+
+    // Gallery Lightbox
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    function openLightbox(item) {
+      const img = item.querySelector('img');
+      const title = item.querySelector('figcaption span');
+      if (!img || !lightboxModal) return;
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = title ? title.textContent : '';
+      lightboxModal.removeAttribute('hidden');
+    }
+
+    function closeLightbox() {
+      if (lightboxModal) lightboxModal.setAttribute('hidden', '');
+    }
+
+    galleryItems.forEach((item) => {
+      item.addEventListener('click', () => openLightbox(item));
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(item);
+        }
+      });
+    });
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    if (lightboxModal) {
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+
+
+</body></html>

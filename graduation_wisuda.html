@@ -1,0 +1,467 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graduation &amp; Wisuda — Visualize Photography</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A3B28',
+        'on-primary': '#FFFFFF',
+        'accent': '#7A734E',
+        'on-accent': '#FFFFFF',
+        'forest-shadow': '#0D130E',
+        'on-forest-shadow': '#FFFFFF',
+        'soft-mist': '#EAEAEA',
+        'on-soft-mist': '#1F2420',
+        'outline-subtle': '#C2C8C0',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F2420',
+        'light-surface-container': '#EAEAEA',
+        'light-on-surface-variant': '#424842',
+        'light-outline': '#C2C8C0',
+        'dark-surface': '#0D130E',
+        'dark-on-surface': '#E5E7E4',
+        'dark-surface-container': '#171D18',
+        'dark-on-surface-variant': '#C2C8C0',
+        'dark-outline': '#5A6059',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '0.2em', fontWeight: '300' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0.18em', fontWeight: '300' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0.18em', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0.15em', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.12em', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.16em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '700ms',
+        'image-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-hover': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Slim Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-dark-surface border-b border-dark-outline/40">
+    <nav class="max-w-[1140px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md" aria-label="Primary Navigation">
+      <a href="index.html#home" class="flex items-center gap-gutter-sm text-on-forest-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+        <svg class="w-7 h-7 text-on-forest-shadow shrink-0" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 52C32 52 8 36.5 8 19.5C8 11.5 14.2 6 21.5 6C26.4 6 30.2 8.7 32 12.6C33.8 8.7 37.6 6 42.5 6C49.8 6 56 11.5 56 19.5C56 36.5 32 52 32 52Z" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M21 15C24.5 18.5 29.5 25 32 31C34.5 25 39.5 18.5 43 15" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-headline text-label-sm uppercase text-on-forest-shadow">VISUALIZE</span>
+          <span class="font-title italic text-label-sm text-dark-on-surface-variant tracking-normal">Photography</span>
+        </div>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-gutter-xl">
+        <li><a href="index.html#home" class="font-body text-label-lg text-dark-on-surface hover:text-accent transition-colors duration-state-change">Home</a></li>
+        <li><a href="#pricelist" class="font-body text-label-lg text-on-forest-shadow underline underline-offset-4 decoration-accent transition-colors duration-state-change">Services</a></li>
+        <li><a href="#graduation-gallery" class="font-body text-label-lg text-dark-on-surface hover:text-accent transition-colors duration-state-change">Gallery</a></li>
+        <li><a href="#booking-cta" class="font-body text-label-lg text-dark-on-surface hover:text-accent transition-colors duration-state-change">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#booking-cta" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full border border-on-forest-shadow/60 text-on-forest-shadow px-5 py-2 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-on-forest-shadow hover:text-forest-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span data-design-text-token="label-lg">Book Now</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-dark-outline text-on-forest-shadow">
+          <span class="material-symbols-outlined text-body-lg">menu</span>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" hidden class="md:hidden bg-dark-surface border-t border-dark-outline/40 px-page-margin py-gutter-md">
+      <ul class="flex flex-col gap-gutter-md">
+        <li><a href="index.html#home" class="block font-body text-body-md text-dark-on-surface">Home</a></li>
+        <li><a href="#pricelist" class="block font-body text-body-md text-on-forest-shadow">Services</a></li>
+        <li><a href="#graduation-gallery" class="block font-body text-body-md text-dark-on-surface">Gallery</a></li>
+        <li><a href="#booking-cta" class="block font-body text-body-md text-dark-on-surface">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Breadcrumb + Editorial Hero Section -->
+    <section class="relative bg-dark-surface text-on-forest-shadow overflow-hidden">
+      <div class="absolute inset-0 overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDKr2ATnvHR_FABh0oyv18Y5I8AINhAvTsD1Ukvl5Xcd6OKGh62a494lkkf1GaiDgCjCIoaG4FJAOWlOuv8zp9J-Kxw_Gwk6aG6YRmB-zmfw60iu9i-hyO-VrJfC73UvUq3tpKIoYKFGOMC2FgJhPwvhXa3Poo6BktqiP_SJ7wYAaS82yMqYiI6JtnpNbkYX1R3Afs_Okz19CWFe7f2R_QEXMaDHHJZwgSFSsLtTbryde5bgptGLqNAthl-1vAMBg" alt="University graduate standing in a sunlit tree-lined campus colonnade" class="w-full h-full object-cover object-center opacity-45">
+        <div class="absolute inset-0 bg-gradient-to-b from-dark-surface/80 via-dark-surface/55 to-dark-surface"></div>
+      </div>
+
+      <div class="relative z-10 max-w-[1140px] mx-auto px-page-margin pt-6 pb-20 md:pt-8 md:pb-28">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="mb-10 md:mb-14">
+          <ol class="flex items-center gap-gutter-xs font-body text-label-lg text-dark-on-surface-variant">
+            <li><a href="index.html#home" class="hover:text-on-forest-shadow transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="index.html#services" class="hover:text-on-forest-shadow transition-colors">Services</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-on-forest-shadow" aria-current="page">Graduation</li>
+          </ol>
+        </nav>
+
+        <!-- Hero Content -->
+        <div class="flex flex-col items-center text-center gap-gutter-md">
+          <span class="font-title italic text-headline-md text-dark-on-surface">Graduation Sessions</span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-forest-shadow text-balance">GRADUATION &amp; WISUDA</h1>
+          <p class="font-body text-body-md md:text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+            Celebrating your milestone with timeless personal and family portraits
+          </p>
+          <div class="pt-gutter-xs">
+            <a href="#pricelist" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full border border-on-forest-shadow/60 text-on-forest-shadow px-7 py-2.5 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-on-forest-shadow hover:text-forest-shadow">
+              <span data-design-text-token="label-lg">View Packages</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Curved Wave Divider -->
+      <div class="relative z-10 w-full leading-none overflow-hidden">
+        <svg class="w-full h-12 md:h-16 text-light-surface block" viewBox="0 0 1440 80" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+          <path d="M0,32 C320,84 640,0 960,42 C1180,70 1320,56 1440,28 L1440,80 L0,80 Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Pricelist Grid -->
+    <section id="pricelist" class="py-12 md:py-section bg-light-surface">
+      <div class="max-w-[1140px] mx-auto px-page-margin">
+        <header class="reveal-on-scroll flex flex-col items-center text-center gap-gutter-sm mb-10">
+          <span data-design-text-token="label-sm" class="inline-flex items-center rounded-full border border-light-outline px-4 py-1 font-label text-label-sm uppercase text-accent">PHOTOGRAPHY PACKAGE</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface text-balance">GRADUATION PACKAGES</h2>
+          <p class="font-title italic text-headline-md text-light-on-surface-variant">Moments &amp; Memories on Your Special Day</p>
+        </header>
+
+        <div class="reveal-on-scroll grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Silver Package -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-light-outline bg-light-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline/60 pb-gutter-md">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Silver Package</h3>
+                <span data-design-text-token="label-lg" class="inline-flex items-center rounded-full border border-primary text-primary px-4 py-1 font-body text-label-lg tabular-nums">Rp 450.000</span>
+              </header>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>1 Mahasiswi/a + Keluarga</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Durasi foto 2 jam</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Unlimited file photo (un-edited &amp; editing) via Google Drive</span></li>
+              </ul>
+            </div>
+            <footer>
+              <a href="https://wa.me/6285798733941?text=Halo%20Visualize%20Photography,%20saya%20tertarik%20booking%20Graduation%20Silver%20Package%20(Rp%20450.000)." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center rounded-full border border-primary text-primary bg-light-surface px-6 py-2.5 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-primary hover:text-on-primary">Book This Package</a>
+            </footer>
+          </article>
+
+          <!-- Gold Package -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border-2 border-primary bg-light-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline/60 pb-gutter-md">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Gold Package</h3>
+                <span data-design-text-token="label-lg" class="inline-flex items-center rounded-full bg-primary/10 text-primary px-4 py-1 font-body text-label-lg tabular-nums">Rp 550.000</span>
+              </header>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>1 Mahasiswi/a + Keluarga</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Durasi foto 3 jam</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Unlimited file photo (un-edited &amp; editing) via Google Drive</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Free Transport</span></li>
+              </ul>
+            </div>
+            <footer>
+              <a href="https://wa.me/6285798733941?text=Halo%20Visualize%20Photography,%20saya%20tertarik%20booking%20Graduation%20Gold%20Package%20(Rp%20550.000)." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-2.5 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-accent">Book This Package</a>
+            </footer>
+          </article>
+
+          <!-- Premium Package -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-light-outline bg-light-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline/60 pb-gutter-md">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Premium Package</h3>
+                <span data-design-text-token="label-lg" class="inline-flex items-center rounded-full border border-primary text-primary px-4 py-1 font-body text-label-lg tabular-nums">Rp 750.000</span>
+              </header>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>1 Mahasiswi/a + Keluarga</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Durasi foto 4 jam</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Unlimited file photo (un-edited &amp; editing) via Google Drive</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Video short (buat Reels)</span></li>
+                <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Free Transport</span></li>
+              </ul>
+            </div>
+            <footer>
+              <a href="https://wa.me/6285798733941?text=Halo%20Visualize%20Photography,%20saya%20tertarik%20booking%20Graduation%20Premium%20Package%20(Rp%20750.000)." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center rounded-full border border-primary text-primary bg-light-surface px-6 py-2.5 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-primary hover:text-on-primary">Book This Package</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Graduation Gallery Grid -->
+    <section id="graduation-gallery" class="py-12 md:py-section bg-soft-mist/50">
+      <div class="max-w-[1140px] mx-auto px-page-margin">
+        <header class="reveal-on-scroll flex flex-col items-center text-center gap-gutter-sm mb-10">
+          <span class="font-label text-label-sm uppercase text-accent">Campus &amp; Family Stories</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface text-balance">GRADUATION GALLERY</h2>
+          <p class="font-title italic text-headline-md text-light-on-surface-variant">Proud smiles and quiet campus corners</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <figure class="grad-gallery-item reveal-on-scroll group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Personal Campus Portrait">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBIR6DttpyFrj6tHUyUEA5Sn28nqrhLyx5XIDI0qfcB7PECtngqUUPlvsOvoS4Cv3-1TkyFEOw9undpTqAmfZTeaP_9b9qo889U0iMtWFKxBGxUriLIEcE1CJQJyMJ_ah9JX9yQzyDYJtBpMF83Eq7k5iXvreZSxiQfHSRoKGqFNuM4uiokdxCDMxtZdq2mE7q2U6PchsfqqZgbd9gkzUtW7TtRQl_hYgccgX1F8Y1vhQxaSfX7MxO2XTJMVIFM" alt="University graduate portrait on campus" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Campus Portrait</span>
+              <span class="font-label text-label-sm uppercase text-accent">Personal</span>
+            </figcaption>
+          </figure>
+
+          <figure class="grad-gallery-item reveal-on-scroll group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Family Graduation Portrait">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmXrERB11iRcXBMUgiTEGQ3SLZ9Dk9PMUUfT3tXSv9Jroqv2DVuPeuJRB2W3Z3JMWZgoAK7v4kvWV8xKMo0u6r6OZWPyeJS7WpWgAPpLhcTK6YHW_sLDVnpErdiG4dvbBtALxExOzaoDoyGR5sel9nSIHcIEyQ-VqPfA-M4ll7PEIGhkSJ4vunDEGmKm9w65OC28elUCd4AGW9L_TAEjVTt8kY1Cj78MyE3htH1XUpWnIAleIPttsOmvk8XAvJ0aJDrRg" alt="Graduate with proud parents on sunlit university lawn" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Family Milestone</span>
+              <span class="font-label text-label-sm uppercase text-accent">Family</span>
+            </figcaption>
+          </figure>
+
+          <figure class="grad-gallery-item reveal-on-scroll group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Friends Graduation Celebration">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJKoEpsQYJmLpG5V5_Ka5VLd6zYmUXem3r5AxH8NVhTDGEczJlJ4ROzcik9la8fXe9cJAUd8jBQqX6E81WOCgVMWo8pvsCWUsHOs8eFyvMBACxMZtJsoSUFjPAT9reUbC2iUJciYTSVBALK8b68Lefvk07eOc3EV4eqfnzgLXcZCvXvJ2cp6QlKO9sB95nd71TJ6zxgGpUGUwH5G8XPXPr4KDAd0QrPQrgyZ5-xdEWsGew3uQ1roe4CQfzHrG0Y9Z0_CQbcMq0Uw" alt="University graduates celebrating with flower bouquets on stone steps" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Stone Steps</span>
+              <span class="font-label text-label-sm uppercase text-accent">Celebration</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Booking CTA -->
+    <section id="booking-cta" class="py-12 md:py-16 bg-light-surface">
+      <div class="max-w-[1140px] mx-auto px-page-margin">
+        <div class="reveal-on-scroll rounded border border-light-outline bg-soft-mist/40 p-gutter-lg md:p-gutter-xl flex flex-col lg:flex-row items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs text-center lg:text-left">
+            <span class="font-label text-label-sm uppercase text-accent">Reserve Your Wisuda Date</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-md uppercase text-light-on-surface">BOOK YOUR GRADUATION SESSION</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Chat directly with our team on WhatsApp to lock in your campus schedule and package.</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md shrink-0">
+            <a href="https://wa.me/6285798733941?text=Halo%20Visualize%20Photography,%20saya%20ingin%20booking%20sesi%20Graduation%20Wisuda." target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-6 py-3 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-accent">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
+              <span class="tabular-nums">+62 857-9873-3941</span>
+            </a>
+            <a href="https://wa.me/6285793712317?text=Halo%20Visualize%20Photography,%20saya%20ingin%20booking%20sesi%20Graduation%20Wisuda." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-primary text-primary bg-light-surface px-6 py-3 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-primary hover:text-on-primary">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
+              <span class="tabular-nums">+62 857-9371-2317</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Organic Wave Divider into Minimalist Dark Forest Footer -->
+  <div class="bg-light-surface leading-none overflow-hidden">
+    <svg class="w-full h-12 md:h-16 text-dark-surface block" viewBox="0 0 1440 80" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+      <path d="M0,48 C360,0 720,88 1080,32 C1260,4 1380,28 1440,42 L1440,80 L0,80 Z"></path>
+    </svg>
+  </div>
+
+  <!-- Minimalist Dark Forest Footer -->
+  <footer class="bg-dark-surface text-dark-on-surface py-12 md:py-16">
+    <div class="max-w-[1140px] mx-auto px-page-margin flex flex-col items-center text-center gap-gutter-lg">
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <svg class="w-10 h-10 text-on-forest-shadow" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 52C32 52 8 36.5 8 19.5C8 11.5 14.2 6 21.5 6C26.4 6 30.2 8.7 32 12.6C33.8 8.7 37.6 6 42.5 6C49.8 6 56 11.5 56 19.5C56 36.5 32 52 32 52Z" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M20.5 14.5C24.5 18.5 29.5 25 32 31.5C34.5 25 39.5 18.5 43.5 14.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-headline text-title-md uppercase text-on-forest-shadow">VISUALIZE</span>
+        <span class="font-title italic text-title-lg text-dark-on-surface-variant">Photography</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-gutter-md font-body text-body-md text-dark-on-surface-variant">
+        <span class="tabular-nums">+62 857-9873-3941</span>
+        <span aria-hidden="true">·</span>
+        <span class="tabular-nums">+62 857-9371-2317</span>
+        <span aria-hidden="true">·</span>
+        <span>@visualize_photo</span>
+      </div>
+
+      <p class="font-title italic text-headline-md text-on-forest-shadow">Let’s work together!</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Preview Modal -->
+  <div id="lightbox-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/90 flex items-center justify-center p-page-margin" role="dialog" aria-modal="true" aria-label="Graduation photo preview">
+    <div class="relative max-w-3xl w-full flex flex-col items-center gap-gutter-md">
+      <button id="lightbox-close" type="button" aria-label="Close preview" class="self-end inline-flex items-center justify-center w-10 h-10 rounded-full border border-on-forest-shadow/60 text-on-forest-shadow hover:bg-on-forest-shadow hover:text-forest-shadow transition-colors">
+        <span class="material-symbols-outlined text-body-lg">close</span>
+      </button>
+      <img id="lightbox-img" src alt class="max-h-[768px] w-auto rounded object-contain" data-stitch-vh="max-h-[768px]===max-h-[75vh]">
+      <p id="lightbox-caption" class="font-title italic text-title-lg text-on-forest-shadow"></p>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.hasAttribute('hidden');
+        if (isOpen) {
+          mobileMenu.setAttribute('hidden', '');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          mobileMenu.removeAttribute('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.setAttribute('hidden', '');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal-on-scroll');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Gallery Lightbox
+    const galleryItems = document.querySelectorAll('.grad-gallery-item');
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    function openLightbox(item) {
+      const img = item.querySelector('img');
+      const title = item.querySelector('figcaption span');
+      if (!img || !lightboxModal) return;
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = title ? title.textContent : '';
+      lightboxModal.removeAttribute('hidden');
+    }
+
+    function closeLightbox() {
+      if (lightboxModal) lightboxModal.setAttribute('hidden', '');
+    }
+
+    galleryItems.forEach((item) => {
+      item.addEventListener('click', () => openLightbox(item));
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(item);
+        }
+      });
+    });
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    if (lightboxModal) {
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+
+
+</body></html>
