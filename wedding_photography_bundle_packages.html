@@ -1,0 +1,654 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Photography &amp; Bundle Packages — Visualize Photography</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A3B28',
+        'on-primary': '#FFFFFF',
+        'accent': '#7A734E',
+        'on-accent': '#FFFFFF',
+        'forest-shadow': '#0D130E',
+        'on-forest-shadow': '#FFFFFF',
+        'soft-mist': '#EAEAEA',
+        'on-soft-mist': '#1F2420',
+        'outline-subtle': '#C2C8C0',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F2420',
+        'light-surface-container': '#EAEAEA',
+        'light-on-surface-variant': '#424842',
+        'light-outline': '#C2C8C0',
+        'dark-surface': '#0D130E',
+        'dark-on-surface': '#E5E7E4',
+        'dark-surface-container': '#171D18',
+        'dark-on-surface-variant': '#C2C8C0',
+        'dark-outline': '#5A6059',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '0.2em', fontWeight: '300' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0.18em', fontWeight: '300' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0.18em', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0.15em', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.12em', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.16em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '700ms',
+        'image-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-hover': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .tab-panel-fade {
+      animation: panelFade 0.35s ease-out;
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
+      .tab-panel-fade { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Slim Sticky Navigation Bar (Consistent with Homepage) -->
+  <header class="sticky top-0 z-40 bg-dark-surface border-b border-dark-outline/40">
+    <nav class="max-w-[1140px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md" aria-label="Primary Navigation">
+      <a href="../visualize-photography/VisualizePhotography.html#home" class="flex items-center gap-gutter-sm text-on-forest-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+        <svg class="w-7 h-7 text-on-forest-shadow shrink-0" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 52C32 52 8 36.5 8 19.5C8 11.5 14.2 6 21.5 6C26.4 6 30.2 8.7 32 12.6C33.8 8.7 37.6 6 42.5 6C49.8 6 56 11.5 56 19.5C56 36.5 32 52 32 52Z" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M21 15C24.5 18.5 29.5 25 32 31C34.5 25 39.5 18.5 43 15" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-headline text-label-sm uppercase text-on-forest-shadow">VISUALIZE</span>
+          <span class="font-title italic text-label-sm text-dark-on-surface-variant tracking-normal">Photography</span>
+        </div>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-gutter-xl">
+        <li><a href="../visualize-photography/VisualizePhotography.html#home" class="font-body text-label-lg text-dark-on-surface hover:text-accent transition-colors duration-state-change">Home</a></li>
+        <li><a href="#packages" class="font-body text-label-lg text-on-forest-shadow underline underline-offset-4 decoration-accent transition-colors duration-state-change">Services</a></li>
+        <li><a href="#wedding-gallery" class="font-body text-label-lg text-dark-on-surface hover:text-accent transition-colors duration-state-change">Portfolio</a></li>
+        <li><a href="#addons" class="font-body text-label-lg text-dark-on-surface hover:text-accent transition-colors duration-state-change">Add-ons</a></li>
+        <li><a href="#booking-cta" class="font-body text-label-lg text-dark-on-surface hover:text-accent transition-colors duration-state-change">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#booking-cta" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full border border-on-forest-shadow/60 text-on-forest-shadow px-5 py-2 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-on-forest-shadow hover:text-forest-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span data-design-text-token="label-lg">Book Now</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-dark-outline text-on-forest-shadow">
+          <span class="material-symbols-outlined text-body-lg">menu</span>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" hidden class="md:hidden bg-dark-surface border-t border-dark-outline/40 px-page-margin py-gutter-md">
+      <ul class="flex flex-col gap-gutter-md">
+        <li><a href="../visualize-photography/VisualizePhotography.html#home" class="block font-body text-body-md text-dark-on-surface">Home</a></li>
+        <li><a href="#packages" class="block font-body text-body-md text-accent">Services</a></li>
+        <li><a href="#wedding-gallery" class="block font-body text-body-md text-dark-on-surface">Portfolio</a></li>
+        <li><a href="#addons" class="block font-body text-body-md text-dark-on-surface">Add-ons</a></li>
+        <li><a href="#booking-cta" class="block font-body text-body-md text-dark-on-surface">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Breadcrumb + Editorial Service Hero -->
+    <section class="relative bg-dark-surface text-on-forest-shadow overflow-hidden">
+      <div class="absolute inset-0 overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZOZiypA3cK6aJSqKZAZhqUOeR9cNW7lzjkl90YayKVpFicb1y4b8A8KLwqyyp5Xl5Q91JL79rtC9JrL8zYzqKSWO_yoif_zt_dn6G3iChMi6UZMnPxghxpdyHhq95EJkfKg5I3GO2UOPgi1QGUE8zgbcP6gCHYgw6lEfe6tPOrg-sxjz63KJkJ0FEPVp0PSip7KkDL13PDkmi265jujbznwKAZ8jJ23GA17raaoKs7VMck6Uh7rfOKvWPrZ8xGQ" alt="Moody garden wedding ceremony banner" class="w-full h-full object-cover object-center opacity-45">
+        <div class="absolute inset-0 bg-gradient-to-b from-dark-surface/80 via-dark-surface/60 to-dark-surface"></div>
+      </div>
+
+      <div class="relative z-10 max-w-[1140px] mx-auto px-page-margin pt-6 pb-20 md:pt-8 md:pb-28">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="mb-10 md:mb-14">
+          <ol class="flex items-center gap-gutter-xs font-body text-label-lg text-dark-on-surface-variant">
+            <li><a href="../visualize-photography/VisualizePhotography.html#home" class="hover:text-on-forest-shadow transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../visualize-photography/VisualizePhotography.html#services" class="hover:text-on-forest-shadow transition-colors">Services</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-on-forest-shadow" aria-current="page">Wedding</li>
+          </ol>
+        </nav>
+
+        <!-- Hero Title Block -->
+        <div class="flex flex-col items-center text-center gap-gutter-md">
+          <span class="font-title italic text-headline-md text-dark-on-surface">Wedding Sessions</span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-forest-shadow text-balance">WEDDING PHOTOGRAPHY</h1>
+          <p class="font-body text-body-md md:text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+            Timeless documentation from Akad to Resepsi
+          </p>
+          <div class="pt-gutter-xs">
+            <a href="#packages" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center rounded-full border border-on-forest-shadow/60 text-on-forest-shadow px-7 py-2.5 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-on-forest-shadow hover:text-forest-shadow">
+              <span data-design-text-token="label-lg">Compare Packages</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Organic Curved Wave Divider -->
+      <div class="relative z-10 w-full leading-none overflow-hidden">
+        <svg class="w-full h-12 md:h-16 text-light-surface block" viewBox="0 0 1440 80" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+          <path d="M0,32 C320,84 640,0 960,42 C1180,70 1320,56 1440,28 L1440,80 L0,80 Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Package Toggle / Comparison Grid -->
+    <section id="packages" class="py-12 md:py-section bg-light-surface">
+      <div class="max-w-[1140px] mx-auto px-page-margin">
+        <header class="reveal-on-scroll flex flex-col items-center text-center gap-gutter-sm mb-10">
+          <span data-design-text-token="label-sm" class="inline-flex items-center rounded-full border border-light-outline px-4 py-1 font-label text-label-sm uppercase text-accent">PHOTOGRAPHY PACKAGE</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface text-balance">CHOOSE YOUR PACKAGE</h2>
+          <p class="font-title italic text-headline-md text-light-on-surface-variant">Curated coverage for every celebration</p>
+        </header>
+
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="Wedding package types" class="flex flex-wrap items-center justify-center gap-gutter-sm mb-10">
+            <button type="button" role="tab" id="wtab-photo" aria-selected="true" aria-controls="wpanel-photo" data-wtab="photo" class="w-tab-btn rounded-full bg-primary text-on-primary px-6 py-2.5 font-body text-label-lg transition-colors duration-state-change">Photo Only Packages</button>
+            <button type="button" role="tab" id="wtab-bundle" aria-selected="false" aria-controls="wpanel-bundle" data-wtab="bundle" class="w-tab-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-6 py-2.5 font-body text-label-lg transition-colors duration-state-change hover:border-accent">Wedding Bundle Packages</button>
+          </div>
+
+          <!-- Tab 1: Photo Only Packages -->
+          <div role="tabpanel" id="wpanel-photo" aria-labelledby="wtab-photo" class="w-panel tab-panel-fade grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Package A -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-light-outline bg-light-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline/60 pb-gutter-md">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Package A</h3>
+                  <span data-design-text-token="label-lg" class="inline-flex items-center rounded-full border border-primary text-primary px-4 py-1 font-body text-label-lg tabular-nums">Rp 1.500.000</span>
+                </header>
+                <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>1 Photographer</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Unlimited photo (Editing max 100 photo)</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Album magnetik 4R</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Start from Akad – 15.00</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Google Drive (Softcopy all file)</span></li>
+                </ul>
+              </div>
+              <footer>
+                <a href="https://wa.me/6285798733941?text=Halo%20Visualize%20Photography,%20saya%20tertarik%20booking%20Wedding%20Photo%20Only%20Package%20A%20(Rp%201.500.000)." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center rounded-full border border-primary text-primary bg-light-surface px-6 py-2.5 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-primary hover:text-on-primary">Book This Package</a>
+              </footer>
+            </article>
+
+            <!-- Package B -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-primary bg-light-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline/60 pb-gutter-md">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Package B</h3>
+                  <span data-design-text-token="label-lg" class="inline-flex items-center rounded-full bg-primary/10 text-primary px-4 py-1 font-body text-label-lg tabular-nums">Rp 2.200.000</span>
+                </header>
+                <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>1 Photographer + Asisten Photo</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Unlimited photo (Editing max 100 photo)</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Album Magazine (Premium)</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Cetak 10R + Frame (bingkai)</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Start from Akad – 15.00</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Google Drive (Softcopy all file)</span></li>
+                </ul>
+              </div>
+              <footer>
+                <a href="https://wa.me/6285798733941?text=Halo%20Visualize%20Photography,%20saya%20tertarik%20booking%20Wedding%20Photo%20Only%20Package%20B%20(Rp%202.200.000)." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-2.5 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-accent">Book This Package</a>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Tab 2: Wedding Bundle Packages -->
+          <div role="tabpanel" id="wpanel-bundle" aria-labelledby="wtab-bundle" hidden class="w-panel tab-panel-fade grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Paket Hemat -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-light-outline bg-light-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline/60 pb-gutter-md">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Paket Hemat</h3>
+                  <span class="inline-flex items-center rounded-full border border-primary text-primary px-3 py-1 font-body text-label-lg tabular-nums">Rp 2.500.000</span>
+                </header>
+                <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>1 Photographer &amp; 1 Videographer (Video Cinematic)</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Unlimited photo (Editing max 150 photo)</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Album Magazine, Cetak Photo A3 + Frame</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Start from Akad – 15.00</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Softcopy all file via Google Drive</span></li>
+                </ul>
+              </div>
+              <footer>
+                <a href="https://wa.me/6285798733941?text=Halo%20Visualize%20Photography,%20saya%20tertarik%20booking%20Wedding%20Bundle%20Paket%20Hemat%20(Rp%202.500.000)." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center rounded-full border border-primary text-primary bg-light-surface px-6 py-2.5 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-primary hover:text-on-primary">Book This Package</a>
+              </footer>
+            </article>
+
+            <!-- Paket Spesial -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-primary bg-light-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline/60 pb-gutter-md">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Paket Spesial</h3>
+                  <span class="inline-flex items-center rounded-full bg-primary/10 text-primary px-3 py-1 font-body text-label-lg tabular-nums">Rp 3.000.000</span>
+                </header>
+                <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>2 Photographers &amp; 1 Videographer (Video Cinematic)</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Video Content Creator included</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Unlimited photo (Free editing)</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Album Magazine, Cetak Photo A3 + Frame</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Flashdisk 16 GB + Google Drive</span></li>
+                  <li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>Start from Akad – 17.00</span></li>
+                </ul>
+              </div>
+              <footer>
+                <a href="https://wa.me/6285798733941?text=Halo%20Visualize%20Photography,%20saya%20tertarik%20booking%20Wedding%20Bundle%20Paket%20Spesial%20(Rp%203.000.000)." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-2.5 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-accent">Book This Package</a>
+              </footer>
+            </article>
+
+            <!-- Paket All In One -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border border-light-outline bg-light-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline/60 pb-gutter-md">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Paket All In One</h3>
+                  <span class="inline-flex items-center rounded-full border border-primary text-primary px-3 py-1 font-body text-label-lg tabular-nums">Rp 4.000.000</span>
+                </header>
+                <div class="flex flex-col gap-gutter-md font-body text-body-md text-light-on-surface-variant">
+                  <div>
+                    <p class="font-body text-label-lg text-light-on-surface mb-1">Pre-wedding:</p>
+                    <p>1 Photographer, Unlimited photo, Editing 40 photo, Cetak 10R + Frame, Softcopy.</p>
+                  </div>
+                  <div>
+                    <p class="font-body text-label-lg text-light-on-surface mb-1">Wedding (Akad &amp; Resepsi):</p>
+                    <p>1 Photographer &amp; 1 Videographer Cinematic, Unlimited photo, Album Magazine, 2 Cetak Photo A3 + Frame, Flashdisk 16 GB / Drive, Softcopy.</p>
+                  </div>
+                </div>
+              </div>
+              <footer>
+                <a href="https://wa.me/6285798733941?text=Halo%20Visualize%20Photography,%20saya%20tertarik%20booking%20Wedding%20Bundle%20Paket%20All%20In%20One%20(Rp%204.000.000)." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center rounded-full border border-primary text-primary bg-light-surface px-6 py-2.5 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-primary hover:text-on-primary">Book This Package</a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add-ons & Wedding Video Section (Botanical Leaf-Green Strip) -->
+    <section id="addons" class="relative py-12 md:py-section bg-dark-surface text-dark-on-surface overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/35 via-dark-surface to-dark-surface-container" aria-hidden="true"></div>
+      <div class="relative z-10 max-w-[1140px] mx-auto px-page-margin">
+        <header class="reveal-on-scroll flex flex-col items-center text-center gap-gutter-sm mb-10">
+          <span class="font-title italic text-headline-md text-dark-on-surface-variant">Enhance Your Coverage</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-forest-shadow text-balance">ADD-ONS &amp; WEDDING VIDEO</h2>
+        </header>
+
+        <div class="reveal-on-scroll grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Item Tambahan -->
+          <div class="h-full rounded border border-dark-outline/60 bg-dark-surface-container/85 p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm border-b border-dark-outline/50 pb-gutter-md">
+                <span class="inline-flex items-center rounded-full border border-dark-outline bg-dark-outline/30 px-4 py-1 font-label text-label-sm uppercase text-on-forest-shadow">Item Tambahan</span>
+                <span class="font-title italic text-title-lg text-dark-on-surface-variant">Optional Extras</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-md font-body text-body-md text-dark-on-surface">
+                <li class="flex items-center justify-between gap-gutter-sm">
+                  <span>Photo Siraman</span>
+                  <span class="inline-flex items-center rounded-full border border-primary bg-primary/40 px-3.5 py-1 font-body text-label-lg text-on-forest-shadow tabular-nums">Rp 300.000</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm">
+                  <span>Video Siraman</span>
+                  <span class="inline-flex items-center rounded-full border border-primary bg-primary/40 px-3.5 py-1 font-body text-label-lg text-on-forest-shadow tabular-nums">Rp 200.000</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-sm">
+                  <span>Tambahan Waktu / 1 Jam</span>
+                  <span class="inline-flex items-center rounded-full border border-primary bg-primary/40 px-3.5 py-1 font-body text-label-lg text-on-forest-shadow tabular-nums">Rp 250.000</span>
+                </li>
+              </ul>
+            </div>
+            <a href="https://wa.me/6285798733941?text=Halo%20Visualize%20Photography,%20saya%20ingin%20menambahkan%20Item%20Tambahan%20untuk%20Wedding." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center rounded-full border border-on-forest-shadow/60 text-on-forest-shadow px-6 py-2.5 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-on-forest-shadow hover:text-forest-shadow">Add to Booking</a>
+          </div>
+
+          <!-- Wedding Video -->
+          <div class="h-full rounded border border-dark-outline/60 bg-dark-surface-container/85 p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm border-b border-dark-outline/50 pb-gutter-md">
+                <span class="inline-flex items-center rounded-full border border-dark-outline bg-dark-outline/30 px-4 py-1 font-label text-label-sm uppercase text-on-forest-shadow">Wedding Video</span>
+                <span class="font-title italic text-title-lg text-dark-on-surface-variant">Cinematic Film</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-md font-body text-body-md text-dark-on-surface">
+                <li class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span>Wedding Cinematic Short Clip 2–3 Menit</span>
+                    <span class="inline-flex items-center rounded-full border border-primary bg-primary/40 px-3.5 py-1 font-body text-label-lg text-on-forest-shadow tabular-nums shrink-0">Rp 1.200.000</span>
+                  </div>
+                  <span class="text-label-lg text-dark-on-surface-variant">File on Google Drive</span>
+                </li>
+                <li class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span>Wedding Cinematic Short Clip 2–3 Menit + Story Instagram</span>
+                    <span class="inline-flex items-center rounded-full border border-primary bg-primary/40 px-3.5 py-1 font-body text-label-lg text-on-forest-shadow tabular-nums shrink-0">Rp 1.500.000</span>
+                  </div>
+                  <span class="text-label-lg text-dark-on-surface-variant">File on Google Drive</span>
+                </li>
+              </ul>
+            </div>
+            <a href="https://wa.me/6285798733941?text=Halo%20Visualize%20Photography,%20saya%20tertarik%20booking%20Wedding%20Video%20Cinematic." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center rounded-full border border-on-forest-shadow/60 text-on-forest-shadow px-6 py-2.5 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-on-forest-shadow hover:text-forest-shadow">Book Wedding Video</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Wedding Gallery -->
+    <section id="wedding-gallery" class="py-12 md:py-section bg-light-surface">
+      <div class="max-w-[1140px] mx-auto px-page-margin">
+        <header class="reveal-on-scroll flex flex-col items-center text-center gap-gutter-sm mb-10">
+          <span class="font-label text-label-sm uppercase text-accent">Curated Stories</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface text-balance">WEDDING GALLERY</h2>
+          <p class="font-title italic text-headline-md text-light-on-surface-variant">Intimate vows, joyful receptions</p>
+        </header>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+          <figure class="wedding-gallery-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Akad ceremony photo">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1FelfP0ybOIdx9TPgI8Mf479xYgjvcs4KN6PBeH_bjCYap7nlE58r9G3ttyZzn8w4aoiasriPkYA1QT5JshLd0B3urEUpel4VaX9392P3W7e5O5bc_Tdchrnry_BFQvRAAxVrLG9G48hI-9pC7GrczpOZT6qXegtxRw097VSlE2vxU3vS6dW-jg5D_Cbooa3_8YWivxodtwmUL6wdPmtGvcP6fDciDTnUJNfsJLa8TUA00n6glCBPZQlBZZb_1mw" alt="Indonesian Akad ceremony portrait" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Sacred Akad</span>
+              <span class="font-label text-label-sm uppercase text-accent">Ceremony</span>
+            </figcaption>
+          </figure>
+
+          <figure class="wedding-gallery-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Resepsi celebration photo">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBawWyjc43LxiEpG1JJtH9ukLNpoNU-4H5J9apL2G-EAAtNcv8Bm9IWP-ohUg0DMAVyB1QrOUw_L2Pdz_-PRdBx04KS8qpV6I77YnQyoz_5a4xg0g8sdlJrEOd3QvLEzCz08BOeIYbrXWRh7xUzXbwSzfp262o32n7S4Xo58YxnWqcCGvkGhN-axWG80-jFr0pL9BSHy1hrAsNu8F3SK2VrgFAVcCV3saBdPdjCjN6ZtBlfTIt67rxcXbmDVJ8kjg" alt="Evening Resepsi reception celebration" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Evening Resepsi</span>
+              <span class="font-label text-label-sm uppercase text-accent">Reception</span>
+            </figcaption>
+          </figure>
+
+          <figure class="wedding-gallery-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Morning preparation photo">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDlp24C_mbzuXde4gC7qOF-wGlyRumzEqAbU_u5OsARbeHK-UtNLhw-oopD9f42R9dRRumOJjUh-fRDyZvNlBSLpvdWzF1CrUBrROBCRujKT5NOe64EJcYKYJ20GnL6tX5b2V0sAd756Hl0KLzA9CM2lmC5Oki4l0mbfeFKqee7KUH1UJ-nq1aKqh2d2zfb4hPJXjmZgyUjq3hTdPV3lfgVhwb50YfqjC2MzvV3kqM79lKAfHWrTrtfPOPr" alt="Morning bridal preparation" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Bridal Morning</span>
+              <span class="font-label text-label-sm uppercase text-accent">Preparation</span>
+            </figcaption>
+          </figure>
+
+          <figure class="wedding-gallery-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Bridal bouquet details photo">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxMz4Vcsg2QHiFwAt_sWfWi3x_ZHd8buRgvOs34elXgZuMqXS5iIZhMKMYyjpcULZ7IPGBX6ieLrU0GwKKoy8unRml5knzwX7wGIYK5STqHpch3LuT6NBcfKTUZSGISBIRWtqX_hdy_P56d4rHU2kUCXNKT46DiwDiEG0m2oDJLgfW03xuOLJSdRD27c9zg7B0anBTwXRL7Bkn67GXZX7Y5pAqsZlYq7n41hBQgelLRw-qrUqjYhxy9OX3ABX9b_I" alt="White orchid bridal bouquet and rings" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Orchid &amp; Rings</span>
+              <span class="font-label text-label-sm uppercase text-accent">Details</span>
+            </figcaption>
+          </figure>
+
+          <figure class="wedding-gallery-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Garden dusk walk photo">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD__fVVgd8Ru5FP0sQ5l2cr0Zh4qrqbSfxhy7vuJRsCssAy1mdZuFvzlB5Vlp3aZQKDfNFxdO68Y2QkEiMnZtQQn4r4ooTj2YJMlfBfeapYsNpt91m4q3vxZWgVtpUQbv8mKJTlMaR6yO27N2J6Lvsvhf8uRqzkD5qjaie8qUm8qi_IaWgXVcknw_NzgODO1zY4YXEXbB8nALXxDE9uQwJU0mzD8PKEdnd8bD9xuGkSa-exCn0XMKz0x2CTZnI" alt="Couple walking in twilight garden" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Twilight Garden</span>
+              <span class="font-label text-label-sm uppercase text-accent">Portrait</span>
+            </figcaption>
+          </figure>
+
+          <figure class="wedding-gallery-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Ring exchange photo">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7lTt5yfduhTJBhKq7aulTV_8oiI6_9rpvBRc5jxiPlOnpAWwrphyNy5nATcR10MSqGwiXVStUHpbNYnOTdgfhX0tdyd-4FnutoVFIAQ4UiDO9omziB7h-yQUoQVY9lD4tUnct5LXbQZ_wsHSPuZxDQy60oDOxxbn4n4bqyuMgH0sQoZ6Dh4U3ccxPwSZ_pq54GMTMoSLiKGOyPdDUFF--BoHBcEjHn4Iybt_0gortC0ynbDrJ_wPPCJWRTWs" alt="Couple holding hands with wedding bands" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Vow Exchange</span>
+              <span class="font-label text-label-sm uppercase text-accent">Intimate</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking CTA Bar -->
+    <section id="booking-cta" class="py-12 md:py-16 bg-soft-mist/60">
+      <div class="max-w-[1140px] mx-auto px-page-margin">
+        <div class="reveal-on-scroll rounded border border-light-outline bg-light-surface p-gutter-lg md:p-gutter-xl flex flex-col lg:flex-row items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs text-center lg:text-left">
+            <span class="font-label text-label-sm uppercase text-accent">Reserve Your Wedding Date</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-md uppercase text-light-on-surface">READY TO BOOK YOUR WEDDING?</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Check availability or customize your Akad &amp; Resepsi bundle directly with our team.</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md shrink-0">
+            <a href="https://wa.me/6285798733941?text=Halo%20Visualize%20Photography,%20saya%20ingin%20konsultasi%20paket%20Wedding." target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-6 py-3 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-accent">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
+              <span class="tabular-nums">+62 857-9873-3941</span>
+            </a>
+            <a href="https://wa.me/6285793712317?text=Halo%20Visualize%20Photography,%20saya%20ingin%20konsultasi%20paket%20Wedding." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-primary text-primary bg-light-surface px-6 py-3 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-primary hover:text-on-primary">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
+              <span class="tabular-nums">+62 857-9371-2317</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Organic Wave Divider into Minimalist Dark Forest Footer -->
+  <div class="bg-soft-mist/60 leading-none overflow-hidden">
+    <svg class="w-full h-12 md:h-16 text-dark-surface block" viewBox="0 0 1440 80" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+      <path d="M0,48 C360,0 720,88 1080,32 C1260,4 1380,28 1440,42 L1440,80 L0,80 Z"></path>
+    </svg>
+  </div>
+
+  <!-- Minimalist Dark Forest Footer -->
+  <footer class="bg-dark-surface text-dark-on-surface py-12 md:py-16">
+    <div class="max-w-[1140px] mx-auto px-page-margin flex flex-col items-center text-center gap-gutter-lg">
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <svg class="w-10 h-10 text-on-forest-shadow" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 52C32 52 8 36.5 8 19.5C8 11.5 14.2 6 21.5 6C26.4 6 30.2 8.7 32 12.6C33.8 8.7 37.6 6 42.5 6C49.8 6 56 11.5 56 19.5C56 36.5 32 52 32 52Z" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M20.5 14.5C24.5 18.5 29.5 25 32 31.5C34.5 25 39.5 18.5 43.5 14.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-headline text-title-md uppercase text-on-forest-shadow">VISUALIZE</span>
+        <span class="font-title italic text-title-lg text-dark-on-surface-variant">Photography</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-gutter-md font-body text-body-md text-dark-on-surface-variant">
+        <span class="tabular-nums">+62 857-9873-3941</span>
+        <span aria-hidden="true">·</span>
+        <span class="tabular-nums">+62 857-9371-2317</span>
+        <span aria-hidden="true">·</span>
+        <span>@visualize_photo</span>
+      </div>
+
+      <p class="font-title italic text-headline-md text-on-forest-shadow">Let’s work together!</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Preview Modal -->
+  <div id="lightbox-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/90 flex items-center justify-center p-page-margin" role="dialog" aria-modal="true" aria-label="Wedding photo preview">
+    <div class="relative max-w-3xl w-full flex flex-col items-center gap-gutter-md">
+      <button id="lightbox-close" type="button" aria-label="Close preview" class="self-end inline-flex items-center justify-center w-10 h-10 rounded-full border border-on-forest-shadow/60 text-on-forest-shadow hover:bg-on-forest-shadow hover:text-forest-shadow transition-colors">
+        <span class="material-symbols-outlined text-body-lg">close</span>
+      </button>
+      <img id="lightbox-img" src alt class="max-h-[768px] w-auto rounded object-contain" data-stitch-vh="max-h-[768px]===max-h-[75vh]">
+      <p id="lightbox-caption" class="font-title italic text-title-lg text-on-forest-shadow"></p>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.hasAttribute('hidden');
+        if (isOpen) {
+          mobileMenu.setAttribute('hidden', '');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          mobileMenu.removeAttribute('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.setAttribute('hidden', '');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal-on-scroll');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Package comparison tabs
+    const wTabs = document.querySelectorAll('.w-tab-btn');
+    const wPanels = document.querySelectorAll('.w-panel');
+    wTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-wtab');
+        wTabs.forEach((t) => {
+          const isMatch = t.getAttribute('data-wtab') === key;
+          t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          t.className = isMatch
+            ? 'w-tab-btn rounded-full bg-primary text-on-primary px-6 py-2.5 font-body text-label-lg transition-colors duration-state-change'
+            : 'w-tab-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-6 py-2.5 font-body text-label-lg transition-colors duration-state-change hover:border-accent';
+        });
+        wPanels.forEach((panel) => {
+          if (panel.id === `wpanel-${key}`) {
+            panel.removeAttribute('hidden');
+          } else {
+            panel.setAttribute('hidden', '');
+          }
+        });
+      });
+    });
+
+    // Wedding gallery lightbox
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const galleryItems = document.querySelectorAll('.wedding-gallery-item');
+
+    function openLightbox(item) {
+      const img = item.querySelector('img');
+      const title = item.querySelector('figcaption span');
+      if (!img || !lightboxModal) return;
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = title ? title.textContent : '';
+      lightboxModal.removeAttribute('hidden');
+    }
+
+    function closeLightbox() {
+      if (lightboxModal) lightboxModal.setAttribute('hidden', '');
+    }
+
+    galleryItems.forEach((item) => {
+      item.addEventListener('click', () => openLightbox(item));
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(item);
+        }
+      });
+    });
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    if (lightboxModal) {
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+
+
+</body></html>
