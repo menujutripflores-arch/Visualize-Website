@@ -832,4 +832,390 @@
     );
     document.querySelectorAll('.vp-folder-card').forEach((fc) => folderObs.observe(fc));
   }
+
+  // 11. Studio CMS Live Hydration & Real-Time Sync (Prices, Packages, Galleries, Contacts & Copy)
+  const CMS_STORAGE_KEY = 'vp_cms_state_v1';
+  const CMS_CHANNEL_NAME = 'vp_cms_sync';
+  const pageName = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+
+  // Ensure every public page footer includes a discreet Admin CMS link
+  const footerNavList = document.querySelector('body > footer ul');
+  if (footerNavList && !Array.from(footerNavList.querySelectorAll('a')).some((a) => /admin cms/i.test(a.textContent || ''))) {
+    const li = document.createElement('li');
+    li.innerHTML = '<a href="cms/login.html" class="hover:text-on-forest-shadow transition-colors">Admin CMS</a>';
+    footerNavList.appendChild(li);
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function normalizeWaDigits(raw, fallback) {
+    const digits = String(raw || '').replace(/\D/g, '');
+    if (!digits) return fallback || '6285798733941';
+    return digits.startsWith('0') ? '62' + digits.slice(1) : digits;
+  }
+
+  function compactPriceLabel(startingFrom) {
+    return String(startingFrom || '').replace(/^from\s+/i, '').trim() || startingFrom;
+  }
+
+  function renderStandardPackageGrid(container, catObj, waDigits) {
+    if (!container || !catObj || !Array.isArray(catObj.items)) return;
+    const visibleItems = catObj.items.filter((item) => item.visible !== false);
+    if (!visibleItems.length) return;
+
+    container.innerHTML = visibleItems
+      .map((pkg) => {
+        const isFeat = Boolean(pkg.featured);
+        const borderCls = isFeat ? 'border-primary' : 'border-light-outline';
+        const badgeCls = isFeat
+          ? 'bg-primary text-on-primary'
+          : 'border border-primary text-primary';
+        const btnCls = isFeat
+          ? 'bg-primary text-on-primary hover:bg-accent'
+          : 'border border-primary text-primary bg-light-surface hover:bg-primary hover:text-on-primary';
+        const waText = encodeURIComponent(
+          `Halo Visualize Photography, saya tertarik booking ${catObj.label || ''} ${pkg.title} (Rp ${pkg.price}).`
+        );
+        const includesHtml = (pkg.includes || [])
+          .map(
+            (inc) =>
+              `<li class="flex items-start gap-gutter-sm"><span class="material-symbols-outlined text-accent text-body-lg shrink-0" aria-hidden="true">check</span><span>${escapeHtml(inc)}</span></li>`
+          )
+          .join('');
+
+        return `
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded border ${borderCls} bg-light-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg is-visible">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline/60 pb-gutter-md">
+                <h3 class="font-title text-title-lg text-light-on-surface">${escapeHtml(pkg.title)}</h3>
+                <span class="inline-flex items-center rounded-full ${badgeCls} px-3.5 py-1 font-body text-label-lg tabular-nums shrink-0">Rp ${escapeHtml(pkg.price)}</span>
+              </header>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                ${includesHtml}
+              </ul>
+            </div>
+            <footer>
+              <a href="https://wa.me/${waDigits}?text=${waText}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center rounded-full ${btnCls} px-6 py-2.5 font-body text-label-lg uppercase transition-colors duration-state-change">Book This Package</a>
+            </footer>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  function updateFiguresInPlace(figures, slots) {
+    if (!figures || !figures.length || !Array.isArray(slots)) return;
+    figures.forEach((fig, idx) => {
+      const slot = slots[idx];
+      if (!slot) return;
+      const img = fig.querySelector('img');
+      if (img && slot.img) {
+        img.src = slot.img;
+        if (slot.alt) img.alt = slot.alt;
+      }
+      const spans = fig.querySelectorAll('figcaption span');
+      if (spans[0] && slot.title) spans[0].textContent = slot.title;
+      if (spans[1] && slot.tag) spans[1].textContent = slot.tag;
+    });
+  }
+
+  let activeCmsInquiryTemplate = null;
+  let activeCmsWaDigits = '6285798733941';
+
+  const publicBookingForm = document.getElementById('booking-form');
+  if (publicBookingForm) {
+    publicBookingForm.addEventListener(
+      'submit',
+      (e) => {
+        if (!activeCmsInquiryTemplate) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const name = (document.getElementById('form-name')?.value || '').trim();
+        const service = document.getElementById('form-service')?.value || '';
+        const date = document.getElementById('form-date')?.value || '';
+        const location = (document.getElementById('form-location')?.value || '').trim();
+        const notes = (document.getElementById('form-notes')?.value || '').trim() || '-';
+        const msg = activeCmsInquiryTemplate
+          .replace(/\{name\}/g, name)
+          .replace(/\{service\}/g, service)
+          .replace(/\{date\}/g, date)
+          .replace(/\{location\}/g, location)
+          .replace(/\{notes\}/g, notes);
+        const fb = document.getElementById('form-feedback');
+        if (fb) fb.textContent = 'Opening WhatsApp with your booking details...';
+        window.open(`https://wa.me/${activeCmsWaDigits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      },
+      true
+    );
+  }
+
+  function applyCmsStateToPublicPage(state) {
+    if (!state || typeof state !== 'object') return;
+
+    const contacts = state.contacts || {};
+    const wa1Digits = normalizeWaDigits(contacts.waPrimaryDigits || contacts.waPrimary, '6285798733941');
+    const wa2Digits = normalizeWaDigits(contacts.waSecondaryDigits || contacts.waSecondary, '6285793712317');
+    activeCmsWaDigits = wa1Digits;
+    if (contacts.inquiryTemplate) activeCmsInquiryTemplate = contacts.inquiryTemplate;
+
+    // A. Update Navbar Dropdown & Homepage Service Card "Starting From" badges
+    const pkgs = state.packages || {};
+    const ddPriceMap = [
+      pkgs['wedding-photo']?.startingFrom,
+      pkgs['prewedding']?.startingFrom,
+      pkgs['photoshoot']?.startingFrom,
+      pkgs['graduation']?.startingFrom,
+      pkgs['wcc']?.startingFrom,
+      pkgs['addons']?.startingFrom
+    ];
+    document.querySelectorAll('#vp-services-dropdown .vp-dd-item .vp-dd-price').forEach((badge, idx) => {
+      if (ddPriceMap[idx]) badge.textContent = compactPriceLabel(ddPriceMap[idx]);
+    });
+
+    const homeServiceCards = document.querySelectorAll('#services [data-component-type="card"]');
+    const homeCardPriceMap = [
+      pkgs['wedding-photo']?.startingFrom,
+      pkgs['prewedding']?.startingFrom,
+      pkgs['wcc']?.startingFrom,
+      pkgs['photoshoot']?.startingFrom,
+      pkgs['graduation']?.startingFrom,
+      pkgs['addons']?.startingFrom
+    ];
+    homeServiceCards.forEach((card, idx) => {
+      const sp = card.querySelector('span.text-accent');
+      if (sp && homeCardPriceMap[idx]) sp.textContent = homeCardPriceMap[idx];
+    });
+
+    // B. Update Package Grids on Homepage & Dedicated Service Subpages
+    if (state.cmsPublished) {
+      renderStandardPackageGrid(document.getElementById('ppanel-wedding'), pkgs['wedding-photo'], wa1Digits);
+      renderStandardPackageGrid(document.getElementById('ppanel-bundle'), pkgs['wedding-bundle'], wa1Digits);
+      renderStandardPackageGrid(document.getElementById('ppanel-prewedding'), pkgs['prewedding'], wa1Digits);
+      renderStandardPackageGrid(document.getElementById('ppanel-wcc'), pkgs['wcc'], wa1Digits);
+      renderStandardPackageGrid(document.getElementById('ppanel-graduation'), pkgs['graduation'], wa1Digits);
+      renderStandardPackageGrid(document.getElementById('ppanel-photoshoot'), pkgs['photoshoot'], wa1Digits);
+      renderStandardPackageGrid(document.getElementById('ppanel-addons'), pkgs['addons'], wa1Digits);
+
+      if (pageName === 'wedding_photography_bundle_packages.html') {
+        renderStandardPackageGrid(document.getElementById('wpanel-photo'), pkgs['wedding-photo'], wa1Digits);
+        renderStandardPackageGrid(document.getElementById('wpanel-bundle'), pkgs['wedding-bundle'], wa1Digits);
+      } else if (pageName === 'pre_wedding_photography.html') {
+        renderStandardPackageGrid(document.querySelector('#pricelist .grid'), pkgs['prewedding'], wa1Digits);
+      } else if (pageName === 'photoshoot_engagement_birthday_family_maternity.html') {
+        renderStandardPackageGrid(document.querySelector('#pricelist .grid'), pkgs['photoshoot'], wa1Digits);
+      } else if (pageName === 'graduation_wisuda.html') {
+        renderStandardPackageGrid(document.querySelector('#pricelist .grid'), pkgs['graduation'], wa1Digits);
+      }
+    }
+
+    // C. Update Hero Banners, 3D Album Folders & 6-Slot Service Galleries in-place
+    const media = state.media || {};
+    if (media.heroes) {
+      if ((pageName === '' || pageName === 'index.html') && media.heroes.home && heroBgImg) {
+        heroBgImg.src = media.heroes.home;
+      } else if (pageName === 'wedding_photography_bundle_packages.html' && media.heroes.wedding && heroBgImg) {
+        heroBgImg.src = media.heroes.wedding;
+      } else if (pageName === 'pre_wedding_photography.html' && media.heroes.prewed && heroBgImg) {
+        heroBgImg.src = media.heroes.prewed;
+      }
+    }
+
+    if (media.folders) {
+      const folderCards = document.querySelectorAll('#curated-albums .vp-folder-card');
+      const folderKeys = ['wedding', 'prewedding', 'milestone'];
+      folderCards.forEach((card, fIdx) => {
+        const imgs = card.querySelectorAll('.vp-folder-photo img');
+        const sources = media.folders[folderKeys[fIdx]] || [];
+        imgs.forEach((imgEl, sIdx) => {
+          if (sources[sIdx]) imgEl.src = sources[sIdx];
+        });
+      });
+    }
+
+    const gals = state.galleries || {};
+    updateFiguresInPlace(document.querySelectorAll('#wedding-gallery figure[role="button"]'), gals.wedding);
+    updateFiguresInPlace(document.querySelectorAll('#prewedding-gallery figure[role="button"]'), gals.prewedding);
+    updateFiguresInPlace(document.querySelectorAll('#photoshoot-gallery figure[role="button"]'), gals.photoshoot);
+    updateFiguresInPlace(document.querySelectorAll('#graduation-gallery figure[role="button"]'), gals.graduation);
+
+    // Homepage #portfolio-grid category-matched in-place update
+    const homePortfolioGrid = document.getElementById('portfolio-grid');
+    if (homePortfolioGrid && state.cmsPublished) {
+      ['wedding', 'prewedding', 'photoshoot', 'graduation', 'wcc', 'maternity'].forEach((cat) => {
+        const matchingFigs = Array.from(homePortfolioGrid.querySelectorAll(`figure[data-category="${cat}"]`));
+        if (matchingFigs.length && Array.isArray(gals[cat])) {
+          updateFiguresInPlace(matchingFigs, gals[cat]);
+        }
+      });
+    }
+
+    // D. Update WhatsApp Links, Phone Badges, Instagram, Emails, Tagline & Booking Options
+    document.querySelectorAll('a[href*="wa.me/"]').forEach((a) => {
+      const href = a.getAttribute('href') || '';
+      const isSecondary = href.includes('6285793712317');
+      const targetDigits = isSecondary ? wa2Digits : wa1Digits;
+      a.setAttribute('href', href.replace(/wa\.me\/\d+/, 'wa.me/' + targetDigits));
+
+      const numSpan = a.querySelector('.tabular-nums');
+      if (numSpan && /WhatsApp:/i.test(numSpan.textContent || '')) {
+        numSpan.textContent = 'WhatsApp: ' + (isSecondary ? contacts.waSecondary || '+62 857-9371-2317' : contacts.waPrimary || '+62 857-9873-3941');
+      }
+    });
+
+    if (contacts.tagline) {
+      const heroTagline = document.querySelector('#home p.max-w-prose');
+      if (heroTagline) heroTagline.textContent = contacts.tagline;
+    }
+
+    const heroBadgeSpans = document.querySelectorAll('#home .rounded-full span[data-design-text-token="label-lg"]');
+    if (heroBadgeSpans[0] && contacts.waPrimary) heroBadgeSpans[0].textContent = contacts.waPrimary;
+    if (heroBadgeSpans[1] && contacts.instagram) heroBadgeSpans[1].textContent = contacts.instagram;
+
+    document.querySelectorAll('footer span, #contact span').forEach((sp) => {
+      const txt = (sp.textContent || '').trim();
+      if (txt === '@visualize_photo' && contacts.instagram) sp.textContent = contacts.instagram;
+      else if (txt === 'www.visualizephoto.com' && contacts.website) sp.textContent = contacts.website;
+      else if (txt.startsWith('Email:') && contacts.emailPrimary) {
+        sp.textContent = `Email: ${contacts.emailPrimary}${contacts.emailSecondary ? ' / ' + contacts.emailSecondary : ''}`;
+      } else if (txt.startsWith('Website:') && contacts.website) {
+        sp.textContent = `Website: ${contacts.website}`;
+      }
+    });
+
+    const formServiceSelect = document.getElementById('form-service');
+    if (formServiceSelect && Array.isArray(contacts.bookingServices) && contacts.bookingServices.length) {
+      formServiceSelect.innerHTML = contacts.bookingServices
+        .map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
+        .join('');
+    }
+
+    // E. Update Client Testimonials & Homepage Copy
+    if (state.cmsPublished && Array.isArray(state.testimonials)) {
+      const visibleTests = state.testimonials.filter((t) => t.visible !== false);
+      const clientSlides = document.querySelectorAll('#our-clients .client-slide');
+      if (clientSlides.length && visibleTests.length) {
+        clientSlides.forEach((slide, groupIdx) => {
+          const slice = visibleTests.slice(groupIdx * 3, groupIdx * 3 + 3);
+          if (!slice.length && groupIdx > 0) {
+            slide.innerHTML = '';
+            return;
+          }
+          slide.innerHTML = slice
+            .map(
+              (t) => `
+            <article class="h-full rounded border border-dark-outline/70 bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">${escapeHtml(t.service || 'Client Story')}</span>
+                  <span class="material-symbols-outlined text-dark-on-surface-variant text-body-lg" aria-hidden="true">format_quote</span>
+                </div>
+                <p class="font-title italic text-title-lg text-on-forest-shadow text-pretty">“${escapeHtml(t.quote)}”</p>
+              </div>
+              <footer class="border-t border-dark-outline/50 pt-gutter-sm flex flex-col gap-0.5">
+                <span class="font-body text-label-lg text-on-forest-shadow">${escapeHtml(t.name)}</span>
+                <span class="font-body text-body-md text-dark-on-surface-variant">${escapeHtml(t.location || '')}</span>
+              </footer>
+            </article>
+          `
+            )
+            .join('');
+        });
+      }
+    }
+
+    if (state.cmsPublished && state.copy) {
+      const statsStrip = document.querySelector('#why-visualize .bg-soft-mist\\/40');
+      if (statsStrip && Array.isArray(state.copy.trustStats)) {
+        const statLabels = statsStrip.querySelectorAll('span.font-label');
+        state.copy.trustStats.forEach((val, idx) => {
+          if (statLabels[idx] && val) statLabels[idx].textContent = val;
+        });
+      }
+
+      if (Array.isArray(state.copy.whyPillars)) {
+        const whyCards = document.querySelectorAll('#why-visualize .grid article');
+        state.copy.whyPillars.forEach((raw, idx) => {
+          if (!whyCards[idx] || !raw) return;
+          const parts = raw.split(/\s+[—–-]\s+/);
+          const h3 = whyCards[idx].querySelector('h3');
+          const p = whyCards[idx].querySelector('p');
+          if (parts.length >= 2) {
+            if (h3) h3.textContent = parts[0].trim();
+            if (p) p.textContent = parts.slice(1).join(' — ').trim();
+          } else if (p) {
+            p.textContent = raw;
+          }
+        });
+      }
+
+      if (Array.isArray(state.copy.journeySteps)) {
+        const journeyCards = document.querySelectorAll('#contact .mb-16 .grid > div');
+        state.copy.journeySteps.forEach((raw, idx) => {
+          if (!journeyCards[idx] || !raw) return;
+          const parts = raw.split(/\s+[—–-]\s+/);
+          const h3 = journeyCards[idx].querySelector('h3');
+          const p = journeyCards[idx].querySelector('p');
+          if (parts.length >= 2) {
+            if (h3) h3.textContent = parts[0].trim();
+            if (p) p.textContent = parts.slice(1).join(' — ').trim();
+          } else if (p) {
+            p.textContent = raw;
+          }
+        });
+      }
+    }
+  }
+
+  // Load CMS data from localStorage immediately, then check /site-data.json for cloud-deployed updates
+  let localCmsState = null;
+  try {
+    localCmsState = JSON.parse(localStorage.getItem(CMS_STORAGE_KEY) || 'null');
+  } catch (_) {}
+
+  if (localCmsState) {
+    applyCmsStateToPublicPage(localCmsState);
+  }
+
+  fetch('site-data.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((remoteState) => {
+      if (!remoteState) return;
+      if (!localCmsState) {
+        if (remoteState.cmsPublished) applyCmsStateToPublicPage(remoteState);
+        return;
+      }
+      // If cloud-deployed site-data.json is newer than browser localStorage, prefer cloud state
+      if (
+        remoteState.cmsPublished &&
+        remoteState.updatedAt &&
+        (!localCmsState.updatedAt || remoteState.updatedAt > localCmsState.updatedAt)
+      ) {
+        applyCmsStateToPublicPage(remoteState);
+      }
+    })
+    .catch(() => {});
+
+  if ('BroadcastChannel' in window) {
+    const bc = new BroadcastChannel(CMS_CHANNEL_NAME);
+    bc.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'cms-publish' && e.data.state) {
+        applyCmsStateToPublicPage(e.data.state);
+      }
+    });
+  }
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === CMS_STORAGE_KEY && e.newValue) {
+      try {
+        applyCmsStateToPublicPage(JSON.parse(e.newValue));
+      } catch (_) {}
+    }
+  });
 })();
+

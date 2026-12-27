@@ -1,0 +1,550 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VISUALIZE Photography — CMS Galleries &amp; Hero Media</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A3B28',
+        'on-primary': '#FFFFFF',
+        'accent': '#7A734E',
+        'on-accent': '#FFFFFF',
+        'forest-shadow': '#0D130E',
+        'on-forest-shadow': '#FFFFFF',
+        'soft-mist': '#EAEAEA',
+        'on-soft-mist': '#1F2420',
+        'outline-subtle': '#C2C8C0',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F2420',
+        'light-surface-container': '#EAEAEA',
+        'light-on-surface-variant': '#424842',
+        'light-outline': '#C2C8C0',
+        'dark-surface': '#0D130E',
+        'dark-on-surface': '#E5E7E4',
+        'dark-surface-container': '#171D18',
+        'dark-on-surface-variant': '#C2C8C0',
+        'dark-outline': '#5A6059',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '0.2em', fontWeight: '300' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0.18em', fontWeight: '300' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0.18em', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0.15em', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.12em', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.16em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '700ms',
+        'image-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-hover': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-soft-mist text-light-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-soft-mist" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/60 lg:hidden"></div>
+
+    <!-- Left Collapsible Dark-Forest Sidebar (#0D130E, 250px wide) -->
+    <aside id="cms-sidebar" aria-label="CMS Navigation" class="fixed lg:sticky top-0 left-0 z-50 lg:z-30 min-h-[1024px] lg:h-[1024px] w-[250px] shrink-0 bg-dark-surface text-dark-on-surface border-r border-dark-outline/40 flex flex-col justify-between p-gutter-md -translate-x-full lg:translate-x-0 transition-transform duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen|||lg:h-[1024px]===lg:h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-dark-outline/40">
+          <a href="../index.html" class="flex items-center gap-gutter-sm text-on-forest-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+            <svg class="w-8 h-8 text-on-forest-shadow shrink-0" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M32 52C32 52 8 36.5 8 19.5C8 11.5 14.2 6 21.5 6C26.4 6 30.2 8.7 32 12.6C33.8 8.7 37.6 6 42.5 6C49.8 6 56 11.5 56 19.5C56 36.5 32 52 32 52Z" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M21 15C24.5 18.5 29.5 25 32 31C34.5 25 39.5 18.5 43 15" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <div class="flex flex-col leading-none">
+              <span class="font-headline text-label-sm uppercase text-on-forest-shadow">VISUALIZE</span>
+              <span class="font-title italic text-body-md text-dark-on-surface-variant">Photography CMS</span>
+            </div>
+          </a>
+          <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border border-dark-outline text-on-forest-shadow">
+            <span class="material-symbols-outlined text-body-md">close</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-1.5" aria-label="Workspace modules">
+          <a href="overview.html" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-on-forest-shadow transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="index.html" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-on-forest-shadow transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">sell</span>
+            <span>Packages &amp; Pricing</span>
+          </a>
+          <a href="galleries.html" aria-current="page" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">photo_library</span>
+            <span>Galleries &amp; Hero Media</span>
+          </a>
+          <a href="contacts.html" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-on-forest-shadow transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">chat</span>
+            <span>Contacts &amp; WhatsApp</span>
+          </a>
+          <a href="testimonials.html" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-on-forest-shadow transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">format_quote</span>
+            <span>Testimonials &amp; Copy</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-dark-outline/40">
+        <a href="../index.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between rounded-full border border-dark-outline px-4 py-2 font-body text-label-lg text-on-forest-shadow hover:bg-dark-surface-container transition-colors">
+          <span>View Live Site</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+        </a>
+        <p class="font-body text-body-md text-dark-on-surface-variant px-2 truncate">visualize-website-web.vercel.app</p>
+        <div class="flex items-center gap-gutter-sm px-2 pt-1">
+          <div class="w-9 h-9 rounded-full bg-dark-surface-container border border-dark-outline flex items-center justify-center font-label text-label-sm text-on-forest-shadow shrink-0">VP</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-body text-label-lg text-on-forest-shadow truncate">Studio Owner</span>
+            <span class="font-body text-body-md text-dark-on-surface-variant truncate">Admin · Est. 2020</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Sticky Top Action Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline px-page-margin py-gutter-md">
+        <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline text-light-on-surface">
+              <span class="material-symbols-outlined text-body-lg">menu</span>
+            </button>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm uppercase text-accent">CMS / Content Manager</span>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 class="font-headline text-title-md md:text-headline-lg-mobile uppercase text-light-on-surface">Galleries &amp; Hero Media</h1>
+                <span id="sync-status-badge" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline bg-soft-mist/60 px-3 py-0.5 font-body text-label-lg text-light-on-surface">
+                  <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-primary"></span>
+                  <span id="sync-status-text">All changes synced</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button id="discard-btn" type="button" class="inline-flex items-center justify-center rounded-full border border-light-outline bg-light-surface text-light-on-surface px-5 py-2 font-body text-label-lg transition-colors duration-state-change hover:border-primary">Discard</button>
+            <button id="publish-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-2 font-body text-label-lg transition-colors duration-state-change hover:bg-accent">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">publish</span>
+              <span>Save &amp; Publish Changes</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="view-galleries" class="flex-1 p-page-margin pb-24">
+        <div class="max-w-[1200px] mx-auto flex flex-col gap-gutter-lg">
+
+          <!-- Service Gallery Selector -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Gallery categories">
+            <button type="button" data-gal-cat="wedding" class="gal-cat-btn rounded-full bg-primary text-on-primary px-4 py-2 font-body text-label-lg transition-colors">Wedding (6)</button>
+            <button type="button" data-gal-cat="prewedding" class="gal-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors">Pre-wedding (6)</button>
+            <button type="button" data-gal-cat="photoshoot" class="gal-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors">Photoshoot (6)</button>
+            <button type="button" data-gal-cat="graduation" class="gal-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors">Graduation / Wisuda (6)</button>
+            <button type="button" data-gal-cat="wcc" class="gal-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors">WCC (6)</button>
+            <button type="button" data-gal-cat="maternity" class="gal-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors">Maternity (6)</button>
+          </div>
+
+          <!-- Clear Rule Indicator Banner -->
+          <div class="rounded-md border border-accent/50 bg-light-surface p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-accent text-headline-md shrink-0" aria-hidden="true">info</span>
+            <p class="font-body text-body-md text-light-on-surface">
+              Each service displays <strong>6 curated photos total</strong> — Slots 1 to 3 appear in the initial preview; Slots 4 to 6 appear when visitors click <strong>‘Show More — Full Gallery’</strong>.
+            </p>
+          </div>
+
+          <!-- Row 1: TOP 3 MAIN PREVIEW SLOTS -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-label text-label-sm uppercase text-light-on-surface">TOP 3 MAIN PREVIEW SLOTS (Shown Initially)</h2>
+              <span class="font-body text-body-md text-light-on-surface-variant">Slots #1 – #3</span>
+            </div>
+            <div id="gallery-row-preview" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md"></div>
+          </div>
+
+          <!-- Row 2: EXPANDED FULL GALLERY SLOTS -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-label text-label-sm uppercase text-light-on-surface">EXPANDED FULL GALLERY SLOTS (Shown on ‘Show More’)</h2>
+              <span class="font-body text-body-md text-light-on-surface-variant">Slots #4 – #6</span>
+            </div>
+            <div id="gallery-row-expanded" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md"></div>
+          </div>
+
+          <!-- Hero Banner & 3D Curated Album Folder Covers -->
+          <div class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="border-b border-light-outline/60 pb-gutter-md">
+              <span class="font-label text-label-sm uppercase text-accent">Homepage &amp; Service Banners</span>
+              <h2 class="font-title text-headline-md text-light-on-surface">Hero Banner &amp; 3D Curated Album Folder Covers</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Swap the full-bleed Hero Banner image of each page and the 3 fan-out photos inside the 3D Interactive Album Folders.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <div class="rounded border border-light-outline p-gutter-md flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase text-light-on-surface">Homepage Hero Banner</span>
+                <div class="aspect-[16/9] rounded overflow-hidden bg-dark-surface">
+                  <img id="hero-img-home" src="../images/01-twilight-garden-wedding.jpg" alt="Homepage Hero" class="w-full h-full object-cover">
+                </div>
+                <button type="button" data-pick-target="hero-img-home" class="photo-pick-btn w-full rounded-full border border-light-outline px-4 py-1.5 font-body text-label-lg hover:border-primary transition-colors">Replace Hero Photo</button>
+              </div>
+              <div class="rounded border border-light-outline p-gutter-md flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase text-light-on-surface">Wedding Page Hero</span>
+                <div class="aspect-[16/9] rounded overflow-hidden bg-dark-surface">
+                  <img id="hero-img-wedding" src="../images/08-wedding-pendopo-banner.jpg" alt="Wedding Hero" class="w-full h-full object-cover">
+                </div>
+                <button type="button" data-pick-target="hero-img-wedding" class="photo-pick-btn w-full rounded-full border border-light-outline px-4 py-1.5 font-body text-label-lg hover:border-primary transition-colors">Replace Hero Photo</button>
+              </div>
+              <div class="rounded border border-light-outline p-gutter-md flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase text-light-on-surface">Pre-wedding Hero</span>
+                <div class="aspect-[16/9] rounded overflow-hidden bg-dark-surface">
+                  <img id="hero-img-prewed" src="../images/11-bali-coastline-prewedding.jpg" alt="Pre-wedding Hero" class="w-full h-full object-cover">
+                </div>
+                <button type="button" data-pick-target="hero-img-prewed" class="photo-pick-btn w-full rounded-full border border-light-outline px-4 py-1.5 font-body text-label-lg hover:border-primary transition-colors">Replace Hero Photo</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md">
+              <div class="rounded border border-light-outline bg-soft-mist/30 p-gutter-md flex flex-col gap-gutter-sm">
+                <span class="font-title text-title-lg text-light-on-surface">Wedding &amp; Nusantara</span>
+                <div class="grid grid-cols-3 gap-2">
+                  <img id="folder-wed-1" src="../images/02-javanese-akad.jpg" alt="Folder Wedding 1" class="aspect-[3/4] w-full object-cover rounded cursor-pointer" data-pick-target="folder-wed-1">
+                  <img id="folder-wed-2" src="../images/09-minang-resepsi.jpg" alt="Folder Wedding 2" class="aspect-[3/4] w-full object-cover rounded cursor-pointer" data-pick-target="folder-wed-2">
+                  <img id="folder-wed-3" src="../images/10-anggrek-wedding-rings.jpg" alt="Folder Wedding 3" class="aspect-[3/4] w-full object-cover rounded cursor-pointer" data-pick-target="folder-wed-3">
+                </div>
+                <span class="font-body text-body-md text-light-on-surface-variant">Click any fan-out card to swap image</span>
+              </div>
+              <div class="rounded border border-light-outline bg-soft-mist/30 p-gutter-md flex flex-col gap-gutter-sm">
+                <span class="font-title text-title-lg text-light-on-surface">Pre-wedding Stories</span>
+                <div class="grid grid-cols-3 gap-2">
+                  <img id="folder-pre-1" src="../images/03-pine-forest-prewedding.jpg" alt="Folder Prewed 1" class="aspect-[3/4] w-full object-cover rounded cursor-pointer" data-pick-target="folder-pre-1">
+                  <img id="folder-pre-2" src="../images/12-tenun-meadow-prewedding.jpg" alt="Folder Prewed 2" class="aspect-[3/4] w-full object-cover rounded cursor-pointer" data-pick-target="folder-pre-2">
+                  <img id="folder-pre-3" src="../images/14-flores-cliff-prewedding.jpg" alt="Folder Prewed 3" class="aspect-[3/4] w-full object-cover rounded cursor-pointer" data-pick-target="folder-pre-3">
+                </div>
+                <span class="font-body text-body-md text-light-on-surface-variant">Click any fan-out card to swap image</span>
+              </div>
+              <div class="rounded border border-light-outline bg-soft-mist/30 p-gutter-md flex flex-col gap-gutter-sm">
+                <span class="font-title text-title-lg text-light-on-surface">Milestone Sessions</span>
+                <div class="grid grid-cols-3 gap-2">
+                  <img id="folder-mile-1" src="../images/06-campus-wisuda-family.jpg" alt="Folder Milestone 1" class="aspect-[3/4] w-full object-cover rounded cursor-pointer" data-pick-target="folder-mile-1">
+                  <img id="folder-mile-2" src="../images/05-botanical-maternity.jpg" alt="Folder Milestone 2" class="aspect-[3/4] w-full object-cover rounded cursor-pointer" data-pick-target="folder-mile-2">
+                  <img id="folder-mile-3" src="../images/07-lamaran-ring-exchange.jpg" alt="Folder Milestone 3" class="aspect-[3/4] w-full object-cover rounded cursor-pointer" data-pick-target="folder-mile-3">
+                </div>
+                <span class="font-body text-body-md text-light-on-surface-variant">Click any fan-out card to swap image</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Photo Picker Modal -->
+  <div id="photo-picker-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/80 flex items-center justify-center p-page-margin" role="dialog" aria-modal="true" aria-label="Select studio photo">
+    <div class="bg-light-surface rounded-md border border-light-outline max-w-3xl w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-light-outline/60 pb-gutter-sm">
+        <h3 class="font-title text-title-lg text-light-on-surface">Choose Studio Photo</h3>
+        <button id="close-photo-picker" type="button" aria-label="Close photo picker" class="w-8 h-8 rounded-full border border-light-outline flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-md">close</span>
+        </button>
+      </div>
+      <div id="photo-picker-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-h-[614px] overflow-y-auto p-1" data-stitch-vh="max-h-[614px]===max-h-[60vh]"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="cms-toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 rounded-full bg-dark-surface text-on-forest-shadow border border-dark-outline px-5 py-3 font-body text-label-lg shadow-lg flex items-center gap-2">
+    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+    <span id="cms-toast-text">Changes published to live website.</span>
+  </div>
+
+  <script data-stitch-original-script="1e7eca522953a8aa===../../images/hero_garden_wedding.jpg|||13ac67254ed8da1a===../../images/portfolio_wedding_akad.jpg|||070b7595b065d838===../../images/wedding_ceremony_hero.jpg|||91501dd04d8b45ee===../../images/wedding_resepsi_toast.jpg|||3487a4e10b6fcec1===../../images/wedding_detail_bouquet.jpg|||f96acd952d08ca07===../../images/portfolio_prewedding_forest.jpg|||fac0c5b72241b7a6===../../images/prewedding_beach_hero.jpg|||421c4238123d5b16===../../images/prewedding_meadow_walk.jpg|||1b1f04216b088fbb===../../images/prewedding_studio_minimal.jpg|||0f13fe6a5e082b6e===../../images/prewedding_sunset_cliff.jpg|||5c0262ab631a6d15===../../images/portfolio_wcc_bts.jpg|||84f773fbb6b349dd===../../images/wcc_bts_hero.jpg|||0a0ddfa300b96867===../../images/wcc_reel_prep.jpg|||f47f71612df17175===../../images/wcc_reel_firstlook.jpg|||04d5b0b8e3646d43===../../images/wcc_reel_confetti.jpg|||5ebf04969aebcb61===../../images/wcc_reel_reception.jpg|||d5d046a7d29139b7===../../images/portfolio_engagement.jpg|||1fbfb32e0481d9fa===../../images/portfolio_maternity.jpg|||1f1112ef1f72c34c===../../images/portfolio_graduation.jpg|||3d1d31416ffc9924===../../images/graduation_campus_hero.jpg|||eecc437b041b12fe===../../images/graduation_family_portrait.jpg|||dd62a7446614dc5b===../../images/graduation_friends_celebration.jpg|||4d88c90ac3e1fb51===../../images/photoshoot_editorial_hero.jpg|||03dda0c5416b1e9d===../../images/photoshoot_family_garden.jpg|||b8a1d3a7a1119479===../../images/photoshoot_birthday_intimate.jpg|||f0b0e1ba84e397d4===../../images/photoshoot_engagement_couple.jpg|||13ac67254ed8da1a===../../images/portfolio_wedding_akad.jpg|||91501dd04d8b45ee===../../images/wedding_resepsi_toast.jpg|||5c0262ab631a6d15===../../images/portfolio_wcc_bts.jpg|||3487a4e10b6fcec1===../../images/wedding_detail_bouquet.jpg|||1e7eca522953a8aa===../../images/hero_garden_wedding.jpg|||d5d046a7d29139b7===../../images/portfolio_engagement.jpg|||f96acd952d08ca07===../../images/portfolio_prewedding_forest.jpg|||fac0c5b72241b7a6===../../images/prewedding_beach_hero.jpg|||421c4238123d5b16===../../images/prewedding_meadow_walk.jpg|||1b1f04216b088fbb===../../images/prewedding_studio_minimal.jpg|||0f13fe6a5e082b6e===../../images/prewedding_sunset_cliff.jpg|||1e7eca522953a8aa===../../images/hero_garden_wedding.jpg|||f0b0e1ba84e397d4===../../images/photoshoot_engagement_couple.jpg|||1fbfb32e0481d9fa===../../images/portfolio_maternity.jpg|||03dda0c5416b1e9d===../../images/photoshoot_family_garden.jpg|||b8a1d3a7a1119479===../../images/photoshoot_birthday_intimate.jpg|||4d88c90ac3e1fb51===../../images/photoshoot_editorial_hero.jpg|||d5d046a7d29139b7===../../images/portfolio_engagement.jpg|||3d1d31416ffc9924===../../images/graduation_campus_hero.jpg|||eecc437b041b12fe===../../images/graduation_family_portrait.jpg|||dd62a7446614dc5b===../../images/graduation_friends_celebration.jpg|||1f1112ef1f72c34c===../../images/portfolio_graduation.jpg|||03dda0c5416b1e9d===../../images/photoshoot_family_garden.jpg|||4d88c90ac3e1fb51===../../images/photoshoot_editorial_hero.jpg|||84f773fbb6b349dd===../../images/wcc_bts_hero.jpg|||0a0ddfa300b96867===../../images/wcc_reel_prep.jpg|||f47f71612df17175===../../images/wcc_reel_firstlook.jpg|||04d5b0b8e3646d43===../../images/wcc_reel_confetti.jpg|||5ebf04969aebcb61===../../images/wcc_reel_reception.jpg|||5c0262ab631a6d15===../../images/portfolio_wcc_bts.jpg|||1fbfb32e0481d9fa===../../images/portfolio_maternity.jpg|||03dda0c5416b1e9d===../../images/photoshoot_family_garden.jpg|||4d88c90ac3e1fb51===../../images/photoshoot_editorial_hero.jpg|||421c4238123d5b16===../../images/prewedding_meadow_walk.jpg|||3487a4e10b6fcec1===../../images/wedding_detail_bouquet.jpg|||f0b0e1ba84e397d4===../../images/photoshoot_engagement_couple.jpg">
+    const studioImages = [
+      '../images/01-twilight-garden-wedding.jpg',
+      '../images/02-javanese-akad.jpg',
+      '../images/08-wedding-pendopo-banner.jpg',
+      '../images/09-minang-resepsi.jpg',
+      '../images/10-anggrek-wedding-rings.jpg',
+      '../images/03-pine-forest-prewedding.jpg',
+      '../images/11-bali-coastline-prewedding.jpg',
+      '../images/12-tenun-meadow-prewedding.jpg',
+      '../images/13-heritage-window-prewedding.jpg',
+      '../images/14-flores-cliff-prewedding.jpg',
+      '../images/04-bridal-morning-melati.jpg',
+      '../images/04-bridal-morning-melati.jpg',
+      '../images/02-javanese-akad.jpg',
+      '../images/07-lamaran-ring-exchange.jpg',
+      '../images/10-anggrek-wedding-rings.jpg',
+      '../images/09-minang-resepsi.jpg',
+      '../images/07-lamaran-ring-exchange.jpg',
+      '../images/05-botanical-maternity.jpg',
+      '../images/06-campus-wisuda-family.jpg',
+      '../images/20-wisuda-personal-portrait.jpg',
+      '../images/22-wisuda-father-batik.jpg',
+      '../images/21-wisuda-bouquet-celebration.jpg',
+      '../images/15-conservatory-banner.jpg',
+      '../images/17-botanical-garden-portrait.jpg',
+      '../images/18-milestone-celebration.jpg',
+      '../images/16-lamaran-kebaya-couple.jpg'
+    ];
+
+    const galleriesData = {
+      wedding: [
+        { img: '../images/02-javanese-akad.jpg', title: 'Sacred Akad', tag: 'Ceremony', alt: 'Indonesian Akad ceremony portrait' },
+        { img: '../images/09-minang-resepsi.jpg', title: 'Evening Resepsi', tag: 'Reception', alt: 'Evening Resepsi reception celebration' },
+        { img: '../images/04-bridal-morning-melati.jpg', title: 'Bridal Morning', tag: 'Preparation', alt: 'Morning bridal preparation' },
+        { img: '../images/10-anggrek-wedding-rings.jpg', title: 'Orchid & Rings', tag: 'Details', alt: 'White orchid bridal bouquet and rings' },
+        { img: '../images/01-twilight-garden-wedding.jpg', title: 'Twilight Garden', tag: 'Portrait', alt: 'Couple walking in twilight garden' },
+        { img: '../images/07-lamaran-ring-exchange.jpg', title: 'Vow Exchange', tag: 'Intimate', alt: 'Couple holding hands with wedding bands' }
+      ],
+      prewedding: [
+        { img: '../images/03-pine-forest-prewedding.jpg', title: 'Pine Mist Morning', tag: 'Forest', alt: 'Pre-wedding couple in misty pine forest' },
+        { img: '../images/11-bali-coastline-prewedding.jpg', title: 'Bali Shoreline', tag: 'Beach', alt: 'Couple walking on Bali black sand beach' },
+        { img: '../images/12-tenun-meadow-prewedding.jpg', title: 'Golden Meadow', tag: 'Nature', alt: 'Couple walking through highland meadow' },
+        { img: '../images/13-heritage-window-prewedding.jpg', title: 'Quiet Studio', tag: 'Indoor', alt: 'Minimalist indoor pre-wedding portrait' },
+        { img: '../images/14-flores-cliff-prewedding.jpg', title: 'Sunset Cliff', tag: 'Golden Hour', alt: 'Couple at sunset coastal cliff' },
+        { img: '../images/01-twilight-garden-wedding.jpg', title: 'Garden Walk', tag: 'Outdoor', alt: 'Romantic garden portrait' }
+      ],
+      photoshoot: [
+        { img: '../images/16-lamaran-kebaya-couple.jpg', title: 'Lamaran Kebaya', tag: 'Engagement', alt: 'Indonesian engagement couple in kebaya' },
+        { img: '../images/05-botanical-maternity.jpg', title: 'Botanical Maternity', tag: 'Maternity', alt: 'Greenhouse maternity portrait' },
+        { img: '../images/17-botanical-garden-portrait.jpg', title: 'Sunday Garden', tag: 'Family', alt: 'Indonesian family portrait in tropical garden' },
+        { img: '../images/18-milestone-celebration.jpg', title: 'Candlelight Dinner', tag: 'Birthday', alt: 'Intimate birthday celebration' },
+        { img: '../images/15-conservatory-banner.jpg', title: 'Studio Editorial', tag: 'Portrait', alt: 'Soft editorial studio portrait' },
+        { img: '../images/07-lamaran-ring-exchange.jpg', title: 'Ring Ceremony', tag: 'Engagement', alt: 'Engagement ring detail' }
+      ],
+      graduation: [
+        { img: '../images/20-wisuda-personal-portrait.jpg', title: 'Campus Milestone', tag: 'Wisuda', alt: 'Graduate in toga on Indonesian campus' },
+        { img: '../images/22-wisuda-father-batik.jpg', title: 'With Parents', tag: 'Family', alt: 'Graduate posing with proud parents' },
+        { img: '../images/21-wisuda-bouquet-celebration.jpg', title: 'Campus Friends', tag: 'Friends', alt: 'Graduates celebrating together' },
+        { img: '../images/06-campus-wisuda-family.jpg', title: 'Toga Portrait', tag: 'Personal', alt: 'Solo graduation portrait' },
+        { img: '../images/17-botanical-garden-portrait.jpg', title: 'Family Pride', tag: 'Family', alt: 'Family outdoor celebration' },
+        { img: '../images/15-conservatory-banner.jpg', title: 'Studio Keepsake', tag: 'Indoor', alt: 'Editorial graduation portrait' }
+      ],
+      wcc: [
+        { img: '../images/04-bridal-morning-melati.jpg', title: 'iPhone 13 BTS', tag: 'Behind the Scenes', alt: 'Wedding content creator filming candid moments' },
+        { img: '../images/02-javanese-akad.jpg', title: 'Morning Prep Reel', tag: 'Reels', alt: 'Bridal morning preparation clip' },
+        { img: '../images/07-lamaran-ring-exchange.jpg', title: 'First Look', tag: 'Story', alt: 'Emotional first look moment' },
+        { img: '../images/10-anggrek-wedding-rings.jpg', title: 'Petal Toss', tag: 'Reels', alt: 'Couple walking through flower petals' },
+        { img: '../images/09-minang-resepsi.jpg', title: 'Evening Toast', tag: 'Story', alt: 'Resepsi celebration clip' },
+        { img: '../images/04-bridal-morning-melati.jpg', title: 'Candid Details', tag: 'BTS', alt: 'Behind the scenes bridal portrait' }
+      ],
+      maternity: [
+        { img: '../images/05-botanical-maternity.jpg', title: 'Greenhouse Glow', tag: 'Maternity', alt: 'Maternity session in tropical greenhouse' },
+        { img: '../images/17-botanical-garden-portrait.jpg', title: 'Growing Family', tag: 'Family', alt: 'Expecting parents in garden' },
+        { img: '../images/15-conservatory-banner.jpg', title: 'Minimal Studio', tag: 'Indoor', alt: 'Soft natural light maternity portrait' },
+        { img: '../images/12-tenun-meadow-prewedding.jpg', title: 'Morning Walk', tag: 'Outdoor', alt: 'Couple strolling in nature' },
+        { img: '../images/10-anggrek-wedding-rings.jpg', title: 'Botanical Detail', tag: 'Details', alt: 'Floral keepsake detail' },
+        { img: '../images/16-lamaran-kebaya-couple.jpg', title: 'Warm Embrace', tag: 'Intimate', alt: 'Warm couple portrait' }
+      ]
+    };
+
+    const sidebar = document.getElementById('cms-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    function openSidebar() { sidebar.classList.remove('-translate-x-full'); backdrop.removeAttribute('hidden'); }
+    function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.setAttribute('hidden', ''); }
+    document.getElementById('sidebar-open-btn').addEventListener('click', openSidebar);
+    document.getElementById('sidebar-close-btn').addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+
+    const syncBadge = document.getElementById('sync-status-badge');
+    const syncDot = document.getElementById('sync-status-dot');
+    const syncText = document.getElementById('sync-status-text');
+    const toastEl = document.getElementById('cms-toast');
+    const toastText = document.getElementById('cms-toast-text');
+    let toastTimer = null;
+
+    function setDirty(isDirty) {
+      if (isDirty) {
+        syncDot.className = 'w-2 h-2 rounded-full bg-accent';
+        syncText.textContent = 'Unsaved edits';
+        syncBadge.className = 'inline-flex items-center gap-1.5 rounded-full border border-accent bg-accent/10 px-3 py-0.5 font-body text-label-lg text-light-on-surface';
+      } else {
+        syncDot.className = 'w-2 h-2 rounded-full bg-primary';
+        syncText.textContent = 'All changes synced';
+        syncBadge.className = 'inline-flex items-center gap-1.5 rounded-full border border-light-outline bg-soft-mist/60 px-3 py-0.5 font-body text-label-lg text-light-on-surface';
+      }
+    }
+
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toastEl.removeAttribute('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.setAttribute('hidden', ''), 2800);
+    }
+
+    document.addEventListener('input', (e) => { if (e.target.closest('main')) setDirty(true); });
+    document.getElementById('publish-btn').addEventListener('click', () => { setDirty(false); showToast('Gallery & hero media published.'); });
+    document.getElementById('discard-btn').addEventListener('click', () => { renderGallery(); setDirty(false); showToast('Unsaved edits discarded.'); });
+
+    let activeGalCat = 'wedding';
+    const galPreviewRow = document.getElementById('gallery-row-preview');
+    const galExpandedRow = document.getElementById('gallery-row-expanded');
+
+    function createGalleryCard(slot, index) {
+      const isTop3 = index < 3;
+      const badgeText = isTop3 ? `Preview #${index + 1}` : `Full Gallery #${index + 1}`;
+      const card = document.createElement('article');
+      card.className = 'rounded-md border border-light-outline bg-light-surface overflow-hidden flex flex-col';
+      card.innerHTML = `
+        <div class="relative aspect-[4/3] bg-dark-surface overflow-hidden group">
+          <img src="${slot.img}" alt="${slot.alt}" class="w-full h-full object-cover">
+          <div class="absolute top-2 left-2 rounded-full bg-dark-surface/85 text-on-forest-shadow px-3 py-0.5 font-label text-label-sm uppercase">${badgeText}</div>
+          <button type="button" data-gal-replace="${index}" class="absolute bottom-2 right-2 rounded-full bg-light-surface/95 text-light-on-surface px-3 py-1 font-body text-label-lg border border-light-outline hover:border-primary transition-colors">Replace Photo</button>
+        </div>
+        <div class="p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <input type="text" value="${slot.title}" aria-label="Photo title" class="flex-1 rounded border border-light-outline px-2.5 py-1 font-title text-title-lg text-light-on-surface">
+            <span class="material-symbols-outlined text-light-on-surface-variant cursor-grab" aria-hidden="true">drag_indicator</span>
+          </div>
+          <input type="text" value="${slot.tag}" aria-label="Category tag" class="rounded border border-light-outline px-2.5 py-1 font-label text-label-sm uppercase text-accent">
+          <input type="text" value="${slot.alt}" aria-label="Alt text" class="rounded border border-light-outline px-2.5 py-1 font-body text-body-md text-light-on-surface-variant">
+        </div>
+      `;
+      return card;
+    }
+
+    function renderGallery() {
+      const slots = galleriesData[activeGalCat];
+      galPreviewRow.innerHTML = '';
+      galExpandedRow.innerHTML = '';
+      slots.forEach((slot, idx) => {
+        const card = createGalleryCard(slot, idx);
+        if (idx < 3) galPreviewRow.appendChild(card);
+        else galExpandedRow.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.gal-cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeGalCat = btn.getAttribute('data-gal-cat');
+        document.querySelectorAll('.gal-cat-btn').forEach((b) => {
+          const active = b.getAttribute('data-gal-cat') === activeGalCat;
+          b.className = active
+            ? 'gal-cat-btn rounded-full bg-primary text-on-primary px-4 py-2 font-body text-label-lg transition-colors'
+            : 'gal-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors';
+        });
+        renderGallery();
+      });
+    });
+
+    const pickerModal = document.getElementById('photo-picker-modal');
+    const pickerGrid = document.getElementById('photo-picker-grid');
+    let pickerCallback = null;
+
+    pickerGrid.innerHTML = studioImages.map((src) => `
+      <button type="button" data-picked-src="${src}" class="aspect-[4/3] rounded overflow-hidden border border-light-outline hover:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+        <img src="${src}" alt="Studio asset" class="w-full h-full object-cover">
+      </button>
+    `).join('');
+
+    function openPhotoPicker(cb) {
+      pickerCallback = cb;
+      pickerModal.removeAttribute('hidden');
+    }
+
+    document.getElementById('close-photo-picker').addEventListener('click', () => pickerModal.setAttribute('hidden', ''));
+    pickerGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-picked-src]');
+      if (!btn || !pickerCallback) return;
+      pickerCallback(btn.getAttribute('data-picked-src'));
+      pickerModal.setAttribute('hidden', '');
+      setDirty(true);
+    });
+
+    document.getElementById('view-galleries').addEventListener('click', (e) => {
+      const galBtn = e.target.closest('[data-gal-replace]');
+      const heroBtn = e.target.closest('[data-pick-target]');
+      if (galBtn) {
+        const idx = Number(galBtn.getAttribute('data-gal-replace'));
+        openPhotoPicker((src) => {
+          galleriesData[activeGalCat][idx].img = src;
+          renderGallery();
+        });
+      } else if (heroBtn) {
+        const targetId = heroBtn.getAttribute('data-pick-target');
+        openPhotoPicker((src) => {
+          const img = document.getElementById(targetId);
+          if (img) img.src = src;
+        });
+      }
+    });
+
+    renderGallery();
+  </script>
+
+
+  <script src="cms-live.js"></script>
+</body></html>

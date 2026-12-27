@@ -1,0 +1,725 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VISUALIZE Photography Admin CMS (Mobile &amp; Tablet)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A3B28',
+        'on-primary': '#FFFFFF',
+        'accent': '#7A734E',
+        'on-accent': '#FFFFFF',
+        'forest-shadow': '#0D130E',
+        'on-forest-shadow': '#FFFFFF',
+        'soft-mist': '#EAEAEA',
+        'on-soft-mist': '#1F2420',
+        'outline-subtle': '#C2C8C0',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F2420',
+        'light-surface-container': '#EAEAEA',
+        'light-on-surface-variant': '#424842',
+        'light-outline': '#C2C8C0',
+        'dark-surface': '#0D130E',
+        'dark-on-surface': '#E5E7E4',
+        'dark-surface-container': '#171D18',
+        'dark-on-surface-variant': '#C2C8C0',
+        'dark-outline': '#5A6059',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '0.2em', fontWeight: '300' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0.18em', fontWeight: '300' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0.18em', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0.15em', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.12em', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.16em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '700ms',
+        'image-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-hover': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-soft-mist text-light-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[884px] flex flex-col bg-soft-mist" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Dark-Forest Mobile/Tablet Top Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface text-on-forest-shadow border-b border-dark-outline/40 px-4 sm:px-page-margin py-3">
+      <div class="max-w-[900px] mx-auto flex items-center justify-between gap-2">
+        <a href="../index.html" class="flex items-center gap-2 text-on-forest-shadow">
+          <svg class="w-7 h-7 text-on-forest-shadow shrink-0" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 52C32 52 8 36.5 8 19.5C8 11.5 14.2 6 21.5 6C26.4 6 30.2 8.7 32 12.6C33.8 8.7 37.6 6 42.5 6C49.8 6 56 11.5 56 19.5C56 36.5 32 52 32 52Z" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M21 15C24.5 18.5 29.5 25 32 31C34.5 25 39.5 18.5 43 15" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-headline text-label-sm uppercase text-on-forest-shadow">VISUALIZE</span>
+            <span class="font-title italic text-label-sm text-dark-on-surface-variant">Mobile CMS</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-2">
+          <span id="mobile-sync-badge" class="inline-flex items-center gap-1.5 rounded-full border border-dark-outline bg-dark-surface-container px-2.5 py-1 font-body text-label-sm text-on-forest-shadow">
+            <span id="mobile-sync-dot" class="w-2 h-2 rounded-full bg-on-forest-shadow"></span>
+            <span id="mobile-sync-text">Synced</span>
+          </span>
+          <a href="../index.html" aria-label="View Live Website" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-dark-outline text-on-forest-shadow hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content (pb-28 for bottom navigation clearance) -->
+    <main class="flex-1 px-4 sm:px-page-margin py-gutter-md pb-28">
+      <div class="max-w-[900px] mx-auto flex flex-col gap-gutter-md">
+
+        <!-- ======================================================= -->
+        <!-- TAB 1: PACKAGES (DEFAULT ACTIVE) -->
+        <!-- ======================================================= -->
+        <section id="mview-packages" class="m-view flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="font-label text-label-sm uppercase text-primary">Packages &amp; Pricing</span>
+              <h1 class="font-headline text-headline-lg-mobile uppercase text-light-on-surface">PACKAGES</h1>
+            </div>
+            <button id="m-add-pkg-btn" type="button" class="inline-flex items-center gap-1 rounded-full bg-primary text-on-primary px-4 py-2 font-body text-label-lg hover:bg-accent transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+              <span>Add</span>
+            </button>
+          </div>
+
+          <!-- Horizontal Service Category Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Service categories">
+            <button type="button" data-mpkg-cat="wedding-photo" class="mpkg-cat-btn shrink-0 rounded-full bg-primary text-on-primary px-4 py-1.5 font-body text-label-lg">Wedding Photo</button>
+            <button type="button" data-mpkg-cat="wedding-bundle" class="mpkg-cat-btn shrink-0 rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-1.5 font-body text-label-lg">Wedding Bundle</button>
+            <button type="button" data-mpkg-cat="prewedding" class="mpkg-cat-btn shrink-0 rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-1.5 font-body text-label-lg">Pre-wedding</button>
+            <button type="button" data-mpkg-cat="wcc" class="mpkg-cat-btn shrink-0 rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-1.5 font-body text-label-lg">WCC (iPhone 13)</button>
+            <button type="button" data-mpkg-cat="graduation" class="mpkg-cat-btn shrink-0 rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-1.5 font-body text-label-lg">Graduation</button>
+            <button type="button" data-mpkg-cat="photoshoot" class="mpkg-cat-btn shrink-0 rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-1.5 font-body text-label-lg">Photoshoot</button>
+          </div>
+
+          <!-- Package Cards Grid (1 col mobile, 2 col tablet) -->
+          <div id="m-packages-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 2: GALLERY (6-SLOT MOBILE/TABLET UPLOADER) -->
+        <!-- ======================================================= -->
+        <section id="mview-galleries" hidden class="m-view flex flex-col gap-gutter-md">
+          <div>
+            <span class="font-label text-label-sm uppercase text-primary">6-Slot Service Galleries</span>
+            <h1 class="font-headline text-headline-lg-mobile uppercase text-light-on-surface">GALLERY</h1>
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button type="button" data-mgal-cat="wedding" class="mgal-cat-btn shrink-0 rounded-full bg-primary text-on-primary px-4 py-1.5 font-body text-label-lg">Wedding (6)</button>
+            <button type="button" data-mgal-cat="prewedding" class="mgal-cat-btn shrink-0 rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-1.5 font-body text-label-lg">Pre-wedding (6)</button>
+            <button type="button" data-mgal-cat="photoshoot" class="mgal-cat-btn shrink-0 rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-1.5 font-body text-label-lg">Photoshoot (6)</button>
+            <button type="button" data-mgal-cat="graduation" class="mgal-cat-btn shrink-0 rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-1.5 font-body text-label-lg">Graduation (6)</button>
+          </div>
+
+          <div class="rounded border border-light-outline bg-light-surface p-3 flex items-start gap-2">
+            <span class="material-symbols-outlined text-primary text-body-lg shrink-0" aria-hidden="true">photo_camera</span>
+            <p class="font-body text-body-md text-light-on-surface-variant">Tap any slot to upload a new photo from your phone camera roll. Slots 1–3 show initially; 4–6 show on ‘Show More’.</p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase text-light-on-surface">Preview Slots (#1 – #3)</span>
+            <div id="m-gal-preview" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm"></div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase text-light-on-surface">Show More Slots (#4 – #6)</span>
+            <div id="m-gal-expanded" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm"></div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 3: CONTACTS & WHATSAPP -->
+        <!-- ======================================================= -->
+        <section id="mview-contacts" hidden class="m-view flex flex-col gap-gutter-md">
+          <div>
+            <span class="font-label text-label-sm uppercase text-primary">Studio Channels</span>
+            <h1 class="font-headline text-headline-lg-mobile uppercase text-light-on-surface">CONTACTS</h1>
+          </div>
+
+          <div class="rounded-md border border-light-outline bg-light-surface p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <label for="m-wa-1" class="font-body text-label-lg text-light-on-surface">WhatsApp Primary Admin</label>
+              <input id="m-wa-1" type="text" value="+62 857-9873-3941" class="m-dirty rounded border border-light-outline px-3 py-2 font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="m-wa-2" class="font-body text-label-lg text-light-on-surface">WhatsApp Secondary Admin</label>
+              <input id="m-wa-2" type="text" value="+62 857-9371-2317" class="m-dirty rounded border border-light-outline px-3 py-2 font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="m-ig" class="font-body text-label-lg text-light-on-surface">Instagram Handle</label>
+              <input id="m-ig" type="text" value="@visualize_photo" class="m-dirty rounded border border-light-outline px-3 py-2 font-body text-body-md focus:border-primary focus:ring-primary">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="m-email" class="font-body text-label-lg text-light-on-surface">Studio Email</label>
+              <input id="m-email" type="email" value="info@visualize.photo" class="m-dirty rounded border border-light-outline px-3 py-2 font-body text-body-md focus:border-primary focus:ring-primary">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="m-web" class="font-body text-label-lg text-light-on-surface">Website URL</label>
+              <input id="m-web" type="text" value="www.visualizephoto.com" class="m-dirty rounded border border-light-outline px-3 py-2 font-body text-body-md focus:border-primary focus:ring-primary">
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 4: TESTIMONIALS -->
+        <!-- ======================================================= -->
+        <section id="mview-testimonials" hidden class="m-view flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="font-label text-label-sm uppercase text-primary">Our Clients</span>
+              <h1 class="font-headline text-headline-lg-mobile uppercase text-light-on-surface">TESTIMONIALS</h1>
+            </div>
+            <button id="m-add-test-btn" type="button" class="inline-flex items-center gap-1 rounded-full bg-primary text-on-primary px-4 py-2 font-body text-label-lg hover:bg-accent transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+              <span>Add</span>
+            </button>
+          </div>
+
+          <div id="m-testimonials-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Bar (Packages, Gallery, Contacts, Testimonials, Publish) -->
+    <nav aria-label="Mobile CMS Navigation" class="fixed bottom-0 inset-x-0 z-40 bg-dark-surface text-dark-on-surface border-t border-dark-outline/50 px-2 py-2">
+      <div class="max-w-[900px] mx-auto grid grid-cols-5 items-center gap-1">
+        <button type="button" data-mnav="packages" class="mnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-on-forest-shadow">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">sell</span>
+          <span class="font-body text-label-sm">Packages</span>
+        </button>
+        <button type="button" data-mnav="galleries" class="mnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">photo_library</span>
+          <span class="font-body text-label-sm">Gallery</span>
+        </button>
+        <button type="button" data-mnav="contacts" class="mnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
+          <span class="font-body text-label-sm">Contacts</span>
+        </button>
+        <button type="button" data-mnav="testimonials" class="mnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">format_quote</span>
+          <span class="font-body text-label-sm">Reviews</span>
+        </button>
+        <button id="m-publish-btn" type="button" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full bg-primary text-on-primary hover:bg-accent transition-colors">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">publish</span>
+          <span class="font-body text-label-sm">Publish</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Quick-Edit Package Drawer (Bottom Sheet on Mobile, Centered/Side Modal on Tablet) -->
+  <div id="pkg-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-dark-surface/75 flex items-end md:items-center justify-center">
+    <section role="dialog" aria-modal="true" aria-label="Quick-Edit Package" class="w-full max-w-[540px] bg-light-surface rounded-t-lg md:rounded-md border border-light-outline p-gutter-lg flex flex-col gap-gutter-md max-h-[777px] overflow-y-auto" data-stitch-vh="max-h-[777px]===max-h-[88vh]">
+      <div class="flex items-center justify-between border-b border-light-outline/60 pb-gutter-sm">
+        <div>
+          <span class="font-label text-label-sm uppercase text-accent">Quick-Edit Package</span>
+          <h2 id="drawer-pkg-heading" class="font-title text-headline-md text-light-on-surface">Package B</h2>
+        </div>
+        <button id="close-pkg-drawer" type="button" aria-label="Close drawer" class="w-9 h-9 rounded-full border border-light-outline flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-md">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <label for="drawer-title" class="font-label text-label-sm uppercase text-accent">Package Title</label>
+          <input id="drawer-title" type="text" class="rounded border border-light-outline px-3 py-2 font-title text-title-lg text-light-on-surface focus:border-primary focus:ring-primary">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <label for="drawer-price" class="font-label text-label-sm uppercase text-accent">Rupiah Price</label>
+            <div class="flex items-center rounded border border-light-outline overflow-hidden focus-within:border-primary">
+              <span class="bg-soft-mist/60 px-3 py-2 font-body text-label-lg text-light-on-surface-variant border-r border-light-outline">Rp</span>
+              <input id="drawer-price" type="text" class="w-full border-0 px-3 py-2 font-body text-body-md tabular-nums focus:ring-0">
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="drawer-hours" class="font-label text-label-sm uppercase text-accent">Working Hours</label>
+            <input id="drawer-hours" type="text" class="rounded border border-light-outline px-3 py-2 font-body text-body-md focus:border-primary focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm uppercase text-light-on-surface">Included in Package (Reorder or Add)</span>
+          <div id="drawer-checklist" class="flex flex-col gap-2"></div>
+          <button id="drawer-add-inc" type="button" class="w-full rounded border border-dashed border-light-outline py-2 font-body text-label-lg text-primary hover:border-primary">+ Add Included Item</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-gutter-sm border-t border-light-outline/60">
+        <button id="drawer-save-btn" type="button" class="w-full rounded-full bg-primary text-on-primary py-3 font-body text-label-lg uppercase hover:bg-accent transition-colors">Apply Changes</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Phone Camera Roll / Photo Upload Sheet -->
+  <div id="upload-sheet-backdrop" hidden class="fixed inset-0 z-50 bg-dark-surface/75 flex items-end md:items-center justify-center">
+    <section role="dialog" aria-modal="true" aria-label="Upload or Replace Gallery Photo" class="w-full max-w-[540px] bg-light-surface rounded-t-lg md:rounded-md border border-light-outline p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-light-outline/60 pb-gutter-sm">
+        <h2 class="font-title text-title-lg text-light-on-surface">Replace Gallery Photo</h2>
+        <button id="close-upload-sheet" type="button" aria-label="Close upload sheet" class="w-9 h-9 rounded-full border border-light-outline flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-md">close</span>
+        </button>
+      </div>
+
+      <label class="w-full rounded-full bg-primary text-on-primary py-3 px-5 font-body text-label-lg uppercase flex items-center justify-center gap-2 cursor-pointer hover:bg-accent transition-colors">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">photo_camera</span>
+        <span>Upload from Phone Camera Roll</span>
+        <input id="camera-roll-input" type="file" accept="image/*" capture="environment" class="sr-only">
+      </label>
+
+      <div class="flex flex-col gap-2">
+        <span class="font-label text-label-sm uppercase text-accent">Or Pick from Studio Library</span>
+        <div id="mobile-library-grid" class="grid grid-cols-3 gap-2 max-h-48 overflow-y-auto"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast -->
+  <div id="m-toast" hidden role="status" aria-live="polite" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 rounded-full bg-dark-surface text-on-forest-shadow border border-dark-outline px-4 py-2 font-body text-label-lg shadow-lg whitespace-nowrap">
+    Changes published to live site!
+  </div>
+
+  <script data-stitch-original-script="13ac67254ed8da1a===../../images/portfolio_wedding_akad.jpg|||91501dd04d8b45ee===../../images/wedding_resepsi_toast.jpg|||5c0262ab631a6d15===../../images/portfolio_wcc_bts.jpg|||3487a4e10b6fcec1===../../images/wedding_detail_bouquet.jpg|||1e7eca522953a8aa===../../images/hero_garden_wedding.jpg|||d5d046a7d29139b7===../../images/portfolio_engagement.jpg|||f96acd952d08ca07===../../images/portfolio_prewedding_forest.jpg|||fac0c5b72241b7a6===../../images/prewedding_beach_hero.jpg|||3d1d31416ffc9924===../../images/graduation_campus_hero.jpg|||13ac67254ed8da1a===../../images/portfolio_wedding_akad.jpg|||91501dd04d8b45ee===../../images/wedding_resepsi_toast.jpg|||5c0262ab631a6d15===../../images/portfolio_wcc_bts.jpg|||3487a4e10b6fcec1===../../images/wedding_detail_bouquet.jpg|||1e7eca522953a8aa===../../images/hero_garden_wedding.jpg|||d5d046a7d29139b7===../../images/portfolio_engagement.jpg|||f96acd952d08ca07===../../images/portfolio_prewedding_forest.jpg|||fac0c5b72241b7a6===../../images/prewedding_beach_hero.jpg|||421c4238123d5b16===../../images/prewedding_meadow_walk.jpg|||1b1f04216b088fbb===../../images/prewedding_studio_minimal.jpg|||0f13fe6a5e082b6e===../../images/prewedding_sunset_cliff.jpg|||1e7eca522953a8aa===../../images/hero_garden_wedding.jpg|||f0b0e1ba84e397d4===../../images/photoshoot_engagement_couple.jpg|||1fbfb32e0481d9fa===../../images/portfolio_maternity.jpg|||03dda0c5416b1e9d===../../images/photoshoot_family_garden.jpg|||b8a1d3a7a1119479===../../images/photoshoot_birthday_intimate.jpg|||4d88c90ac3e1fb51===../../images/photoshoot_editorial_hero.jpg|||d5d046a7d29139b7===../../images/portfolio_engagement.jpg|||3d1d31416ffc9924===../../images/graduation_campus_hero.jpg|||eecc437b041b12fe===../../images/graduation_family_portrait.jpg|||dd62a7446614dc5b===../../images/graduation_friends_celebration.jpg|||1f1112ef1f72c34c===../../images/portfolio_graduation.jpg|||03dda0c5416b1e9d===../../images/photoshoot_family_garden.jpg|||4d88c90ac3e1fb51===../../images/photoshoot_editorial_hero.jpg">
+    const studioLibrary = [
+      '../images/02-javanese-akad.jpg',
+      '../images/09-minang-resepsi.jpg',
+      '../images/04-bridal-morning-melati.jpg',
+      '../images/10-anggrek-wedding-rings.jpg',
+      '../images/01-twilight-garden-wedding.jpg',
+      '../images/07-lamaran-ring-exchange.jpg',
+      '../images/03-pine-forest-prewedding.jpg',
+      '../images/11-bali-coastline-prewedding.jpg',
+      '../images/20-wisuda-personal-portrait.jpg'
+    ];
+
+    const mPackages = {
+      'wedding-photo': [
+        { title: 'Package A', price: '1.500.000', hours: 'Start from Akad – 15.00', featured: false, includes: ['1 Photographer', 'Unlimited photo (Editing max 100 photo)', 'Album magnetik 4R', 'Google Drive (Softcopy all file)'] },
+        { title: 'Package B', price: '2.200.000', hours: 'Start from Akad – 15.00', featured: true, includes: ['1 Photographer + Asisten Photo', 'Unlimited photo (Editing max 100 photo)', 'Album Magazine (Premium)', 'Cetak 10R + Frame (bingkai)', 'Google Drive (Softcopy all file)'] }
+      ],
+      'wedding-bundle': [
+        { title: 'Paket Hemat', price: '2.500.000', hours: 'Start from Akad – 15.00', featured: false, includes: ['1 Photographer & 1 Videographer', 'Unlimited photo (Editing max 150 photo)', 'Album Magazine, Cetak Photo A3 + Frame', 'Softcopy all file via Google Drive'] },
+        { title: 'Paket Spesial', price: '3.000.000', hours: 'Start from Akad – 17.00', featured: true, includes: ['2 Photographers & 1 Videographer', 'Video Content Creator included', 'Unlimited photo (Free editing)', 'Album Magazine, Cetak Photo A3 + Frame', 'Flashdisk 16 GB + Google Drive'] }
+      ],
+      'prewedding': [
+        { title: 'Package A', price: '1.000.000', hours: 'Max 2 Locations', featured: false, includes: ['1 Photographer', 'Unlimited photo', 'Editing max 80 photo', 'Google Drive'] },
+        { title: 'Package B', price: '1.500.000', hours: 'Max 2 Locations', featured: true, includes: ['1 Photographer', 'Unlimited photo', 'Editing max 100 photo', 'Album magnetik 4R', 'Google Drive'] }
+      ],
+      'wcc': [
+        { title: 'Silver Package', price: '400.000', hours: '4 jam standby (iPhone 13)', featured: false, includes: ['Up 5–10 Story Instagram', '1 Reels Instagram / TikTok', 'Google Drive'] },
+        { title: 'Gold Package', price: '450.000', hours: '5 jam standby (iPhone 13)', featured: true, includes: ['Unlimited Story Instagram', '1 Reels Instagram / TikTok', 'Google Drive'] }
+      ],
+      'graduation': [
+        { title: 'Silver Package', price: '450.000', hours: 'Durasi 2 jam', featured: false, includes: ['1 Mahasiswi/a + Keluarga', 'Unlimited file photo via Google Drive'] },
+        { title: 'Gold Package', price: '550.000', hours: 'Durasi 3 jam', featured: true, includes: ['1 Mahasiswi/a + Keluarga', 'Unlimited file photo via Google Drive', 'Free Transport'] }
+      ],
+      'photoshoot': [
+        { title: 'Package 1', price: '800.000', hours: 'Engagement / Family / Maternity', featured: false, includes: ['1 Photographer', 'Unlimited Photo', 'Free editing', 'Google Drive'] },
+        { title: 'Package 2', price: '1.000.000', hours: 'Extended Session', featured: true, includes: ['1 Photographer', 'Unlimited Photo', 'Free editing', 'Google Drive'] }
+      ]
+    };
+
+    const mGalleries = {
+      wedding: [
+        { img: '../images/02-javanese-akad.jpg', title: 'Sacred Akad' },
+        { img: '../images/09-minang-resepsi.jpg', title: 'Evening Resepsi' },
+        { img: '../images/04-bridal-morning-melati.jpg', title: 'Bridal Morning' },
+        { img: '../images/10-anggrek-wedding-rings.jpg', title: 'Orchid & Rings' },
+        { img: '../images/01-twilight-garden-wedding.jpg', title: 'Twilight Garden' },
+        { img: '../images/07-lamaran-ring-exchange.jpg', title: 'Vow Exchange' }
+      ],
+      prewedding: [
+        { img: '../images/03-pine-forest-prewedding.jpg', title: 'Pine Mist' },
+        { img: '../images/11-bali-coastline-prewedding.jpg', title: 'Bali Shoreline' },
+        { img: '../images/12-tenun-meadow-prewedding.jpg', title: 'Golden Meadow' },
+        { img: '../images/13-heritage-window-prewedding.jpg', title: 'Quiet Studio' },
+        { img: '../images/14-flores-cliff-prewedding.jpg', title: 'Sunset Cliff' },
+        { img: '../images/01-twilight-garden-wedding.jpg', title: 'Garden Walk' }
+      ],
+      photoshoot: [
+        { img: '../images/16-lamaran-kebaya-couple.jpg', title: 'Lamaran Kebaya' },
+        { img: '../images/05-botanical-maternity.jpg', title: 'Maternity' },
+        { img: '../images/17-botanical-garden-portrait.jpg', title: 'Family Garden' },
+        { img: '../images/18-milestone-celebration.jpg', title: 'Birthday' },
+        { img: '../images/15-conservatory-banner.jpg', title: 'Editorial' },
+        { img: '../images/07-lamaran-ring-exchange.jpg', title: 'Ring Detail' }
+      ],
+      graduation: [
+        { img: '../images/20-wisuda-personal-portrait.jpg', title: 'Campus Milestone' },
+        { img: '../images/22-wisuda-father-batik.jpg', title: 'With Parents' },
+        { img: '../images/21-wisuda-bouquet-celebration.jpg', title: 'Friends' },
+        { img: '../images/06-campus-wisuda-family.jpg', title: 'Toga Portrait' },
+        { img: '../images/17-botanical-garden-portrait.jpg', title: 'Family Pride' },
+        { img: '../images/15-conservatory-banner.jpg', title: 'Studio Keepsake' }
+      ]
+    };
+
+    const mTestimonials = [
+      { name: 'Nadia & Bagas', place: 'Jakarta Selatan', quote: 'Timnya tenang banget waktu Akad sampai Resepsi. Reels WCC langsung jadi malam itu juga.' },
+      { name: 'Raka & Dinda', place: 'Bandung & Bali', quote: 'Diarahkan dengan santai banget, foto di hutan pinus dan pantainya terasa effortless.' },
+      { name: 'Aulia Putri', place: 'Depok, UI', quote: 'Sesi wisuda bareng orang tua dan sahabat berjalan lancar tanpa buru-buru.' }
+    ];
+
+    let activeCat = 'wedding-photo';
+    let activeGal = 'wedding';
+    let editingIdx = 0;
+    let draftIncludes = [];
+    let activeGalSlotIdx = 0;
+
+    function setDirty(dirty) {
+      const dot = document.getElementById('mobile-sync-dot');
+      const txt = document.getElementById('mobile-sync-text');
+      if (dirty) {
+        dot.className = 'w-2 h-2 rounded-full bg-accent';
+        txt.textContent = 'Unsaved';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-on-forest-shadow';
+        txt.textContent = 'Synced';
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('m-toast');
+      t.textContent = msg;
+      t.removeAttribute('hidden');
+      setTimeout(() => t.setAttribute('hidden', ''), 2500);
+    }
+
+    // Bottom Nav Switching
+    const views = {
+      packages: document.getElementById('mview-packages'),
+      galleries: document.getElementById('mview-galleries'),
+      contacts: document.getElementById('mview-contacts'),
+      testimonials: document.getElementById('mview-testimonials')
+    };
+
+    document.querySelectorAll('.mnav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-mnav');
+        Object.entries(views).forEach(([k, el]) => {
+          if (k === key) el.removeAttribute('hidden');
+          else el.setAttribute('hidden', '');
+        });
+        document.querySelectorAll('.mnav-btn').forEach((b) => {
+          const active = b.getAttribute('data-mnav') === key;
+          b.className = active
+            ? 'mnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-on-forest-shadow'
+            : 'mnav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded text-dark-on-surface-variant';
+        });
+      });
+    });
+
+    document.getElementById('m-publish-btn').addEventListener('click', () => {
+      setDirty(false);
+      showToast('Changes published to live site!');
+    });
+
+    // Render Packages
+    const pkgListEl = document.getElementById('m-packages-list');
+    function renderMobilePackages() {
+      const list = mPackages[activeCat] || [];
+      pkgListEl.innerHTML = '';
+      list.forEach((pkg, idx) => {
+        const card = document.createElement('article');
+        card.className = `rounded-md border ${pkg.featured ? 'border-primary' : 'border-light-outline'} bg-light-surface p-gutter-md flex flex-col gap-gutter-sm`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="font-title text-title-lg text-light-on-surface">${pkg.title}</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">${pkg.hours}</p>
+            </div>
+            <button type="button" data-open-drawer="${idx}" class="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/10 text-primary px-3 py-1 font-body text-label-lg tabular-nums shrink-0">
+              <span>Rp ${pkg.price}</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+            </button>
+          </div>
+          <ul class="flex flex-col gap-1 font-body text-body-md text-light-on-surface-variant border-t border-light-outline/60 pt-2">
+            ${pkg.includes.slice(0, 3).map((inc) => `<li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-accent text-body-md" aria-hidden="true">check</span><span>${inc}</span></li>`).join('')}
+            ${pkg.includes.length > 3 ? `<li class="font-label text-label-sm text-accent">+ ${pkg.includes.length - 3} more items</li>` : ''}
+          </ul>
+          <button type="button" data-open-drawer="${idx}" class="mt-1 w-full rounded-full border border-primary text-primary py-2 font-body text-label-lg uppercase hover:bg-primary hover:text-on-primary transition-colors">Quick-Edit Package &amp; Checklist</button>
+        `;
+        pkgListEl.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.mpkg-cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-mpkg-cat');
+        document.querySelectorAll('.mpkg-cat-btn').forEach((b) => {
+          const active = b.getAttribute('data-mpkg-cat') === activeCat;
+          b.className = active
+            ? 'mpkg-cat-btn shrink-0 rounded-full bg-primary text-on-primary px-4 py-1.5 font-body text-label-lg'
+            : 'mpkg-cat-btn shrink-0 rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-1.5 font-body text-label-lg';
+        });
+        renderMobilePackages();
+      });
+    });
+
+    // Quick-Edit Drawer
+    const drawerBackdrop = document.getElementById('pkg-drawer-backdrop');
+    const drawerChecklist = document.getElementById('drawer-checklist');
+    const drawerTitle = document.getElementById('drawer-title');
+    const drawerPrice = document.getElementById('drawer-price');
+    const drawerHours = document.getElementById('drawer-hours');
+
+    function renderDrawerChecklist() {
+      drawerChecklist.innerHTML = draftIncludes.map((item, i) => `
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-move-up="${i}" aria-label="Move up" class="w-8 h-8 rounded border border-light-outline flex items-center justify-center text-light-on-surface-variant shrink-0">
+            <span class="material-symbols-outlined text-body-md">arrow_upward</span>
+          </button>
+          <input type="text" value="${item}" data-draft-inc="${i}" class="flex-1 rounded border border-light-outline px-2.5 py-1.5 font-body text-body-md">
+          <button type="button" data-del-draft="${i}" aria-label="Delete item" class="w-8 h-8 rounded-full border border-light-outline flex items-center justify-center text-light-on-surface-variant shrink-0">&times;</button>
+        </div>
+      `).join('');
+    }
+
+    pkgListEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-open-drawer]');
+      if (!btn) return;
+      editingIdx = Number(btn.getAttribute('data-open-drawer'));
+      const pkg = mPackages[activeCat][editingIdx];
+      document.getElementById('drawer-pkg-heading').textContent = pkg.title;
+      drawerTitle.value = pkg.title;
+      drawerPrice.value = pkg.price;
+      drawerHours.value = pkg.hours;
+      draftIncludes = [...pkg.includes];
+      renderDrawerChecklist();
+      drawerBackdrop.removeAttribute('hidden');
+    });
+
+    drawerChecklist.addEventListener('input', (e) => {
+      if (e.target.hasAttribute('data-draft-inc')) {
+        draftIncludes[Number(e.target.getAttribute('data-draft-inc'))] = e.target.value;
+      }
+    });
+
+    drawerChecklist.addEventListener('click', (e) => {
+      const up = e.target.closest('[data-move-up]');
+      const del = e.target.closest('[data-del-draft]');
+      if (up) {
+        const i = Number(up.getAttribute('data-move-up'));
+        if (i > 0) {
+          [draftIncludes[i - 1], draftIncludes[i]] = [draftIncludes[i], draftIncludes[i - 1]];
+          renderDrawerChecklist();
+        }
+      } else if (del) {
+        draftIncludes.splice(Number(del.getAttribute('data-del-draft')), 1);
+        renderDrawerChecklist();
+      }
+    });
+
+    document.getElementById('drawer-add-inc').addEventListener('click', () => {
+      draftIncludes.push('New included item');
+      renderDrawerChecklist();
+    });
+
+    document.getElementById('close-pkg-drawer').addEventListener('click', () => drawerBackdrop.setAttribute('hidden', ''));
+    document.getElementById('drawer-save-btn').addEventListener('click', () => {
+      const pkg = mPackages[activeCat][editingIdx];
+      pkg.title = drawerTitle.value;
+      pkg.price = drawerPrice.value;
+      pkg.hours = drawerHours.value;
+      pkg.includes = [...draftIncludes];
+      drawerBackdrop.setAttribute('hidden', '');
+      setDirty(true);
+      renderMobilePackages();
+    });
+
+    document.getElementById('m-add-pkg-btn').addEventListener('click', () => {
+      mPackages[activeCat].push({ title: 'New Package', price: '1.000.000', hours: 'Full coverage', featured: false, includes: ['1 Photographer', 'Google Drive'] });
+      setDirty(true);
+      renderMobilePackages();
+    });
+
+    // Render 6-Slot Gallery + Camera Roll Upload
+    const mGalPrev = document.getElementById('m-gal-preview');
+    const mGalExp = document.getElementById('m-gal-expanded');
+    const uploadSheet = document.getElementById('upload-sheet-backdrop');
+
+    function renderMobileGallery() {
+      const list = mGalleries[activeGal] || [];
+      mGalPrev.innerHTML = '';
+      mGalExp.innerHTML = '';
+      list.forEach((slot, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.setAttribute('data-mgal-slot', idx);
+        card.className = 'text-left rounded border border-light-outline bg-light-surface overflow-hidden flex flex-col';
+        card.innerHTML = `
+          <div class="relative aspect-[4/3] w-full bg-dark-surface overflow-hidden">
+            <img src="${slot.img}" alt="${slot.title}" class="w-full h-full object-cover">
+            <span class="absolute top-2 left-2 rounded-full bg-dark-surface/85 text-on-forest-shadow px-2.5 py-0.5 font-label text-label-sm uppercase">${idx < 3 ? 'Preview #' + (idx + 1) : 'Show More #' + (idx + 1)}</span>
+          </div>
+          <div class="p-2 flex items-center justify-between gap-1">
+            <span class="font-title text-body-md text-light-on-surface truncate">${slot.title}</span>
+            <span class="material-symbols-outlined text-primary text-body-md shrink-0" aria-hidden="true">add_a_photo</span>
+          </div>
+        `;
+        if (idx < 3) mGalPrev.appendChild(card);
+        else mGalExp.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.mgal-cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeGal = btn.getAttribute('data-mgal-cat');
+        document.querySelectorAll('.mgal-cat-btn').forEach((b) => {
+          const active = b.getAttribute('data-mgal-cat') === activeGal;
+          b.className = active
+            ? 'mgal-cat-btn shrink-0 rounded-full bg-primary text-on-primary px-4 py-1.5 font-body text-label-lg'
+            : 'mgal-cat-btn shrink-0 rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-1.5 font-body text-label-lg';
+        });
+        renderMobileGallery();
+      });
+    });
+
+    document.getElementById('mview-galleries').addEventListener('click', (e) => {
+      const slotBtn = e.target.closest('[data-mgal-slot]');
+      if (!slotBtn) return;
+      activeGalSlotIdx = Number(slotBtn.getAttribute('data-mgal-slot'));
+      uploadSheet.removeAttribute('hidden');
+    });
+
+    document.getElementById('close-upload-sheet').addEventListener('click', () => uploadSheet.setAttribute('hidden', ''));
+
+    document.getElementById('mobile-library-grid').innerHTML = studioLibrary.map((src) => `
+      <button type="button" data-mlib-src="${src}" class="aspect-[4/3] rounded overflow-hidden border border-light-outline hover:border-primary">
+        <img src="${src}" alt="Studio photo" class="w-full h-full object-cover">
+      </button>
+    `).join('');
+
+    document.getElementById('mobile-library-grid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-mlib-src]');
+      if (!btn) return;
+      mGalleries[activeGal][activeGalSlotIdx].img = btn.getAttribute('data-mlib-src');
+      uploadSheet.setAttribute('hidden', '');
+      setDirty(true);
+      renderMobileGallery();
+    });
+
+    document.getElementById('camera-roll-input').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        mGalleries[activeGal][activeGalSlotIdx].img = reader.result;
+        uploadSheet.setAttribute('hidden', '');
+        setDirty(true);
+        renderMobileGallery();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Render Testimonials
+    const mTestList = document.getElementById('m-testimonials-list');
+    function renderMobileTestimonials() {
+      mTestList.innerHTML = mTestimonials.map((t) => `
+        <article class="rounded-md border border-light-outline bg-light-surface p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <input type="text" value="${t.name}" aria-label="Client name" class="m-dirty flex-1 rounded border border-light-outline px-2.5 py-1 font-body text-label-lg">
+            <input type="text" value="${t.place}" aria-label="Location" class="m-dirty w-32 rounded border border-light-outline px-2.5 py-1 font-body text-body-md">
+          </div>
+          <textarea rows="2" aria-label="Quote" class="m-dirty rounded border border-light-outline px-2.5 py-1.5 font-title italic text-title-lg">${t.quote}</textarea>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('m-add-test-btn').addEventListener('click', () => {
+      mTestimonials.push({ name: 'New Client', place: 'Jakarta', quote: 'Hasil foto sangat memuaskan dan natural.' });
+      setDirty(true);
+      renderMobileTestimonials();
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target.classList.contains('m-dirty')) setDirty(true);
+    });
+
+    renderMobilePackages();
+    renderMobileGallery();
+    renderMobileTestimonials();
+  </script>
+
+
+  <script src="cms-live.js"></script>
+</body></html>

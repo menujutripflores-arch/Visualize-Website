@@ -1,0 +1,430 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-27T14:35:00Z",
+  "contacts": {
+    "waPrimary": "+62 857-9873-3941",
+    "waPrimaryDigits": "6285798733941",
+    "waSecondary": "+62 857-9371-2317",
+    "waSecondaryDigits": "6285793712317",
+    "instagram": "@visualize_photo",
+    "website": "www.visualizephoto.com",
+    "emailPrimary": "info@visualize.photo",
+    "emailSecondary": "visualizephoto17@gmail.com",
+    "tagline": "Moments & Memories — Little moments big memories. Est. 2020.",
+    "bookingServices": [
+      "Wedding Photography",
+      "Wedding Bundle (Photo + Video + WCC)",
+      "Pre-wedding",
+      "WCC (Wedding Content Creator)",
+      "Graduation / Wisuda",
+      "Photoshoot (Engagement / Maternity / Family)",
+      "Wedding Video & Add-ons"
+    ],
+    "inquiryTemplate": "Halo Visualize Photography, saya {name} ingin booking {service} pada tanggal {date} di {location}. Catatan: {notes}"
+  },
+  "packages": {
+    "wedding-photo": {
+      "startingFrom": "From Rp 1.500.000",
+      "label": "Wedding Photo Only",
+      "items": [
+        {
+          "title": "Package A",
+          "price": "1.500.000",
+          "hours": "Start from Akad – 15.00",
+          "featured": false,
+          "visible": true,
+          "includes": [
+            "1 Photographer",
+            "Unlimited photo (Editing max 100 photo)",
+            "Album magnetik 4R",
+            "Start from Akad – 15.00",
+            "Google Drive (Softcopy all file)"
+          ]
+        },
+        {
+          "title": "Package B",
+          "price": "2.200.000",
+          "hours": "Start from Akad – 15.00",
+          "featured": true,
+          "visible": true,
+          "includes": [
+            "1 Photographer + Asisten Photo",
+            "Unlimited photo (Editing max 100 photo)",
+            "Album Magazine (Premium)",
+            "Cetak 10R + Frame (bingkai)",
+            "Start from Akad – 15.00",
+            "Google Drive (Softcopy all file)"
+          ]
+        }
+      ]
+    },
+    "wedding-bundle": {
+      "startingFrom": "From Rp 2.500.000",
+      "label": "Wedding Bundle",
+      "items": [
+        {
+          "title": "Paket Hemat",
+          "price": "2.500.000",
+          "hours": "Start from Akad – 15.00",
+          "featured": false,
+          "visible": true,
+          "includes": [
+            "1 Photographer & 1 Videographer (Video Cinematic)",
+            "Unlimited photo (Editing max 150 photo)",
+            "Album Magazine, Cetak Photo A3 + Frame",
+            "Start from Akad – 15.00",
+            "Softcopy all file via Google Drive"
+          ]
+        },
+        {
+          "title": "Paket Spesial",
+          "price": "3.000.000",
+          "hours": "Start from Akad – 17.00",
+          "featured": true,
+          "visible": true,
+          "includes": [
+            "2 Photographers & 1 Videographer (Video Cinematic)",
+            "Video Content Creator included",
+            "Unlimited photo (Free editing)",
+            "Album Magazine, Cetak Photo A3 + Frame",
+            "Flashdisk 16 GB + Google Drive",
+            "Start from Akad – 17.00"
+          ]
+        },
+        {
+          "title": "Paket All In One",
+          "price": "4.000.000",
+          "hours": "Pre-wedding + Wedding (Akad & Resepsi)",
+          "featured": false,
+          "visible": true,
+          "includes": [
+            "Pre-wed: 1 Photographer, 40 edited, Cetak 10R + Frame",
+            "Wedding: 1 Photographer & 1 Videographer Cinematic",
+            "Album Magazine, 2 Cetak Photo A3 + Frame",
+            "Flashdisk 16 GB / Drive, Softcopy all file"
+          ]
+        }
+      ]
+    },
+    "prewedding": {
+      "startingFrom": "From Rp 1.000.000",
+      "label": "Pre-wedding",
+      "items": [
+        {
+          "title": "Package A",
+          "price": "1.000.000",
+          "hours": "Max 2 Locations",
+          "featured": false,
+          "visible": true,
+          "includes": [
+            "1 Photographer",
+            "Unlimited photo",
+            "Editing max 80 photo",
+            "Max 2 Locations",
+            "Softcopy all file via Google Drive"
+          ]
+        },
+        {
+          "title": "Package B",
+          "price": "1.500.000",
+          "hours": "Max 2 Locations",
+          "featured": true,
+          "visible": true,
+          "includes": [
+            "1 Photographer",
+            "Unlimited photo",
+            "Editing max 100 photo",
+            "Album magnetik 4R",
+            "Max 2 Locations",
+            "Google Drive (Softcopy all file)"
+          ]
+        }
+      ]
+    },
+    "wcc": {
+      "startingFrom": "From Rp 400.000",
+      "label": "WCC (iPhone 13)",
+      "items": [
+        {
+          "title": "Silver Package",
+          "price": "400.000",
+          "hours": "4 jam standby (Shot on iPhone 13)",
+          "featured": false,
+          "visible": true,
+          "includes": [
+            "4 jam standby",
+            "Up 5–10 Story Instagram (editing video story instan)",
+            "1 Reels Instagram / TikTok",
+            "Kirim via Google Drive"
+          ]
+        },
+        {
+          "title": "Gold Package",
+          "price": "450.000",
+          "hours": "5 jam standby (Shot on iPhone 13)",
+          "featured": true,
+          "visible": true,
+          "includes": [
+            "5 jam standby, Unlimited videos",
+            "Up 10–15 Story Instagram (editing video story instan)",
+            "1 Reels Instagram / TikTok",
+            "Kirim via Google Drive"
+          ]
+        },
+        {
+          "title": "Premium Package",
+          "price": "550.000",
+          "hours": "8 jam standby (Shot on iPhone 13)",
+          "featured": false,
+          "visible": true,
+          "includes": [
+            "8 jam standby, Unlimited videos",
+            "Up 20–25 Story Instagram (editing video story instan)",
+            "2 Reels Instagram / TikTok",
+            "Kirim via Google Drive"
+          ]
+        }
+      ]
+    },
+    "graduation": {
+      "startingFrom": "From Rp 450.000",
+      "label": "Graduation / Wisuda",
+      "items": [
+        {
+          "title": "Silver Package",
+          "price": "450.000",
+          "hours": "Durasi foto 2 jam",
+          "featured": false,
+          "visible": true,
+          "includes": [
+            "1 Mahasiswi/a + Keluarga, durasi 2 jam",
+            "Unlimited file photo (un-edited & editing) via Google Drive"
+          ]
+        },
+        {
+          "title": "Gold Package",
+          "price": "550.000",
+          "hours": "Durasi foto 3 jam",
+          "featured": true,
+          "visible": true,
+          "includes": [
+            "1 Mahasiswi/a + Keluarga, durasi 3 jam",
+            "Unlimited file photo (un-edited & editing) via Google Drive",
+            "Free Transport"
+          ]
+        },
+        {
+          "title": "Premium Package",
+          "price": "750.000",
+          "hours": "Durasi foto 4 jam",
+          "featured": false,
+          "visible": true,
+          "includes": [
+            "1 Mahasiswi/a + Keluarga, durasi 4 jam",
+            "Unlimited file photo (un-edited & editing) via Google Drive",
+            "Video short (buat Reels) & Free Transport"
+          ]
+        }
+      ]
+    },
+    "photoshoot": {
+      "startingFrom": "From Rp 800.000",
+      "label": "Photoshoot",
+      "items": [
+        {
+          "title": "Package 1",
+          "price": "800.000",
+          "hours": "Engagement, Birthday, Family & Maternity",
+          "featured": false,
+          "visible": true,
+          "includes": [
+            "1 Photographer",
+            "Unlimited Photo",
+            "Free editing",
+            "Softcopy all photo via Google Drive"
+          ]
+        },
+        {
+          "title": "Package 2",
+          "price": "1.000.000",
+          "hours": "Extended Session",
+          "featured": true,
+          "visible": true,
+          "includes": [
+            "1 Photographer",
+            "Unlimited Photo",
+            "Free editing",
+            "Softcopy all photo via Google Drive"
+          ]
+        }
+      ]
+    },
+    "addons": {
+      "startingFrom": "From Rp 200.000",
+      "label": "Video & Add-ons",
+      "items": [
+        {
+          "title": "Item Tambahan",
+          "price": "300.000",
+          "hours": "Optional Extras",
+          "featured": false,
+          "visible": true,
+          "includes": [
+            "Photo Siraman — Rp 300.000",
+            "Video Siraman — Rp 200.000",
+            "Tambahan Waktu / 1 Jam — Rp 250.000"
+          ]
+        },
+        {
+          "title": "Wedding Video Cinematic",
+          "price": "1.200.000",
+          "hours": "Short Clip 2–3 Menit",
+          "featured": true,
+          "visible": true,
+          "includes": [
+            "Wedding Cinematic Short Clip (2–3 Menit) — Rp 1.200.000",
+            "Wedding Cinematic Short Clip (2–3 Menit) + Story Instagram — Rp 1.500.000",
+            "File delivered on Google Drive"
+          ]
+        }
+      ]
+    }
+  },
+  "galleries": {
+    "wedding": [
+      { "img": "images/02-javanese-akad.jpg", "title": "Sacred Akad", "tag": "Ceremony", "alt": "Indonesian Akad ceremony portrait" },
+      { "img": "images/09-minang-resepsi.jpg", "title": "Evening Resepsi", "tag": "Reception", "alt": "Evening Resepsi reception celebration" },
+      { "img": "images/04-bridal-morning-melati.jpg", "title": "Bridal Morning", "tag": "Preparation", "alt": "Morning bridal preparation" },
+      { "img": "images/10-anggrek-wedding-rings.jpg", "title": "Orchid & Rings", "tag": "Details", "alt": "White orchid bridal bouquet and rings" },
+      { "img": "images/01-twilight-garden-wedding.jpg", "title": "Twilight Garden", "tag": "Portrait", "alt": "Couple walking in twilight garden" },
+      { "img": "images/07-lamaran-ring-exchange.jpg", "title": "Vow Exchange", "tag": "Intimate", "alt": "Couple holding hands with wedding bands" }
+    ],
+    "prewedding": [
+      { "img": "images/03-pine-forest-prewedding.jpg", "title": "Pine Mist Morning", "tag": "Forest", "alt": "Pre-wedding couple in misty pine forest" },
+      { "img": "images/11-bali-coastline-prewedding.jpg", "title": "Bali Shoreline", "tag": "Beach", "alt": "Couple walking on Bali black sand beach" },
+      { "img": "images/12-tenun-meadow-prewedding.jpg", "title": "Golden Meadow", "tag": "Nature", "alt": "Couple walking through highland meadow" },
+      { "img": "images/13-heritage-window-prewedding.jpg", "title": "Quiet Studio", "tag": "Indoor", "alt": "Minimalist indoor pre-wedding portrait" },
+      { "img": "images/14-flores-cliff-prewedding.jpg", "title": "Sunset Cliff", "tag": "Golden Hour", "alt": "Couple at sunset coastal cliff" },
+      { "img": "images/01-twilight-garden-wedding.jpg", "title": "Garden Walk", "tag": "Outdoor", "alt": "Romantic garden portrait" }
+    ],
+    "photoshoot": [
+      { "img": "images/16-lamaran-kebaya-couple.jpg", "title": "Lamaran Kebaya", "tag": "Engagement", "alt": "Indonesian engagement couple in kebaya" },
+      { "img": "images/05-botanical-maternity.jpg", "title": "Botanical Maternity", "tag": "Maternity", "alt": "Greenhouse maternity portrait" },
+      { "img": "images/17-botanical-garden-portrait.jpg", "title": "Sunday Garden", "tag": "Family", "alt": "Indonesian family portrait in tropical garden" },
+      { "img": "images/18-milestone-celebration.jpg", "title": "Candlelight Dinner", "tag": "Birthday", "alt": "Intimate birthday celebration" },
+      { "img": "images/15-conservatory-banner.jpg", "title": "Studio Editorial", "tag": "Portrait", "alt": "Soft editorial studio portrait" },
+      { "img": "images/07-lamaran-ring-exchange.jpg", "title": "Ring Ceremony", "tag": "Engagement", "alt": "Engagement ring detail" }
+    ],
+    "graduation": [
+      { "img": "images/20-wisuda-personal-portrait.jpg", "title": "Campus Milestone", "tag": "Wisuda", "alt": "Graduate in toga on Indonesian campus" },
+      { "img": "images/22-wisuda-father-batik.jpg", "title": "With Parents", "tag": "Family", "alt": "Graduate posing with proud parents" },
+      { "img": "images/21-wisuda-bouquet-celebration.jpg", "title": "Campus Friends", "tag": "Friends", "alt": "Graduates celebrating together" },
+      { "img": "images/06-campus-wisuda-family.jpg", "title": "Toga Portrait", "tag": "Personal", "alt": "Solo graduation portrait" },
+      { "img": "images/23-wisuda-mother-kebaya.jpg", "title": "Mother’s Blessing", "tag": "Family", "alt": "Smiling Indonesian mother in kebaya hijab with graduate" },
+      { "img": "images/24-wisuda-campus-pendopo.jpg", "title": "Campus Pendopo", "tag": "Campus", "alt": "Tree-lined Indonesian university campus pendopo walk" }
+    ],
+    "wcc": [
+      { "img": "images/04-bridal-morning-melati.jpg", "title": "iPhone 13 BTS", "tag": "Behind the Scenes", "alt": "Wedding content creator filming candid moments" },
+      { "img": "images/02-javanese-akad.jpg", "title": "Morning Prep Reel", "tag": "Reels", "alt": "Bridal morning preparation clip" },
+      { "img": "images/07-lamaran-ring-exchange.jpg", "title": "First Look", "tag": "Story", "alt": "Emotional first look moment" },
+      { "img": "images/10-anggrek-wedding-rings.jpg", "title": "Petal Toss", "tag": "Reels", "alt": "Couple walking through flower petals" },
+      { "img": "images/09-minang-resepsi.jpg", "title": "Evening Toast", "tag": "Story", "alt": "Resepsi celebration clip" },
+      { "img": "images/01-twilight-garden-wedding.jpg", "title": "Twilight Reels", "tag": "BTS", "alt": "Behind the scenes twilight garden clip" }
+    ],
+    "maternity": [
+      { "img": "images/05-botanical-maternity.jpg", "title": "Greenhouse Glow", "tag": "Maternity", "alt": "Maternity session in tropical greenhouse" },
+      { "img": "images/25-maternity-couple-close.jpg", "title": "Greenhouse Embrace", "tag": "Maternity", "alt": "Close portrait of expecting Indonesian parents in glasshouse" },
+      { "img": "images/26-maternity-cradle-detail.jpg", "title": "Gentle Waiting", "tag": "Details", "alt": "Expecting parents gently holding baby bump" },
+      { "img": "images/17-botanical-garden-portrait.jpg", "title": "Growing Family", "tag": "Family", "alt": "Expecting parents in garden" },
+      { "img": "images/15-conservatory-banner.jpg", "title": "Conservatory Glow", "tag": "Indoor", "alt": "Soft natural light maternity portrait" },
+      { "img": "images/15b-morning-light-portrait.jpg", "title": "Morning Light", "tag": "Outdoor", "alt": "Morning forest light couple portrait" }
+    ]
+  },
+  "media": {
+    "heroes": {
+      "home": "images/01-twilight-garden-wedding.jpg",
+      "wedding": "images/08-wedding-pendopo-banner.jpg",
+      "prewed": "images/11-bali-coastline-prewedding.jpg"
+    },
+    "folders": {
+      "wedding": [
+        "images/01-twilight-garden-wedding.jpg",
+        "images/02-javanese-akad.jpg",
+        "images/09-minang-resepsi.jpg"
+      ],
+      "prewedding": [
+        "images/12-tenun-meadow-prewedding.jpg",
+        "images/11-bali-coastline-prewedding.jpg",
+        "images/14-flores-cliff-prewedding.jpg"
+      ],
+      "milestone": [
+        "images/16-lamaran-kebaya-couple.jpg",
+        "images/06-campus-wisuda-family.jpg",
+        "images/05-botanical-maternity.jpg"
+      ]
+    }
+  },
+  "testimonials": [
+    {
+      "name": "Nadia & Bagas",
+      "location": "Jakarta Selatan",
+      "service": "Wedding & WCC",
+      "quote": "Timnya tenang banget waktu Akad sampai Resepsi. Reels WCC langsung jadi malam itu juga, hasilnya aesthetic dan natural.",
+      "visible": true
+    },
+    {
+      "name": "Raka & Dinda",
+      "location": "Bandung & Bali",
+      "service": "Pre-wedding",
+      "quote": "Kami berdua kaku di depan kamera, tapi diarahkan dengan santai banget. Foto di hutan pinus dan pantainya terasa effortless.",
+      "visible": true
+    },
+    {
+      "name": "Aulia Putri",
+      "location": "Depok, UI",
+      "service": "Graduation / Wisuda",
+      "quote": "Sesi wisuda bareng orang tua dan sahabat berjalan lancar tanpa buru-buru. Semua file rapi di Google Drive.",
+      "visible": true
+    },
+    {
+      "name": "Tasya & Farhan",
+      "location": "Tangerang Selatan",
+      "service": "Engagement",
+      "quote": "Detail kebaya, cincin, sampai ekspresi keluarga pas lamaran tertangkap semua dengan tone warna yang hangat dan bersih.",
+      "visible": true
+    },
+    {
+      "name": "Keluarga Dimas",
+      "location": "Bogor",
+      "service": "Maternity & Family",
+      "quote": "Suka banget sama hasil maternity di taman. Komunikatif dari awal booking sampai hasil editing dikirim.",
+      "visible": true
+    },
+    {
+      "name": "Sinta & Kevin",
+      "location": "Bekasi",
+      "service": "Wedding Bundle",
+      "quote": "Ambil paket Bundle foto, video, dan WCC sekaligus—koordinasinya satu pintu jadi hari H kami bisa fokus menikmati acara.",
+      "visible": true
+    }
+  ],
+  "copy": {
+    "trustStats": [
+      "Est. 2020",
+      "500+ Moments Captured",
+      "All-in-One Coverage"
+    ],
+    "whyPillars": [
+      "Candid Storytelling — Natural, unscripted moments captured with quiet elegance and genuine emotion.",
+      "Fast Turnaround — Instant WCC stories on the day & clean, curated Google Drive delivery.",
+      "Transparent Pricing — All-inclusive packages with clear deliverables, hours, and no hidden fees.",
+      "Dedicated Team — Experienced photographers, videographers & iPhone content creators."
+    ],
+    "journeySteps": [
+      "Inquiry — Share your event date, location, and preferred package.",
+      "Consultation — Align on moodboard, rundown, and timeline via WhatsApp.",
+      "Shoot Day — Unhurried, attentive coverage from morning prep to celebration.",
+      "Delivery — Curated edits delivered cleanly via Google Drive & prints."
+    ]
+  }
+}

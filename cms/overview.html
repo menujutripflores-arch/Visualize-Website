@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VISUALIZE Photography — CMS Overview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A3B28',
+        'on-primary': '#FFFFFF',
+        'accent': '#7A734E',
+        'on-accent': '#FFFFFF',
+        'forest-shadow': '#0D130E',
+        'on-forest-shadow': '#FFFFFF',
+        'soft-mist': '#EAEAEA',
+        'on-soft-mist': '#1F2420',
+        'outline-subtle': '#C2C8C0',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F2420',
+        'light-surface-container': '#EAEAEA',
+        'light-on-surface-variant': '#424842',
+        'light-outline': '#C2C8C0',
+        'dark-surface': '#0D130E',
+        'dark-on-surface': '#E5E7E4',
+        'dark-surface-container': '#171D18',
+        'dark-on-surface-variant': '#C2C8C0',
+        'dark-outline': '#5A6059',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '0.2em', fontWeight: '300' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0.18em', fontWeight: '300' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0.18em', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0.15em', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.12em', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.16em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '700ms',
+        'image-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-hover': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-soft-mist text-light-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-soft-mist" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/60 lg:hidden"></div>
+
+    <!-- Left Collapsible Dark-Forest Sidebar (#0D130E, 250px wide) -->
+    <aside id="cms-sidebar" aria-label="CMS Navigation" class="fixed lg:sticky top-0 left-0 z-50 lg:z-30 min-h-[1024px] lg:h-[1024px] w-[250px] shrink-0 bg-dark-surface text-dark-on-surface border-r border-dark-outline/40 flex flex-col justify-between p-gutter-md -translate-x-full lg:translate-x-0 transition-transform duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen|||lg:h-[1024px]===lg:h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-dark-outline/40">
+          <a href="../index.html" class="flex items-center gap-gutter-sm text-on-forest-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+            <svg class="w-8 h-8 text-on-forest-shadow shrink-0" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M32 52C32 52 8 36.5 8 19.5C8 11.5 14.2 6 21.5 6C26.4 6 30.2 8.7 32 12.6C33.8 8.7 37.6 6 42.5 6C49.8 6 56 11.5 56 19.5C56 36.5 32 52 32 52Z" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M21 15C24.5 18.5 29.5 25 32 31C34.5 25 39.5 18.5 43 15" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <div class="flex flex-col leading-none">
+              <span class="font-headline text-label-sm uppercase text-on-forest-shadow">VISUALIZE</span>
+              <span class="font-title italic text-body-md text-dark-on-surface-variant">Photography CMS</span>
+            </div>
+          </a>
+          <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border border-dark-outline text-on-forest-shadow">
+            <span class="material-symbols-outlined text-body-md">close</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-1.5" aria-label="Workspace modules">
+          <a href="overview.html" aria-current="page" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="index.html" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-on-forest-shadow transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">sell</span>
+            <span>Packages &amp; Pricing</span>
+          </a>
+          <a href="galleries.html" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-on-forest-shadow transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">photo_library</span>
+            <span>Galleries &amp; Hero Media</span>
+          </a>
+          <a href="contacts.html" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-on-forest-shadow transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">chat</span>
+            <span>Contacts &amp; WhatsApp</span>
+          </a>
+          <a href="testimonials.html" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-on-forest-shadow transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">format_quote</span>
+            <span>Testimonials &amp; Copy</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-dark-outline/40">
+        <a href="../index.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between rounded-full border border-dark-outline px-4 py-2 font-body text-label-lg text-on-forest-shadow hover:bg-dark-surface-container transition-colors">
+          <span>View Live Site</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+        </a>
+        <p class="font-body text-body-md text-dark-on-surface-variant px-2 truncate">visualize-website-web.vercel.app</p>
+        <div class="flex items-center gap-gutter-sm px-2 pt-1">
+          <div class="w-9 h-9 rounded-full bg-dark-surface-container border border-dark-outline flex items-center justify-center font-label text-label-sm text-on-forest-shadow shrink-0">VP</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-body text-label-lg text-on-forest-shadow truncate">Studio Owner</span>
+            <span class="font-body text-body-md text-dark-on-surface-variant truncate">Admin · Est. 2020</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Sticky Top Action Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline px-page-margin py-gutter-md">
+        <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline text-light-on-surface">
+              <span class="material-symbols-outlined text-body-lg">menu</span>
+            </button>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm uppercase text-accent">CMS / Content Manager</span>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 class="font-headline text-title-md md:text-headline-lg-mobile uppercase text-light-on-surface">Overview</h1>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-light-outline bg-soft-mist/60 px-3 py-0.5 font-body text-label-lg text-light-on-surface">
+                  <span class="w-2 h-2 rounded-full bg-primary"></span>
+                  <span>All changes synced</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-light-outline bg-light-surface text-light-on-surface px-5 py-2 font-body text-label-lg transition-colors duration-state-change hover:border-primary">
+              <span>Preview Website</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+            </a>
+            <button id="publish-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-2 font-body text-label-lg transition-colors duration-state-change hover:bg-accent">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">publish</span>
+              <span>Sync All Pages</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin pb-24">
+        <div class="max-w-[1200px] mx-auto flex flex-col gap-gutter-xl">
+
+          <!-- KPI Summary Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+            <article class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-accent">Active Services</span>
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">7</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">Wedding, Pre-wed, WCC, Wisuda, Photoshoot</span>
+            </article>
+            <article class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-accent">Published Packages</span>
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">18</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">Synced with website &amp; WhatsApp templates</span>
+            </article>
+            <article class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-accent">Gallery Slots</span>
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">36 / 36</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">6 curated slots per service category</span>
+            </article>
+            <article class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-accent">Client Stories</span>
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">4</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">Visible in Our Clients carousel</span>
+            </article>
+          </div>
+
+          <!-- Studio Quick Access -->
+          <section class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline/60 pb-gutter-md">
+              <div>
+                <span class="font-label text-label-sm uppercase text-accent">Studio Modules</span>
+                <h2 class="font-title text-headline-md text-light-on-surface">Studio Quick Access</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Jump directly to any website section you want to update.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <a href="index.html" class="text-left rounded border border-light-outline bg-soft-mist/30 p-gutter-md flex items-center justify-between gap-gutter-md hover:border-primary transition-colors">
+                <div>
+                  <h3 class="font-title text-title-lg text-light-on-surface">Packages, Prices &amp; Included Items</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Edit Rupiah prices, deliverables checklist &amp; WhatsApp templates.</p>
+                </div>
+                <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="galleries.html" class="text-left rounded border border-light-outline bg-soft-mist/30 p-gutter-md flex items-center justify-between gap-gutter-md hover:border-primary transition-colors">
+                <div>
+                  <h3 class="font-title text-title-lg text-light-on-surface">Galleries, Hero &amp; 3D Album Folders</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Manage 6-slot service grids (Top 3 + Show More) and hero covers.</p>
+                </div>
+                <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="contacts.html" class="text-left rounded border border-light-outline bg-soft-mist/30 p-gutter-md flex items-center justify-between gap-gutter-md hover:border-primary transition-colors">
+                <div>
+                  <h3 class="font-title text-title-lg text-light-on-surface">Contacts, WhatsApp &amp; Booking Form</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Update admin WhatsApp numbers, Instagram, emails &amp; inquiry form.</p>
+                </div>
+                <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="testimonials.html" class="text-left rounded border border-light-outline bg-soft-mist/30 p-gutter-md flex items-center justify-between gap-gutter-md hover:border-primary transition-colors">
+                <div>
+                  <h3 class="font-title text-title-lg text-light-on-surface">Client Testimonials &amp; Page Copy</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Edit client quotes, Trust Stats, Why Visualize &amp; Your Journey steps.</p>
+                </div>
+                <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- Live Website Pages Status -->
+          <section class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="border-b border-light-outline/60 pb-gutter-md">
+              <span class="font-label text-label-sm uppercase text-accent">Connected Pages</span>
+              <h2 class="font-title text-headline-md text-light-on-surface">Live Public Website Pages</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+              <a href="../index.html" class="rounded border border-light-outline p-gutter-md flex items-center justify-between gap-2 hover:border-primary transition-colors">
+                <div class="min-w-0">
+                  <p class="font-title text-title-lg text-light-on-surface truncate">Homepage</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Hero, Services, Price List, Clients</p>
+                </div>
+                <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">north_east</span>
+              </a>
+              <a href="../wedding_photography_bundle_packages.html" class="rounded border border-light-outline p-gutter-md flex items-center justify-between gap-2 hover:border-primary transition-colors">
+                <div class="min-w-0">
+                  <p class="font-title text-title-lg text-light-on-surface truncate">Wedding &amp; Bundle</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Photo Only, Bundle &amp; Add-ons</p>
+                </div>
+                <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">north_east</span>
+              </a>
+              <a href="../pre_wedding_photography.html" class="rounded border border-light-outline p-gutter-md flex items-center justify-between gap-2 hover:border-primary transition-colors">
+                <div class="min-w-0">
+                  <p class="font-title text-title-lg text-light-on-surface truncate">Pre-wedding</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Package A &amp; B, 6-slot Gallery</p>
+                </div>
+                <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">north_east</span>
+              </a>
+              <a href="../index.html?tab=wcc#price-list" class="rounded border border-light-outline p-gutter-md flex items-center justify-between gap-2 hover:border-primary transition-colors">
+                <div class="min-w-0">
+                  <p class="font-title text-title-lg text-light-on-surface truncate">WCC (iPhone 13)</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Silver, Gold &amp; Platinum</p>
+                </div>
+                <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">north_east</span>
+              </a>
+              <a href="../photoshoot_engagement_birthday_family_maternity.html" class="rounded border border-light-outline p-gutter-md flex items-center justify-between gap-2 hover:border-primary transition-colors">
+                <div class="min-w-0">
+                  <p class="font-title text-title-lg text-light-on-surface truncate">Photoshoot</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Engagement, Family &amp; Maternity</p>
+                </div>
+                <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">north_east</span>
+              </a>
+              <a href="../graduation_wisuda.html" class="rounded border border-light-outline p-gutter-md flex items-center justify-between gap-2 hover:border-primary transition-colors">
+                <div class="min-w-0">
+                  <p class="font-title text-title-lg text-light-on-surface truncate">Graduation / Wisuda</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Silver, Gold &amp; Premium</p>
+                </div>
+                <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">north_east</span>
+              </a>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="cms-toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 rounded-full bg-dark-surface text-on-forest-shadow border border-dark-outline px-5 py-3 font-body text-label-lg shadow-lg flex items-center gap-2">
+    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+    <span>All website pages verified and synced.</span>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('cms-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    function openSidebar() { sidebar.classList.remove('-translate-x-full'); backdrop.removeAttribute('hidden'); }
+    function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.setAttribute('hidden', ''); }
+    document.getElementById('sidebar-open-btn').addEventListener('click', openSidebar);
+    document.getElementById('sidebar-close-btn').addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+
+    const toastEl = document.getElementById('cms-toast');
+    let toastTimer = null;
+    document.getElementById('publish-btn').addEventListener('click', () => {
+      toastEl.removeAttribute('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.setAttribute('hidden', ''), 2800);
+    });
+  </script>
+
+
+  <script src="cms-live.js"></script>
+</body></html>

@@ -1,0 +1,1339 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VISUALIZE Photography — Admin CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A3B28',
+        'on-primary': '#FFFFFF',
+        'accent': '#7A734E',
+        'on-accent': '#FFFFFF',
+        'forest-shadow': '#0D130E',
+        'on-forest-shadow': '#FFFFFF',
+        'soft-mist': '#EAEAEA',
+        'on-soft-mist': '#1F2420',
+        'outline-subtle': '#C2C8C0',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F2420',
+        'light-surface-container': '#EAEAEA',
+        'light-on-surface-variant': '#424842',
+        'light-outline': '#C2C8C0',
+        'dark-surface': '#0D130E',
+        'dark-on-surface': '#E5E7E4',
+        'dark-surface-container': '#171D18',
+        'dark-on-surface-variant': '#C2C8C0',
+        'dark-outline': '#5A6059',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '0.2em', fontWeight: '300' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0.18em', fontWeight: '300' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0.18em', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0.15em', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.12em', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.16em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '700ms',
+        'image-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-hover': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .cms-panel-enter {
+      animation: cmsFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes cmsFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cms-panel-enter { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-soft-mist text-light-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-soft-mist" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/60 lg:hidden"></div>
+
+    <!-- Left Collapsible Dark-Forest Sidebar (#0D130E, 250px wide) -->
+    <aside id="cms-sidebar" aria-label="CMS Navigation" class="fixed lg:sticky top-0 left-0 z-50 lg:z-30 min-h-[1024px] lg:h-[1024px] w-[250px] shrink-0 bg-dark-surface text-dark-on-surface border-r border-dark-outline/40 flex flex-col justify-between p-gutter-md -translate-x-full lg:translate-x-0 transition-transform duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen|||lg:h-[1024px]===lg:h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Top Brand Header -->
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-dark-outline/40">
+          <a href="../index.html" class="flex items-center gap-gutter-sm text-on-forest-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+            <svg class="w-8 h-8 text-on-forest-shadow shrink-0" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M32 52C32 52 8 36.5 8 19.5C8 11.5 14.2 6 21.5 6C26.4 6 30.2 8.7 32 12.6C33.8 8.7 37.6 6 42.5 6C49.8 6 56 11.5 56 19.5C56 36.5 32 52 32 52Z" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M21 15C24.5 18.5 29.5 25 32 31C34.5 25 39.5 18.5 43 15" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <div class="flex flex-col leading-none">
+              <span class="font-headline text-label-sm uppercase text-on-forest-shadow">VISUALIZE</span>
+              <span class="font-title italic text-body-md text-dark-on-surface-variant">Photography CMS</span>
+            </div>
+          </a>
+          <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border border-dark-outline text-on-forest-shadow">
+            <span class="material-symbols-outlined text-body-md">close</span>
+          </button>
+        </div>
+
+        <!-- 5 Navigation Menu Items -->
+        <nav class="flex flex-col gap-1.5" aria-label="Workspace modules">
+          <a href="overview.html" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-on-forest-shadow transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="index.html" aria-current="page" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">sell</span>
+            <span>Packages &amp; Pricing</span>
+          </a>
+          <a href="galleries.html" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-on-forest-shadow transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">photo_library</span>
+            <span>Galleries &amp; Hero Media</span>
+          </a>
+          <a href="contacts.html" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-on-forest-shadow transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">chat</span>
+            <span>Contacts &amp; WhatsApp</span>
+          </a>
+          <a href="testimonials.html" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-on-forest-shadow transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">format_quote</span>
+            <span>Testimonials &amp; Copy</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar Footer -->
+      <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-dark-outline/40">
+        <a href="../index.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between rounded-full border border-dark-outline px-4 py-2 font-body text-label-lg text-on-forest-shadow hover:bg-dark-surface-container transition-colors">
+          <span>View Live Site</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+        </a>
+        <p class="font-body text-body-md text-dark-on-surface-variant px-2 truncate">visualize-website-web.vercel.app</p>
+
+        <div class="flex items-center gap-gutter-sm px-2 pt-1">
+          <div class="w-9 h-9 rounded-full bg-dark-surface-container border border-dark-outline flex items-center justify-center font-label text-label-sm text-on-forest-shadow shrink-0">VP</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-body text-label-lg text-on-forest-shadow truncate">Studio Owner</span>
+            <span class="font-body text-body-md text-dark-on-surface-variant truncate">Admin · Est. 2020</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Sticky Top Action Bar (#FFFFFF with bottom border #C2C8C0) -->
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline px-page-margin py-gutter-md">
+        <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline text-light-on-surface">
+              <span class="material-symbols-outlined text-body-lg">menu</span>
+            </button>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm uppercase text-accent">CMS / Content Manager</span>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 id="topbar-title" class="font-headline text-title-md md:text-headline-lg-mobile uppercase text-light-on-surface">Packages &amp; Pricing</h1>
+                <span id="sync-status-badge" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline bg-soft-mist/60 px-3 py-0.5 font-body text-label-lg text-light-on-surface">
+                  <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-primary"></span>
+                  <span id="sync-status-text">All changes synced</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button id="discard-btn" type="button" class="inline-flex items-center justify-center rounded-full border border-light-outline bg-light-surface text-light-on-surface px-5 py-2 font-body text-label-lg transition-colors duration-state-change hover:border-primary">
+              Discard
+            </button>
+            <button id="publish-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-2 font-body text-label-lg transition-colors duration-state-change hover:bg-accent">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">publish</span>
+              <span>Save &amp; Publish Changes</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Switchable CMS Workspace Views -->
+      <main class="flex-1 p-page-margin pb-24">
+        <div class="max-w-[1200px] mx-auto flex flex-col gap-gutter-xl">
+
+          <!-- ========================================================= -->
+          <!-- VIEW 1: OVERVIEW -->
+          <!-- ========================================================= -->
+          <section id="view-overview" hidden class="cms-view cms-panel-enter flex flex-col gap-gutter-xl">
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+              <article class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-accent">Active Services</span>
+                <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">7</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Wedding, Pre-wed, WCC, Wisuda, Photoshoot</span>
+              </article>
+              <article class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-accent">Published Packages</span>
+                <span id="stat-package-count" class="font-headline text-headline-lg text-light-on-surface tabular-nums">18</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Synced with website &amp; WhatsApp templates</span>
+              </article>
+              <article class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-accent">Gallery Slots</span>
+                <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">36 / 36</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">6 curated slots per service category</span>
+              </article>
+              <article class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-accent">Client Stories</span>
+                <span id="stat-testimonial-count" class="font-headline text-headline-lg text-light-on-surface tabular-nums">4</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">Visible in Our Clients carousel</span>
+              </article>
+            </div>
+
+            <div class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline/60 pb-gutter-md">
+                <div>
+                  <h2 class="font-title text-headline-md text-light-on-surface">Studio Quick Access</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Jump directly to any website section you want to update.</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <button type="button" data-jump="packages" class="text-left rounded border border-light-outline bg-soft-mist/30 p-gutter-md flex items-center justify-between gap-gutter-md hover:border-primary transition-colors">
+                  <div>
+                    <h3 class="font-title text-title-lg text-light-on-surface">Packages, Prices &amp; Included Items</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Edit Rupiah prices, deliverables checklist &amp; WhatsApp templates.</p>
+                  </div>
+                  <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                </button>
+                <button type="button" data-jump="galleries" class="text-left rounded border border-light-outline bg-soft-mist/30 p-gutter-md flex items-center justify-between gap-gutter-md hover:border-primary transition-colors">
+                  <div>
+                    <h3 class="font-title text-title-lg text-light-on-surface">Galleries, Hero &amp; 3D Album Folders</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Manage 6-slot service grids (Top 3 + Show More) and hero covers.</p>
+                  </div>
+                  <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                </button>
+                <button type="button" data-jump="contacts" class="text-left rounded border border-light-outline bg-soft-mist/30 p-gutter-md flex items-center justify-between gap-gutter-md hover:border-primary transition-colors">
+                  <div>
+                    <h3 class="font-title text-title-lg text-light-on-surface">Contacts, WhatsApp &amp; Booking Form</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Update admin WhatsApp numbers, Instagram, emails &amp; inquiry form.</p>
+                  </div>
+                  <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                </button>
+                <button type="button" data-jump="testimonials" class="text-left rounded border border-light-outline bg-soft-mist/30 p-gutter-md flex items-center justify-between gap-gutter-md hover:border-primary transition-colors">
+                  <div>
+                    <h3 class="font-title text-title-lg text-light-on-surface">Client Testimonials &amp; Page Copy</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Edit client quotes, Trust Stats, Why Visualize &amp; Your Journey steps.</p>
+                  </div>
+                  <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========================================================= -->
+          <!-- MODULE A: PACKAGES, PRICES & INCLUDED ITEMS MANAGER (DEFAULT) -->
+          <!-- ========================================================= -->
+          <section id="view-packages" class="cms-view cms-panel-enter flex flex-col gap-gutter-lg">
+            <!-- Horizontal Service Category Filter Pills -->
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Service categories">
+              <button type="button" role="tab" aria-selected="true" data-pkg-cat="wedding-photo" class="pkg-cat-btn rounded-full bg-primary text-on-primary px-4 py-2 font-body text-label-lg transition-colors">Wedding Photo Only</button>
+              <button type="button" role="tab" aria-selected="false" data-pkg-cat="wedding-bundle" class="pkg-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors">Wedding Bundle</button>
+              <button type="button" role="tab" aria-selected="false" data-pkg-cat="prewedding" class="pkg-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors">Pre-wedding</button>
+              <button type="button" role="tab" aria-selected="false" data-pkg-cat="wcc" class="pkg-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors">WCC (iPhone 13)</button>
+              <button type="button" role="tab" aria-selected="false" data-pkg-cat="graduation" class="pkg-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors">Graduation / Wisuda</button>
+              <button type="button" role="tab" aria-selected="false" data-pkg-cat="photoshoot" class="pkg-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors">Photoshoot</button>
+              <button type="button" role="tab" aria-selected="false" data-pkg-cat="addons" class="pkg-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors">Video &amp; Add-ons</button>
+            </div>
+
+            <!-- Top Category Summary Bar -->
+            <div class="rounded-md border border-light-outline bg-light-surface p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <div class="flex flex-col gap-1">
+                  <label for="starting-from-input" class="font-label text-label-sm uppercase text-accent">Starting From Price (Navbar &amp; Homepage Card)</label>
+                  <div class="flex items-center gap-gutter-sm">
+                    <input id="starting-from-input" type="text" value="From Rp 1.500.000" class="track-dirty rounded border border-light-outline bg-light-surface px-3 py-1.5 font-body text-label-lg text-light-on-surface tabular-nums focus:border-primary focus:ring-primary">
+                    <span class="font-body text-body-md text-light-on-surface-variant">Auto-updates Homepage Service Card</span>
+                  </div>
+                </div>
+              </div>
+              <button id="add-package-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 font-body text-label-lg hover:bg-accent transition-colors shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                <span>Add New Package</span>
+              </button>
+            </div>
+
+            <!-- Package Editor Grid (Populated dynamically per category) -->
+            <div id="packages-editor-grid" class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-lg items-start"></div>
+          </section>
+
+          <!-- ========================================================= -->
+          <!-- MODULE B: GALLERIES, HERO BANNERS & 3D ALBUM FOLDERS -->
+          <!-- ========================================================= -->
+          <section id="view-galleries" hidden class="cms-view cms-panel-enter flex flex-col gap-gutter-lg">
+            <!-- Service Gallery Selector -->
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Gallery categories">
+              <button type="button" data-gal-cat="wedding" class="gal-cat-btn rounded-full bg-primary text-on-primary px-4 py-2 font-body text-label-lg transition-colors">Wedding (6)</button>
+              <button type="button" data-gal-cat="prewedding" class="gal-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors">Pre-wedding (6)</button>
+              <button type="button" data-gal-cat="photoshoot" class="gal-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors">Photoshoot (6)</button>
+              <button type="button" data-gal-cat="graduation" class="gal-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors">Graduation / Wisuda (6)</button>
+              <button type="button" data-gal-cat="wcc" class="gal-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors">WCC (6)</button>
+              <button type="button" data-gal-cat="maternity" class="gal-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors">Maternity (6)</button>
+            </div>
+
+            <!-- Clear Rule Indicator Banner -->
+            <div class="rounded-md border border-accent/50 bg-light-surface p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-accent text-headline-md shrink-0" aria-hidden="true">info</span>
+              <p class="font-body text-body-md text-light-on-surface">
+                Each service displays <strong>6 curated photos total</strong> — Slots 1 to 3 appear in the initial preview; Slots 4 to 6 appear when visitors click <strong>‘Show More — Full Gallery’</strong>.
+              </p>
+            </div>
+
+            <!-- Row 1: TOP 3 MAIN PREVIEW SLOTS -->
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 class="font-label text-label-sm uppercase text-light-on-surface">TOP 3 MAIN PREVIEW SLOTS (Shown Initially)</h2>
+                <span class="font-body text-body-md text-light-on-surface-variant">Slots #1 – #3</span>
+              </div>
+              <div id="gallery-row-preview" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md"></div>
+            </div>
+
+            <!-- Row 2: EXPANDED FULL GALLERY SLOTS -->
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 class="font-label text-label-sm uppercase text-light-on-surface">EXPANDED FULL GALLERY SLOTS (Shown on ‘Show More’)</h2>
+                <span class="font-body text-body-md text-light-on-surface-variant">Slots #4 – #6</span>
+              </div>
+              <div id="gallery-row-expanded" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md"></div>
+            </div>
+
+            <!-- Hero Banner & 3D Curated Album Folder Covers -->
+            <div class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-lg">
+              <div class="border-b border-light-outline/60 pb-gutter-md">
+                <span class="font-label text-label-sm uppercase text-accent">Homepage &amp; Service Banners</span>
+                <h2 class="font-title text-headline-md text-light-on-surface">Hero Banner &amp; 3D Curated Album Folder Covers</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Swap the full-bleed Hero Banner image of each page and the 3 fan-out photos inside the 3D Interactive Album Folders.</p>
+              </div>
+
+              <!-- Hero Banner Picker -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+                <div class="rounded border border-light-outline p-gutter-md flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase text-light-on-surface">Homepage Hero Banner</span>
+                  <div class="aspect-[16/9] rounded overflow-hidden bg-dark-surface">
+                    <img id="hero-img-home" src="../images/01-twilight-garden-wedding.jpg" alt="Homepage Hero" class="w-full h-full object-cover">
+                  </div>
+                  <button type="button" data-pick-target="hero-img-home" class="photo-pick-btn w-full rounded-full border border-light-outline px-4 py-1.5 font-body text-label-lg hover:border-primary transition-colors">Replace Hero Photo</button>
+                </div>
+                <div class="rounded border border-light-outline p-gutter-md flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase text-light-on-surface">Wedding Page Hero</span>
+                  <div class="aspect-[16/9] rounded overflow-hidden bg-dark-surface">
+                    <img id="hero-img-wedding" src="../images/08-wedding-pendopo-banner.jpg" alt="Wedding Hero" class="w-full h-full object-cover">
+                  </div>
+                  <button type="button" data-pick-target="hero-img-wedding" class="photo-pick-btn w-full rounded-full border border-light-outline px-4 py-1.5 font-body text-label-lg hover:border-primary transition-colors">Replace Hero Photo</button>
+                </div>
+                <div class="rounded border border-light-outline p-gutter-md flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase text-light-on-surface">Pre-wedding Hero</span>
+                  <div class="aspect-[16/9] rounded overflow-hidden bg-dark-surface">
+                    <img id="hero-img-prewed" src="../images/11-bali-coastline-prewedding.jpg" alt="Pre-wedding Hero" class="w-full h-full object-cover">
+                  </div>
+                  <button type="button" data-pick-target="hero-img-prewed" class="photo-pick-btn w-full rounded-full border border-light-outline px-4 py-1.5 font-body text-label-lg hover:border-primary transition-colors">Replace Hero Photo</button>
+                </div>
+              </div>
+
+              <!-- 3D Interactive Album Folders (3 Folders × 3 Fan-Out Photos) -->
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md">
+                <div class="rounded border border-light-outline bg-soft-mist/30 p-gutter-md flex flex-col gap-gutter-sm">
+                  <span class="font-title text-title-lg text-light-on-surface">Wedding &amp; Nusantara</span>
+                  <div class="grid grid-cols-3 gap-2">
+                    <img id="folder-wed-1" src="../images/02-javanese-akad.jpg" alt="Folder Wedding 1" class="aspect-[3/4] w-full object-cover rounded cursor-pointer photo-pick-img" data-pick-target="folder-wed-1">
+                    <img id="folder-wed-2" src="../images/09-minang-resepsi.jpg" alt="Folder Wedding 2" class="aspect-[3/4] w-full object-cover rounded cursor-pointer photo-pick-img" data-pick-target="folder-wed-2">
+                    <img id="folder-wed-3" src="../images/10-anggrek-wedding-rings.jpg" alt="Folder Wedding 3" class="aspect-[3/4] w-full object-cover rounded cursor-pointer photo-pick-img" data-pick-target="folder-wed-3">
+                  </div>
+                  <span class="font-body text-body-md text-light-on-surface-variant">Click any fan-out card to swap image</span>
+                </div>
+
+                <div class="rounded border border-light-outline bg-soft-mist/30 p-gutter-md flex flex-col gap-gutter-sm">
+                  <span class="font-title text-title-lg text-light-on-surface">Pre-wedding Stories</span>
+                  <div class="grid grid-cols-3 gap-2">
+                    <img id="folder-pre-1" src="../images/03-pine-forest-prewedding.jpg" alt="Folder Prewed 1" class="aspect-[3/4] w-full object-cover rounded cursor-pointer photo-pick-img" data-pick-target="folder-pre-1">
+                    <img id="folder-pre-2" src="../images/12-tenun-meadow-prewedding.jpg" alt="Folder Prewed 2" class="aspect-[3/4] w-full object-cover rounded cursor-pointer photo-pick-img" data-pick-target="folder-pre-2">
+                    <img id="folder-pre-3" src="../images/14-flores-cliff-prewedding.jpg" alt="Folder Prewed 3" class="aspect-[3/4] w-full object-cover rounded cursor-pointer photo-pick-img" data-pick-target="folder-pre-3">
+                  </div>
+                  <span class="font-body text-body-md text-light-on-surface-variant">Click any fan-out card to swap image</span>
+                </div>
+
+                <div class="rounded border border-light-outline bg-soft-mist/30 p-gutter-md flex flex-col gap-gutter-sm">
+                  <span class="font-title text-title-lg text-light-on-surface">Milestone Sessions</span>
+                  <div class="grid grid-cols-3 gap-2">
+                    <img id="folder-mile-1" src="../images/06-campus-wisuda-family.jpg" alt="Folder Milestone 1" class="aspect-[3/4] w-full object-cover rounded cursor-pointer photo-pick-img" data-pick-target="folder-mile-1">
+                    <img id="folder-mile-2" src="../images/05-botanical-maternity.jpg" alt="Folder Milestone 2" class="aspect-[3/4] w-full object-cover rounded cursor-pointer photo-pick-img" data-pick-target="folder-mile-2">
+                    <img id="folder-mile-3" src="../images/07-lamaran-ring-exchange.jpg" alt="Folder Milestone 3" class="aspect-[3/4] w-full object-cover rounded cursor-pointer photo-pick-img" data-pick-target="folder-mile-3">
+                  </div>
+                  <span class="font-body text-body-md text-light-on-surface-variant">Click any fan-out card to swap image</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========================================================= -->
+          <!-- MODULE C: CONTACTS, WHATSAPP & BOOKING FORM SETTINGS -->
+          <!-- ========================================================= -->
+          <section id="view-contacts" hidden class="cms-view cms-panel-enter grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-start">
+            <!-- Left Column: WhatsApp & Social Identity -->
+            <div class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="border-b border-light-outline/60 pb-gutter-sm">
+                <span class="font-label text-label-sm uppercase text-accent">Direct Channels</span>
+                <h2 class="font-title text-headline-md text-light-on-surface">WhatsApp &amp; Studio Identity</h2>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="wa-primary" class="font-body text-label-lg text-light-on-surface">WhatsApp Primary Admin</label>
+                <div class="flex gap-2">
+                  <input id="wa-primary" type="text" value="+62 857-9873-3941" class="track-dirty flex-1 rounded border border-light-outline px-3 py-2 font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+                  <a href="https://wa.me/6285798733941" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full border border-primary text-primary px-4 py-2 font-body text-label-lg hover:bg-primary hover:text-on-primary transition-colors shrink-0">Test Link</a>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="wa-secondary" class="font-body text-label-lg text-light-on-surface">WhatsApp Secondary Admin</label>
+                <div class="flex gap-2">
+                  <input id="wa-secondary" type="text" value="+62 857-9371-2317" class="track-dirty flex-1 rounded border border-light-outline px-3 py-2 font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+                  <a href="https://wa.me/6285793712317" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full border border-primary text-primary px-4 py-2 font-body text-label-lg hover:bg-primary hover:text-on-primary transition-colors shrink-0">Test Link</a>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-1">
+                  <label for="ig-handle" class="font-body text-label-lg text-light-on-surface">Instagram Handle</label>
+                  <input id="ig-handle" type="text" value="@visualize_photo" class="track-dirty rounded border border-light-outline px-3 py-2 font-body text-body-md focus:border-primary focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="site-url" class="font-body text-label-lg text-light-on-surface">Website URL</label>
+                  <input id="site-url" type="text" value="www.visualizephoto.com" class="track-dirty rounded border border-light-outline px-3 py-2 font-body text-body-md focus:border-primary focus:ring-primary">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-1">
+                  <label for="email-primary" class="font-body text-label-lg text-light-on-surface">Studio Email (Primary)</label>
+                  <input id="email-primary" type="email" value="info@visualize.photo" class="track-dirty rounded border border-light-outline px-3 py-2 font-body text-body-md focus:border-primary focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="email-secondary" class="font-body text-label-lg text-light-on-surface">Studio Email (Gmail)</label>
+                  <input id="email-secondary" type="email" value="visualizephoto17@gmail.com" class="track-dirty rounded border border-light-outline px-3 py-2 font-body text-body-md focus:border-primary focus:ring-primary">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="studio-tagline" class="font-body text-label-lg text-light-on-surface">Brand Tagline</label>
+                <input id="studio-tagline" type="text" value="Moments &amp; Memories — Little moments big memories. Est. 2020." class="track-dirty rounded border border-light-outline px-3 py-2 font-body text-body-md focus:border-primary focus:ring-primary">
+              </div>
+            </div>
+
+            <!-- Right Column: Booking Inquiry Form Settings -->
+            <div class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="border-b border-light-outline/60 pb-gutter-sm">
+                <span class="font-label text-label-sm uppercase text-accent">Homepage Booking CTA</span>
+                <h2 class="font-title text-headline-md text-light-on-surface">Booking Inquiry Form Settings</h2>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <span class="font-body text-label-lg text-light-on-surface">Dropdown Service Options</span>
+                <div id="booking-services-list" class="flex flex-col gap-2">
+                  <div class="flex items-center gap-2">
+                    <input type="text" value="Wedding Photography" class="track-dirty flex-1 rounded border border-light-outline px-3 py-1.5 font-body text-body-md">
+                    <button type="button" class="remove-row-btn w-8 h-8 rounded-full border border-light-outline text-light-on-surface-variant hover:border-primary" aria-label="Remove option">×</button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input type="text" value="Wedding Bundle (Photo + Video + WCC)" class="track-dirty flex-1 rounded border border-light-outline px-3 py-1.5 font-body text-body-md">
+                    <button type="button" class="remove-row-btn w-8 h-8 rounded-full border border-light-outline text-light-on-surface-variant hover:border-primary" aria-label="Remove option">×</button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input type="text" value="Pre-wedding" class="track-dirty flex-1 rounded border border-light-outline px-3 py-1.5 font-body text-body-md">
+                    <button type="button" class="remove-row-btn w-8 h-8 rounded-full border border-light-outline text-light-on-surface-variant hover:border-primary" aria-label="Remove option">×</button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input type="text" value="WCC (Wedding Content Creator)" class="track-dirty flex-1 rounded border border-light-outline px-3 py-1.5 font-body text-body-md">
+                    <button type="button" class="remove-row-btn w-8 h-8 rounded-full border border-light-outline text-light-on-surface-variant hover:border-primary" aria-label="Remove option">×</button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input type="text" value="Graduation / Wisuda" class="track-dirty flex-1 rounded border border-light-outline px-3 py-1.5 font-body text-body-md">
+                    <button type="button" class="remove-row-btn w-8 h-8 rounded-full border border-light-outline text-light-on-surface-variant hover:border-primary" aria-label="Remove option">×</button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input type="text" value="Photoshoot (Engagement / Maternity / Family)" class="track-dirty flex-1 rounded border border-light-outline px-3 py-1.5 font-body text-body-md">
+                    <button type="button" class="remove-row-btn w-8 h-8 rounded-full border border-light-outline text-light-on-surface-variant hover:border-primary" aria-label="Remove option">×</button>
+                  </div>
+                </div>
+                <button id="add-booking-option-btn" type="button" class="mt-1 w-full rounded border border-dashed border-light-outline py-2 font-body text-label-lg text-primary hover:border-primary transition-colors">+ Add Service Option</button>
+              </div>
+
+              <div class="flex flex-col gap-1 pt-2">
+                <label for="wa-inquiry-template" class="font-body text-label-lg text-light-on-surface">Default WhatsApp Inquiry Format</label>
+                <textarea id="wa-inquiry-template" rows="3" class="track-dirty rounded border border-light-outline px-3 py-2 font-body text-body-md focus:border-primary focus:ring-primary">Halo Visualize Photography, saya {name} ingin booking {service} pada tanggal {date} di {location}. Catatan: {notes}</textarea>
+                <span class="font-body text-body-md text-light-on-surface-variant">Variables: {name}, {service}, {date}, {location}, {notes}</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========================================================= -->
+          <!-- MODULE D: CLIENT TESTIMONIALS & PAGE SECTIONS COPY -->
+          <!-- ========================================================= -->
+          <section id="view-testimonials" hidden class="cms-view cms-panel-enter flex flex-col gap-gutter-xl">
+            <!-- Client Testimonials Editor -->
+            <div class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline/60 pb-gutter-md">
+                <div>
+                  <span class="font-label text-label-sm uppercase text-accent">Our Clients Carousel</span>
+                  <h2 class="font-title text-headline-md text-light-on-surface">Client Testimonials</h2>
+                </div>
+                <button id="add-testimonial-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2 font-body text-label-lg hover:bg-accent transition-colors">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                  <span>Add Testimonial</span>
+                </button>
+              </div>
+
+              <div id="testimonials-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+            </div>
+
+            <!-- Trust Stats, Why Visualize & Your Journey Copy -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-start">
+              <!-- Trust Stats & Why Visualize -->
+              <div class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="border-b border-light-outline/60 pb-gutter-sm">
+                  <span class="font-label text-label-sm uppercase text-accent">Homepage Editorial Copy</span>
+                  <h2 class="font-title text-headline-md text-light-on-surface">Trust Stats &amp; Why Visualize</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <input type="text" value="Est. 2020" aria-label="Trust stat 1" class="track-dirty rounded border border-light-outline px-3 py-2 font-label text-label-sm uppercase">
+                  <input type="text" value="500+ Moments Captured" aria-label="Trust stat 2" class="track-dirty rounded border border-light-outline px-3 py-2 font-label text-label-sm uppercase">
+                  <input type="text" value="All-in-One Coverage" aria-label="Trust stat 3" class="track-dirty rounded border border-light-outline px-3 py-2 font-label text-label-sm uppercase">
+                </div>
+                <div class="flex flex-col gap-2 pt-2">
+                  <input type="text" value="Candid Storytelling — Natural, unscripted moments captured with quiet elegance." class="track-dirty rounded border border-light-outline px-3 py-2 font-body text-body-md">
+                  <input type="text" value="Fast Turnaround — Instant WCC stories on the day &amp; Google Drive delivery." class="track-dirty rounded border border-light-outline px-3 py-2 font-body text-body-md">
+                  <input type="text" value="Transparent Pricing — All-inclusive packages with clear deliverables." class="track-dirty rounded border border-light-outline px-3 py-2 font-body text-body-md">
+                  <input type="text" value="Dedicated Team — Experienced photographers, videographers &amp; WCC." class="track-dirty rounded border border-light-outline px-3 py-2 font-body text-body-md">
+                </div>
+              </div>
+
+              <!-- Your Journey 4-Step Workflow -->
+              <div class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="border-b border-light-outline/60 pb-gutter-sm">
+                  <span class="font-label text-label-sm uppercase text-accent">How It Works</span>
+                  <h2 class="font-title text-headline-md text-light-on-surface">Your Journey (4 Steps)</h2>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="font-label text-label-sm uppercase text-accent w-14 shrink-0">Step 1</span>
+                    <input type="text" value="Inquiry — Share your event date, location, and preferred package." class="track-dirty flex-1 rounded border border-light-outline px-3 py-2 font-body text-body-md">
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-label text-label-sm uppercase text-accent w-14 shrink-0">Step 2</span>
+                    <input type="text" value="Consultation — Align on moodboard, rundown, and timeline via WhatsApp." class="track-dirty flex-1 rounded border border-light-outline px-3 py-2 font-body text-body-md">
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-label text-label-sm uppercase text-accent w-14 shrink-0">Step 3</span>
+                    <input type="text" value="Shoot Day — Unhurried, attentive coverage from morning prep to celebration." class="track-dirty flex-1 rounded border border-light-outline px-3 py-2 font-body text-body-md">
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-label text-label-sm uppercase text-accent w-14 shrink-0">Step 4</span>
+                    <input type="text" value="Delivery — Curated edits delivered cleanly via Google Drive &amp; prints." class="track-dirty flex-1 rounded border border-light-outline px-3 py-2 font-body text-body-md">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Photo Picker Modal (for Module B) -->
+  <div id="photo-picker-modal" hidden class="fixed inset-0 z-50 bg-dark-surface/80 flex items-center justify-center p-page-margin" role="dialog" aria-modal="true" aria-label="Select studio photo">
+    <div class="bg-light-surface rounded-md border border-light-outline max-w-3xl w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-light-outline/60 pb-gutter-sm">
+        <h3 class="font-title text-title-lg text-light-on-surface">Choose Studio Photo</h3>
+        <button id="close-photo-picker" type="button" aria-label="Close photo picker" class="w-8 h-8 rounded-full border border-light-outline flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-md">close</span>
+        </button>
+      </div>
+      <div id="photo-picker-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-h-[614px] overflow-y-auto p-1" data-stitch-vh="max-h-[614px]===max-h-[60vh]"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="cms-toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 rounded-full bg-dark-surface text-on-forest-shadow border border-dark-outline px-5 py-3 font-body text-label-lg shadow-lg flex items-center gap-2">
+    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+    <span id="cms-toast-text">Changes published to live website.</span>
+  </div>
+
+  <script data-stitch-original-script="1e7eca522953a8aa===../../images/hero_garden_wedding.jpg|||13ac67254ed8da1a===../../images/portfolio_wedding_akad.jpg|||070b7595b065d838===../../images/wedding_ceremony_hero.jpg|||91501dd04d8b45ee===../../images/wedding_resepsi_toast.jpg|||3487a4e10b6fcec1===../../images/wedding_detail_bouquet.jpg|||f96acd952d08ca07===../../images/portfolio_prewedding_forest.jpg|||fac0c5b72241b7a6===../../images/prewedding_beach_hero.jpg|||421c4238123d5b16===../../images/prewedding_meadow_walk.jpg|||1b1f04216b088fbb===../../images/prewedding_studio_minimal.jpg|||0f13fe6a5e082b6e===../../images/prewedding_sunset_cliff.jpg|||5c0262ab631a6d15===../../images/portfolio_wcc_bts.jpg|||84f773fbb6b349dd===../../images/wcc_bts_hero.jpg|||0a0ddfa300b96867===../../images/wcc_reel_prep.jpg|||f47f71612df17175===../../images/wcc_reel_firstlook.jpg|||04d5b0b8e3646d43===../../images/wcc_reel_confetti.jpg|||5ebf04969aebcb61===../../images/wcc_reel_reception.jpg|||d5d046a7d29139b7===../../images/portfolio_engagement.jpg|||1fbfb32e0481d9fa===../../images/portfolio_maternity.jpg|||1f1112ef1f72c34c===../../images/portfolio_graduation.jpg|||3d1d31416ffc9924===../../images/graduation_campus_hero.jpg|||eecc437b041b12fe===../../images/graduation_family_portrait.jpg|||dd62a7446614dc5b===../../images/graduation_friends_celebration.jpg|||4d88c90ac3e1fb51===../../images/photoshoot_editorial_hero.jpg|||03dda0c5416b1e9d===../../images/photoshoot_family_garden.jpg|||b8a1d3a7a1119479===../../images/photoshoot_birthday_intimate.jpg|||f0b0e1ba84e397d4===../../images/photoshoot_engagement_couple.jpg|||13ac67254ed8da1a===../../images/portfolio_wedding_akad.jpg|||91501dd04d8b45ee===../../images/wedding_resepsi_toast.jpg|||5c0262ab631a6d15===../../images/portfolio_wcc_bts.jpg|||3487a4e10b6fcec1===../../images/wedding_detail_bouquet.jpg|||1e7eca522953a8aa===../../images/hero_garden_wedding.jpg|||d5d046a7d29139b7===../../images/portfolio_engagement.jpg|||f96acd952d08ca07===../../images/portfolio_prewedding_forest.jpg|||fac0c5b72241b7a6===../../images/prewedding_beach_hero.jpg|||421c4238123d5b16===../../images/prewedding_meadow_walk.jpg|||1b1f04216b088fbb===../../images/prewedding_studio_minimal.jpg|||0f13fe6a5e082b6e===../../images/prewedding_sunset_cliff.jpg|||1e7eca522953a8aa===../../images/hero_garden_wedding.jpg|||f0b0e1ba84e397d4===../../images/photoshoot_engagement_couple.jpg|||1fbfb32e0481d9fa===../../images/portfolio_maternity.jpg|||03dda0c5416b1e9d===../../images/photoshoot_family_garden.jpg|||b8a1d3a7a1119479===../../images/photoshoot_birthday_intimate.jpg|||4d88c90ac3e1fb51===../../images/photoshoot_editorial_hero.jpg|||d5d046a7d29139b7===../../images/portfolio_engagement.jpg|||3d1d31416ffc9924===../../images/graduation_campus_hero.jpg|||eecc437b041b12fe===../../images/graduation_family_portrait.jpg|||dd62a7446614dc5b===../../images/graduation_friends_celebration.jpg|||1f1112ef1f72c34c===../../images/portfolio_graduation.jpg|||03dda0c5416b1e9d===../../images/photoshoot_family_garden.jpg|||4d88c90ac3e1fb51===../../images/photoshoot_editorial_hero.jpg|||84f773fbb6b349dd===../../images/wcc_bts_hero.jpg|||0a0ddfa300b96867===../../images/wcc_reel_prep.jpg|||f47f71612df17175===../../images/wcc_reel_firstlook.jpg|||04d5b0b8e3646d43===../../images/wcc_reel_confetti.jpg|||5ebf04969aebcb61===../../images/wcc_reel_reception.jpg|||5c0262ab631a6d15===../../images/portfolio_wcc_bts.jpg|||1fbfb32e0481d9fa===../../images/portfolio_maternity.jpg|||03dda0c5416b1e9d===../../images/photoshoot_family_garden.jpg|||4d88c90ac3e1fb51===../../images/photoshoot_editorial_hero.jpg|||421c4238123d5b16===../../images/prewedding_meadow_walk.jpg|||3487a4e10b6fcec1===../../images/wedding_detail_bouquet.jpg|||f0b0e1ba84e397d4===../../images/photoshoot_engagement_couple.jpg">
+    // =========================================================
+    // INITIAL STUDIO DATA (Synced with Public Website)
+    // =========================================================
+    const studioImages = [
+      '../images/01-twilight-garden-wedding.jpg',
+      '../images/02-javanese-akad.jpg',
+      '../images/08-wedding-pendopo-banner.jpg',
+      '../images/09-minang-resepsi.jpg',
+      '../images/10-anggrek-wedding-rings.jpg',
+      '../images/03-pine-forest-prewedding.jpg',
+      '../images/11-bali-coastline-prewedding.jpg',
+      '../images/12-tenun-meadow-prewedding.jpg',
+      '../images/13-heritage-window-prewedding.jpg',
+      '../images/14-flores-cliff-prewedding.jpg',
+      '../images/04-bridal-morning-melati.jpg',
+      '../images/04-bridal-morning-melati.jpg',
+      '../images/02-javanese-akad.jpg',
+      '../images/07-lamaran-ring-exchange.jpg',
+      '../images/10-anggrek-wedding-rings.jpg',
+      '../images/09-minang-resepsi.jpg',
+      '../images/07-lamaran-ring-exchange.jpg',
+      '../images/05-botanical-maternity.jpg',
+      '../images/06-campus-wisuda-family.jpg',
+      '../images/20-wisuda-personal-portrait.jpg',
+      '../images/22-wisuda-father-batik.jpg',
+      '../images/21-wisuda-bouquet-celebration.jpg',
+      '../images/15-conservatory-banner.jpg',
+      '../images/17-botanical-garden-portrait.jpg',
+      '../images/18-milestone-celebration.jpg',
+      '../images/16-lamaran-kebaya-couple.jpg'
+    ];
+
+    const packagesData = {
+      'wedding-photo': {
+        startingFrom: 'From Rp 1.500.000',
+        label: 'Wedding Photo Only',
+        items: [
+          {
+            title: 'Package A',
+            price: '1.500.000',
+            hours: 'Start from Akad – 15.00',
+            featured: false,
+            visible: true,
+            includes: ['1 Photographer', 'Unlimited photo (Editing max 100 photo)', 'Album magnetik 4R', 'Google Drive (Softcopy all file)']
+          },
+          {
+            title: 'Package B',
+            price: '2.200.000',
+            hours: 'Start from Akad – 15.00',
+            featured: true,
+            visible: true,
+            includes: ['1 Photographer + Asisten Photo', 'Unlimited photo (Editing max 100 photo)', 'Album Magazine (Premium)', 'Cetak 10R + Frame (bingkai)', 'Google Drive (Softcopy all file)']
+          }
+        ]
+      },
+      'wedding-bundle': {
+        startingFrom: 'From Rp 2.500.000',
+        label: 'Wedding Bundle',
+        items: [
+          {
+            title: 'Paket Hemat',
+            price: '2.500.000',
+            hours: 'Start from Akad – 15.00',
+            featured: false,
+            visible: true,
+            includes: ['1 Photographer & 1 Videographer (Video Cinematic)', 'Unlimited photo (Editing max 150 photo)', 'Album Magazine, Cetak Photo A3 + Frame', 'Softcopy all file via Google Drive']
+          },
+          {
+            title: 'Paket Spesial',
+            price: '3.000.000',
+            hours: 'Start from Akad – 17.00',
+            featured: true,
+            visible: true,
+            includes: ['2 Photographers & 1 Videographer (Video Cinematic)', 'Video Content Creator included', 'Unlimited photo (Free editing)', 'Album Magazine, Cetak Photo A3 + Frame', 'Flashdisk 16 GB + Google Drive']
+          },
+          {
+            title: 'Paket All In One',
+            price: '4.000.000',
+            hours: 'Pre-wedding + Wedding (Akad & Resepsi)',
+            featured: false,
+            visible: true,
+            includes: ['Pre-wed: 1 Photographer, 40 edited, Cetak 10R + Frame', 'Wedding: 1 Photographer & 1 Videographer Cinematic', 'Album Magazine, 2 Cetak Photo A3 + Frame', 'Flashdisk 16 GB / Drive, Softcopy all file']
+          }
+        ]
+      },
+      'prewedding': {
+        startingFrom: 'From Rp 1.000.000',
+        label: 'Pre-wedding',
+        items: [
+          {
+            title: 'Package A',
+            price: '1.000.000',
+            hours: 'Max 2 Locations',
+            featured: false,
+            visible: true,
+            includes: ['1 Photographer', 'Unlimited photo', 'Editing max 80 photo', 'Softcopy all file via Google Drive']
+          },
+          {
+            title: 'Package B',
+            price: '1.500.000',
+            hours: 'Max 2 Locations',
+            featured: true,
+            visible: true,
+            includes: ['1 Photographer', 'Unlimited photo', 'Editing max 100 photo', 'Album magnetik 4R', 'Google Drive (Softcopy all file)']
+          }
+        ]
+      },
+      'wcc': {
+        startingFrom: 'From Rp 400.000',
+        label: 'WCC (iPhone 13)',
+        items: [
+          {
+            title: 'Silver Package',
+            price: '400.000',
+            hours: '4 jam standby (Shot on iPhone 13)',
+            featured: false,
+            visible: true,
+            includes: ['Up 5–10 Story Instagram (editing instan)', '1 Reels Instagram / TikTok', 'Kirim via Google Drive']
+          },
+          {
+            title: 'Gold Package',
+            price: '450.000',
+            hours: '5 jam standby (Shot on iPhone 13)',
+            featured: true,
+            visible: true,
+            includes: ['Unlimited Story Instagram (editing instan)', '1 Reels Instagram / TikTok', 'Kirim via Google Drive']
+          },
+          {
+            title: 'Platinum Package',
+            price: '550.000',
+            hours: '7 jam standby (Shot on iPhone 13)',
+            featured: false,
+            visible: true,
+            includes: ['Unlimited Story Instagram (editing instan)', '2 Reels Instagram / TikTok', 'Kirim via Google Drive']
+          }
+        ]
+      },
+      'graduation': {
+        startingFrom: 'From Rp 450.000',
+        label: 'Graduation / Wisuda',
+        items: [
+          {
+            title: 'Silver Package',
+            price: '450.000',
+            hours: 'Durasi foto 2 jam',
+            featured: false,
+            visible: true,
+            includes: ['1 Mahasiswi/a + Keluarga', 'Unlimited file photo (un-edited & editing) via Google Drive']
+          },
+          {
+            title: 'Gold Package',
+            price: '550.000',
+            hours: 'Durasi foto 3 jam',
+            featured: true,
+            visible: true,
+            includes: ['1 Mahasiswi/a + Keluarga', 'Unlimited file photo via Google Drive', 'Free Transport']
+          },
+          {
+            title: 'Premium Package',
+            price: '750.000',
+            hours: 'Durasi foto 4 jam',
+            featured: false,
+            visible: true,
+            includes: ['1 Mahasiswi/a + Keluarga', 'Unlimited file photo via Google Drive', 'Video short (buat Reels)', 'Free Transport']
+          }
+        ]
+      },
+      'photoshoot': {
+        startingFrom: 'From Rp 800.000',
+        label: 'Photoshoot',
+        items: [
+          {
+            title: 'Package 1',
+            price: '800.000',
+            hours: 'Engagement, Birthday, Family & Maternity',
+            featured: false,
+            visible: true,
+            includes: ['1 Photographer', 'Unlimited Photo', 'Free editing', 'Softcopy all photo via Google Drive']
+          },
+          {
+            title: 'Package 2',
+            price: '1.000.000',
+            hours: 'Extended Session',
+            featured: true,
+            visible: true,
+            includes: ['1 Photographer', 'Unlimited Photo', 'Free editing', 'Softcopy all photo via Google Drive']
+          }
+        ]
+      },
+      'addons': {
+        startingFrom: 'From Rp 200.000',
+        label: 'Video & Add-ons',
+        items: [
+          {
+            title: 'Item Tambahan',
+            price: '300.000',
+            hours: 'Optional Extras',
+            featured: false,
+            visible: true,
+            includes: ['Photo Siraman — Rp 300.000', 'Video Siraman — Rp 200.000', 'Tambahan Waktu / 1 Jam — Rp 250.000']
+          },
+          {
+            title: 'Wedding Video Cinematic',
+            price: '1.200.000',
+            hours: 'Short Clip 2–3 Menit',
+            featured: true,
+            visible: true,
+            includes: ['Wedding Cinematic Short Clip (2–3 Menit) — Rp 1.200.000', 'Cinematic Short Clip + Story Instagram — Rp 1.500.000', 'File delivered on Google Drive']
+          }
+        ]
+      }
+    };
+
+    const galleriesData = {
+      wedding: [
+        { img: '../images/02-javanese-akad.jpg', title: 'Sacred Akad', tag: 'Ceremony', alt: 'Indonesian Akad ceremony portrait' },
+        { img: '../images/09-minang-resepsi.jpg', title: 'Evening Resepsi', tag: 'Reception', alt: 'Evening Resepsi reception celebration' },
+        { img: '../images/04-bridal-morning-melati.jpg', title: 'Bridal Morning', tag: 'Preparation', alt: 'Morning bridal preparation' },
+        { img: '../images/10-anggrek-wedding-rings.jpg', title: 'Orchid & Rings', tag: 'Details', alt: 'White orchid bridal bouquet and rings' },
+        { img: '../images/01-twilight-garden-wedding.jpg', title: 'Twilight Garden', tag: 'Portrait', alt: 'Couple walking in twilight garden' },
+        { img: '../images/07-lamaran-ring-exchange.jpg', title: 'Vow Exchange', tag: 'Intimate', alt: 'Couple holding hands with wedding bands' }
+      ],
+      prewedding: [
+        { img: '../images/03-pine-forest-prewedding.jpg', title: 'Pine Mist Morning', tag: 'Forest', alt: 'Pre-wedding couple in misty pine forest' },
+        { img: '../images/11-bali-coastline-prewedding.jpg', title: 'Bali Shoreline', tag: 'Beach', alt: 'Couple walking on Bali black sand beach' },
+        { img: '../images/12-tenun-meadow-prewedding.jpg', title: 'Golden Meadow', tag: 'Nature', alt: 'Couple walking through highland meadow' },
+        { img: '../images/13-heritage-window-prewedding.jpg', title: 'Quiet Studio', tag: 'Indoor', alt: 'Minimalist indoor pre-wedding portrait' },
+        { img: '../images/14-flores-cliff-prewedding.jpg', title: 'Sunset Cliff', tag: 'Golden Hour', alt: 'Couple at sunset coastal cliff' },
+        { img: '../images/01-twilight-garden-wedding.jpg', title: 'Garden Walk', tag: 'Outdoor', alt: 'Romantic garden portrait' }
+      ],
+      photoshoot: [
+        { img: '../images/16-lamaran-kebaya-couple.jpg', title: 'Lamaran Kebaya', tag: 'Engagement', alt: 'Indonesian engagement couple in kebaya' },
+        { img: '../images/05-botanical-maternity.jpg', title: 'Botanical Maternity', tag: 'Maternity', alt: 'Greenhouse maternity portrait' },
+        { img: '../images/17-botanical-garden-portrait.jpg', title: 'Sunday Garden', tag: 'Family', alt: 'Indonesian family portrait in tropical garden' },
+        { img: '../images/18-milestone-celebration.jpg', title: 'Candlelight Dinner', tag: 'Birthday', alt: 'Intimate birthday celebration' },
+        { img: '../images/15-conservatory-banner.jpg', title: 'Studio Editorial', tag: 'Portrait', alt: 'Soft editorial studio portrait' },
+        { img: '../images/07-lamaran-ring-exchange.jpg', title: 'Ring Ceremony', tag: 'Engagement', alt: 'Engagement ring detail' }
+      ],
+      graduation: [
+        { img: '../images/20-wisuda-personal-portrait.jpg', title: 'Campus Milestone', tag: 'Wisuda', alt: 'Graduate in toga on Indonesian campus' },
+        { img: '../images/22-wisuda-father-batik.jpg', title: 'With Parents', tag: 'Family', alt: 'Graduate posing with proud parents' },
+        { img: '../images/21-wisuda-bouquet-celebration.jpg', title: 'Campus Friends', tag: 'Friends', alt: 'Graduates celebrating together' },
+        { img: '../images/06-campus-wisuda-family.jpg', title: 'Toga Portrait', tag: 'Personal', alt: 'Solo graduation portrait' },
+        { img: '../images/17-botanical-garden-portrait.jpg', title: 'Family Pride', tag: 'Family', alt: 'Family outdoor celebration' },
+        { img: '../images/15-conservatory-banner.jpg', title: 'Studio Keepsake', tag: 'Indoor', alt: 'Editorial graduation portrait' }
+      ],
+      wcc: [
+        { img: '../images/04-bridal-morning-melati.jpg', title: 'iPhone 13 BTS', tag: 'Behind the Scenes', alt: 'Wedding content creator filming candid moments' },
+        { img: '../images/02-javanese-akad.jpg', title: 'Morning Prep Reel', tag: 'Reels', alt: 'Bridal morning preparation clip' },
+        { img: '../images/07-lamaran-ring-exchange.jpg', title: 'First Look', tag: 'Story', alt: 'Emotional first look moment' },
+        { img: '../images/10-anggrek-wedding-rings.jpg', title: 'Petal Toss', tag: 'Reels', alt: 'Couple walking through flower petals' },
+        { img: '../images/09-minang-resepsi.jpg', title: 'Evening Toast', tag: 'Story', alt: 'Resepsi celebration clip' },
+        { img: '../images/04-bridal-morning-melati.jpg', title: 'Candid Details', tag: 'BTS', alt: 'Behind the scenes bridal portrait' }
+      ],
+      maternity: [
+        { img: '../images/05-botanical-maternity.jpg', title: 'Greenhouse Glow', tag: 'Maternity', alt: 'Maternity session in tropical greenhouse' },
+        { img: '../images/17-botanical-garden-portrait.jpg', title: 'Growing Family', tag: 'Family', alt: 'Expecting parents in garden' },
+        { img: '../images/15-conservatory-banner.jpg', title: 'Minimal Studio', tag: 'Indoor', alt: 'Soft natural light maternity portrait' },
+        { img: '../images/12-tenun-meadow-prewedding.jpg', title: 'Morning Walk', tag: 'Outdoor', alt: 'Couple strolling in nature' },
+        { img: '../images/10-anggrek-wedding-rings.jpg', title: 'Botanical Detail', tag: 'Details', alt: 'Floral keepsake detail' },
+        { img: '../images/16-lamaran-kebaya-couple.jpg', title: 'Warm Embrace', tag: 'Intimate', alt: 'Warm couple portrait' }
+      ]
+    };
+
+    const testimonialsData = [
+      {
+        name: 'Nadia & Bagas',
+        location: 'Jakarta Selatan',
+        service: 'Wedding & WCC',
+        quote: 'Timnya tenang banget waktu Akad sampai Resepsi. Reels WCC langsung jadi malam itu juga, hasilnya aesthetic dan natural.',
+        visible: true
+      },
+      {
+        name: 'Raka & Dinda',
+        location: 'Bandung & Bali',
+        service: 'Pre-wedding',
+        quote: 'Kami berdua kaku di depan kamera, tapi diarahkan dengan santai banget. Foto di hutan pinus dan pantainya terasa effortless.',
+        visible: true
+      },
+      {
+        name: 'Aulia Putri',
+        location: 'Depok, UI',
+        service: 'Graduation / Wisuda',
+        quote: 'Sesi wisuda bareng orang tua dan sahabat berjalan lancar tanpa buru-buru. Semua file rapi di Google Drive.',
+        visible: true
+      },
+      {
+        name: 'Tasya & Farhan',
+        location: 'Tangerang Selatan',
+        service: 'Engagement',
+        quote: 'Detail kebaya, cincin, sampai ekspresi keluarga pas lamaran tertangkap semua dengan tone warna yang hangat dan bersih.',
+        visible: true
+      }
+    ];
+
+    // =========================================================
+    // DIRTY STATE & SYNC BADGE
+    // =========================================================
+    const syncBadge = document.getElementById('sync-status-badge');
+    const syncDot = document.getElementById('sync-status-dot');
+    const syncText = document.getElementById('sync-status-text');
+    const toastEl = document.getElementById('cms-toast');
+    const toastText = document.getElementById('cms-toast-text');
+    let toastTimer = null;
+
+    function setDirty(isDirty) {
+      if (isDirty) {
+        syncDot.className = 'w-2 h-2 rounded-full bg-accent';
+        syncText.textContent = 'Unsaved edits';
+        syncBadge.className = 'inline-flex items-center gap-1.5 rounded-full border border-accent bg-accent/10 px-3 py-0.5 font-body text-label-lg text-light-on-surface';
+      } else {
+        syncDot.className = 'w-2 h-2 rounded-full bg-primary';
+        syncText.textContent = 'All changes synced';
+        syncBadge.className = 'inline-flex items-center gap-1.5 rounded-full border border-light-outline bg-soft-mist/60 px-3 py-0.5 font-body text-label-lg text-light-on-surface';
+      }
+    }
+
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toastEl.removeAttribute('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.setAttribute('hidden', ''), 2800);
+    }
+
+    document.addEventListener('input', (e) => {
+      if (e.target.closest('main')) setDirty(true);
+    });
+
+    document.getElementById('publish-btn').addEventListener('click', () => {
+      setDirty(false);
+      showToast('All changes saved & published to website.');
+    });
+
+    document.getElementById('discard-btn').addEventListener('click', () => {
+      renderPackages();
+      renderGallery();
+      renderTestimonials();
+      setDirty(false);
+      showToast('Unsaved edits discarded.');
+    });
+
+    // =========================================================
+    // SIDEBAR NAVIGATION & VIEW SWITCHING
+    // =========================================================
+    const navButtons = document.querySelectorAll('.cms-nav-btn');
+    const views = {
+      overview: document.getElementById('view-overview'),
+      packages: document.getElementById('view-packages'),
+      galleries: document.getElementById('view-galleries'),
+      contacts: document.getElementById('view-contacts'),
+      testimonials: document.getElementById('view-testimonials')
+    };
+    const viewTitles = {
+      overview: 'Overview',
+      packages: 'Packages & Pricing',
+      galleries: 'Galleries & Hero Media',
+      contacts: 'Contacts & WhatsApp',
+      testimonials: 'Testimonials & Copy'
+    };
+    const topbarTitle = document.getElementById('topbar-title');
+
+    function switchView(key) {
+      Object.entries(views).forEach(([k, el]) => {
+        if (k === key) el.removeAttribute('hidden');
+        else el.setAttribute('hidden', '');
+      });
+      navButtons.forEach((btn) => {
+        const active = btn.getAttribute('data-nav') === key;
+        btn.className = active
+          ? 'cms-nav-btn w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left bg-primary text-on-primary transition-colors duration-state-change'
+          : 'cms-nav-btn w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-on-forest-shadow transition-colors duration-state-change';
+      });
+      topbarTitle.textContent = viewTitles[key] || 'CMS';
+      closeSidebar();
+    }
+
+    navButtons.forEach((btn) => btn.addEventListener('click', () => switchView(btn.getAttribute('data-nav'))));
+    document.querySelectorAll('[data-jump]').forEach((btn) => btn.addEventListener('click', () => switchView(btn.getAttribute('data-jump'))));
+
+    // Mobile sidebar drawer
+    const sidebar = document.getElementById('cms-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    function openSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.removeAttribute('hidden');
+    }
+    function closeSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.setAttribute('hidden', '');
+    }
+    document.getElementById('sidebar-open-btn').addEventListener('click', openSidebar);
+    document.getElementById('sidebar-close-btn').addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+
+    // =========================================================
+    // MODULE A: PACKAGES, PRICES & INCLUDED ITEMS MANAGER
+    // =========================================================
+    let activePkgCat = 'wedding-photo';
+    const pkgGrid = document.getElementById('packages-editor-grid');
+    const startingFromInput = document.getElementById('starting-from-input');
+
+    function renderPackages() {
+      const cat = packagesData[activePkgCat];
+      startingFromInput.value = cat.startingFrom;
+      pkgGrid.innerHTML = '';
+
+      cat.items.forEach((pkg, pkgIdx) => {
+        const card = document.createElement('article');
+        card.className = `rounded-md border ${pkg.featured ? 'border-primary' : 'border-light-outline'} bg-light-surface p-gutter-lg flex flex-col gap-gutter-md`;
+
+        const waMsg = `Halo Visualize Photography, saya tertarik booking ${cat.label} ${pkg.title} (Rp ${pkg.price}).`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline/60 pb-gutter-md">
+            <div class="flex items-center gap-gutter-sm flex-1 min-w-[180px]">
+              <input type="text" value="${pkg.title}" data-pkg-field="title" data-pkg-idx="${pkgIdx}" class="w-full rounded border border-light-outline px-3 py-1.5 font-title text-title-lg text-light-on-surface focus:border-primary focus:ring-primary">
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer font-body text-label-lg text-light-on-surface-variant">
+                <input type="checkbox" ${pkg.featured ? 'checked' : ''} data-pkg-toggle="featured" data-pkg-idx="${pkgIdx}" class="rounded border-light-outline text-primary focus:ring-primary">
+                <span>Featured</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer font-body text-label-lg text-light-on-surface-variant">
+                <input type="checkbox" ${pkg.visible ? 'checked' : ''} data-pkg-toggle="visible" data-pkg-idx="${pkgIdx}" class="rounded border-light-outline text-primary focus:ring-primary">
+                <span>Visible</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <label class="font-label text-label-sm uppercase text-accent">Rupiah Price</label>
+              <div class="flex items-center rounded border border-light-outline overflow-hidden focus-within:border-primary">
+                <span class="bg-soft-mist/60 px-3 py-2 font-body text-label-lg text-light-on-surface-variant border-r border-light-outline">Rp</span>
+                <input type="text" value="${pkg.price}" data-pkg-field="price" data-pkg-idx="${pkgIdx}" class="w-full border-0 px-3 py-2 font-body text-body-md tabular-nums focus:ring-0">
+              </div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label class="font-label text-label-sm uppercase text-accent">Working Hours / Coverage</label>
+              <input type="text" value="${pkg.hours}" data-pkg-field="hours" data-pkg-idx="${pkgIdx}" class="rounded border border-light-outline px-3 py-2 font-body text-body-md focus:border-primary focus:ring-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase text-light-on-surface">Included in Package (List Include Paket)</span>
+            <div class="flex flex-col gap-2">
+              ${pkg.includes.map((inc, incIdx) => `
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-light-on-surface-variant text-body-lg cursor-grab shrink-0" aria-hidden="true">drag_indicator</span>
+                  <input type="text" value="${inc}" data-inc-pkg="${pkgIdx}" data-inc-idx="${incIdx}" class="flex-1 rounded border border-light-outline px-3 py-1.5 font-body text-body-md focus:border-primary focus:ring-primary">
+                  <button type="button" data-del-inc="${pkgIdx}:${incIdx}" aria-label="Remove included item" class="w-8 h-8 rounded-full border border-light-outline text-light-on-surface-variant hover:border-primary flex items-center justify-center shrink-0">&times;</button>
+                </div>
+              `).join('')}
+            </div>
+            <button type="button" data-add-inc="${pkgIdx}" class="mt-1 w-full rounded border border-dashed border-light-outline py-2 font-body text-label-lg text-primary hover:border-primary transition-colors">+ Add Included Item</button>
+          </div>
+
+          <div class="rounded bg-soft-mist/50 border border-light-outline/60 p-gutter-sm flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-primary">Auto-Generated WhatsApp Booking Text</span>
+            <p class="font-body text-body-md text-light-on-surface-variant">${waMsg}</p>
+          </div>
+        `;
+        pkgGrid.appendChild(card);
+      });
+    }
+
+    pkgGrid.addEventListener('input', (e) => {
+      const cat = packagesData[activePkgCat];
+      if (e.target.hasAttribute('data-pkg-field')) {
+        const idx = Number(e.target.getAttribute('data-pkg-idx'));
+        const field = e.target.getAttribute('data-pkg-field');
+        cat.items[idx][field] = e.target.value;
+        setDirty(true);
+      } else if (e.target.hasAttribute('data-inc-pkg')) {
+        const pkgIdx = Number(e.target.getAttribute('data-inc-pkg'));
+        const incIdx = Number(e.target.getAttribute('data-inc-idx'));
+        cat.items[pkgIdx].includes[incIdx] = e.target.value;
+        setDirty(true);
+      }
+    });
+
+    pkgGrid.addEventListener('change', (e) => {
+      const cat = packagesData[activePkgCat];
+      if (e.target.hasAttribute('data-pkg-toggle')) {
+        const idx = Number(e.target.getAttribute('data-pkg-idx'));
+        const field = e.target.getAttribute('data-pkg-toggle');
+        cat.items[idx][field] = e.target.checked;
+        setDirty(true);
+        renderPackages();
+      }
+    });
+
+    pkgGrid.addEventListener('click', (e) => {
+      const cat = packagesData[activePkgCat];
+      const addBtn = e.target.closest('[data-add-inc]');
+      const delBtn = e.target.closest('[data-del-inc]');
+      if (addBtn) {
+        const idx = Number(addBtn.getAttribute('data-add-inc'));
+        cat.items[idx].includes.push('New included deliverable');
+        setDirty(true);
+        renderPackages();
+      } else if (delBtn) {
+        const [pkgIdx, incIdx] = delBtn.getAttribute('data-del-inc').split(':').map(Number);
+        cat.items[pkgIdx].includes.splice(incIdx, 1);
+        setDirty(true);
+        renderPackages();
+      }
+    });
+
+    document.querySelectorAll('.pkg-cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activePkgCat = btn.getAttribute('data-pkg-cat');
+        document.querySelectorAll('.pkg-cat-btn').forEach((b) => {
+          const active = b.getAttribute('data-pkg-cat') === activePkgCat;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.className = active
+            ? 'pkg-cat-btn rounded-full bg-primary text-on-primary px-4 py-2 font-body text-label-lg transition-colors'
+            : 'pkg-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors';
+        });
+        renderPackages();
+      });
+    });
+
+    document.getElementById('add-package-btn').addEventListener('click', () => {
+      packagesData[activePkgCat].items.push({
+        title: 'New Package',
+        price: '1.000.000',
+        hours: 'Full session coverage',
+        featured: false,
+        visible: true,
+        includes: ['1 Photographer', 'Unlimited photo', 'Softcopy via Google Drive']
+      });
+      setDirty(true);
+      renderPackages();
+    });
+
+    startingFromInput.addEventListener('input', () => {
+      packagesData[activePkgCat].startingFrom = startingFromInput.value;
+    });
+
+    // =========================================================
+    // MODULE B: 6-SLOT GALLERY & PHOTO PICKER
+    // =========================================================
+    let activeGalCat = 'wedding';
+    const galPreviewRow = document.getElementById('gallery-row-preview');
+    const galExpandedRow = document.getElementById('gallery-row-expanded');
+
+    function createGalleryCard(slot, index) {
+      const isTop3 = index < 3;
+      const badgeText = isTop3 ? `Preview #${index + 1}` : `Full Gallery #${index + 1}`;
+      const card = document.createElement('article');
+      card.className = 'rounded-md border border-light-outline bg-light-surface overflow-hidden flex flex-col';
+      card.innerHTML = `
+        <div class="relative aspect-[4/3] bg-dark-surface overflow-hidden group">
+          <img src="${slot.img}" alt="${slot.alt}" class="w-full h-full object-cover">
+          <div class="absolute top-2 left-2 rounded-full bg-dark-surface/85 text-on-forest-shadow px-3 py-0.5 font-label text-label-sm uppercase">${badgeText}</div>
+          <button type="button" data-gal-replace="${index}" class="absolute bottom-2 right-2 rounded-full bg-light-surface/95 text-light-on-surface px-3 py-1 font-body text-label-lg border border-light-outline hover:border-primary transition-colors">Replace Photo</button>
+        </div>
+        <div class="p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <input type="text" value="${slot.title}" aria-label="Photo title" class="track-dirty flex-1 rounded border border-light-outline px-2.5 py-1 font-title text-title-lg text-light-on-surface">
+            <span class="material-symbols-outlined text-light-on-surface-variant cursor-grab" aria-hidden="true">drag_indicator</span>
+          </div>
+          <input type="text" value="${slot.tag}" aria-label="Category tag" class="track-dirty rounded border border-light-outline px-2.5 py-1 font-label text-label-sm uppercase text-accent">
+          <input type="text" value="${slot.alt}" aria-label="Alt text" class="track-dirty rounded border border-light-outline px-2.5 py-1 font-body text-body-md text-light-on-surface-variant">
+        </div>
+      `;
+      return card;
+    }
+
+    function renderGallery() {
+      const slots = galleriesData[activeGalCat];
+      galPreviewRow.innerHTML = '';
+      galExpandedRow.innerHTML = '';
+      slots.forEach((slot, idx) => {
+        const card = createGalleryCard(slot, idx);
+        if (idx < 3) galPreviewRow.appendChild(card);
+        else galExpandedRow.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.gal-cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeGalCat = btn.getAttribute('data-gal-cat');
+        document.querySelectorAll('.gal-cat-btn').forEach((b) => {
+          const active = b.getAttribute('data-gal-cat') === activeGalCat;
+          b.className = active
+            ? 'gal-cat-btn rounded-full bg-primary text-on-primary px-4 py-2 font-body text-label-lg transition-colors'
+            : 'gal-cat-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-4 py-2 font-body text-label-lg hover:border-primary transition-colors';
+        });
+        renderGallery();
+      });
+    });
+
+    // Photo Picker Modal
+    const pickerModal = document.getElementById('photo-picker-modal');
+    const pickerGrid = document.getElementById('photo-picker-grid');
+    let pickerCallback = null;
+
+    pickerGrid.innerHTML = studioImages.map((src) => `
+      <button type="button" data-picked-src="${src}" class="aspect-[4/3] rounded overflow-hidden border border-light-outline hover:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+        <img src="${src}" alt="Studio asset" class="w-full h-full object-cover">
+      </button>
+    `).join('');
+
+    function openPhotoPicker(cb) {
+      pickerCallback = cb;
+      pickerModal.removeAttribute('hidden');
+    }
+
+    document.getElementById('close-photo-picker').addEventListener('click', () => pickerModal.setAttribute('hidden', ''));
+    pickerGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-picked-src]');
+      if (!btn || !pickerCallback) return;
+      pickerCallback(btn.getAttribute('data-picked-src'));
+      pickerModal.setAttribute('hidden', '');
+      setDirty(true);
+    });
+
+    document.getElementById('view-galleries').addEventListener('click', (e) => {
+      const galBtn = e.target.closest('[data-gal-replace]');
+      const heroBtn = e.target.closest('[data-pick-target]');
+      if (galBtn) {
+        const idx = Number(galBtn.getAttribute('data-gal-replace'));
+        openPhotoPicker((src) => {
+          galleriesData[activeGalCat][idx].img = src;
+          renderGallery();
+        });
+      } else if (heroBtn) {
+        const targetId = heroBtn.getAttribute('data-pick-target');
+        openPhotoPicker((src) => {
+          const img = document.getElementById(targetId);
+          if (img) img.src = src;
+        });
+      }
+    });
+
+    // =========================================================
+    // MODULE C: BOOKING DROPDOWN OPTIONS
+    // =========================================================
+    const bookingList = document.getElementById('booking-services-list');
+    document.getElementById('add-booking-option-btn').addEventListener('click', () => {
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-2';
+      row.innerHTML = `
+        <input type="text" value="New Service Option" class="track-dirty flex-1 rounded border border-light-outline px-3 py-1.5 font-body text-body-md">
+        <button type="button" class="remove-row-btn w-8 h-8 rounded-full border border-light-outline text-light-on-surface-variant hover:border-primary" aria-label="Remove option">&times;</button>
+      `;
+      bookingList.appendChild(row);
+      setDirty(true);
+    });
+    bookingList.addEventListener('click', (e) => {
+      const btn = e.target.closest('.remove-row-btn');
+      if (btn) {
+        btn.parentElement.remove();
+        setDirty(true);
+      }
+    });
+
+    // =========================================================
+    // MODULE D: TESTIMONIALS MANAGER
+    // =========================================================
+    const testimonialsList = document.getElementById('testimonials-list');
+    function renderTestimonials() {
+      testimonialsList.innerHTML = '';
+      testimonialsData.forEach((t, idx) => {
+        const card = document.createElement('article');
+        card.className = 'rounded border border-light-outline bg-soft-mist/30 p-gutter-md flex flex-col gap-gutter-sm';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <input type="text" value="${t.name}" aria-label="Client name" class="track-dirty flex-1 rounded border border-light-outline bg-light-surface px-3 py-1.5 font-body text-label-lg text-light-on-surface">
+            <label class="inline-flex items-center gap-1.5 font-body text-label-lg text-light-on-surface-variant cursor-pointer">
+              <input type="checkbox" ${t.visible ? 'checked' : ''} data-test-vis="${idx}" class="rounded border-light-outline text-primary focus:ring-primary">
+              <span>Visible</span>
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" value="${t.location}" aria-label="City or campus" class="track-dirty rounded border border-light-outline bg-light-surface px-3 py-1.5 font-body text-body-md">
+            <input type="text" value="${t.service}" aria-label="Service badge" class="track-dirty rounded border border-light-outline bg-light-surface px-3 py-1.5 font-label text-label-sm uppercase text-accent">
+          </div>
+          <textarea rows="3" aria-label="Client quote" class="track-dirty rounded border border-light-outline bg-light-surface px-3 py-2 font-title italic text-title-lg text-light-on-surface">${t.quote}</textarea>
+        `;
+        testimonialsList.appendChild(card);
+      });
+    }
+
+    document.getElementById('add-testimonial-btn').addEventListener('click', () => {
+      testimonialsData.push({
+        name: 'New Client',
+        location: 'Jakarta',
+        service: 'Wedding',
+        quote: 'Pelayanan ramah dan hasil foto sangat memuaskan.',
+        visible: true
+      });
+      setDirty(true);
+      renderTestimonials();
+    });
+
+    // Initial Render
+    renderPackages();
+    renderGallery();
+    renderTestimonials();
+  </script>
+
+
+  <script src="cms-live.js"></script>
+</body></html>

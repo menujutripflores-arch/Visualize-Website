@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VISUALIZE Photography — CMS Testimonials &amp; Copy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A3B28',
+        'on-primary': '#FFFFFF',
+        'accent': '#7A734E',
+        'on-accent': '#FFFFFF',
+        'forest-shadow': '#0D130E',
+        'on-forest-shadow': '#FFFFFF',
+        'soft-mist': '#EAEAEA',
+        'on-soft-mist': '#1F2420',
+        'outline-subtle': '#C2C8C0',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F2420',
+        'light-surface-container': '#EAEAEA',
+        'light-on-surface-variant': '#424842',
+        'light-outline': '#C2C8C0',
+        'dark-surface': '#0D130E',
+        'dark-on-surface': '#E5E7E4',
+        'dark-surface-container': '#171D18',
+        'dark-on-surface-variant': '#C2C8C0',
+        'dark-outline': '#5A6059',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '0.2em', fontWeight: '300' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0.18em', fontWeight: '300' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0.18em', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0.15em', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.12em', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.16em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '700ms',
+        'image-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-hover': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-soft-mist text-light-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-soft-mist" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-dark-surface/60 lg:hidden"></div>
+
+    <!-- Left Collapsible Dark-Forest Sidebar (#0D130E, 250px wide) -->
+    <aside id="cms-sidebar" aria-label="CMS Navigation" class="fixed lg:sticky top-0 left-0 z-50 lg:z-30 min-h-[1024px] lg:h-[1024px] w-[250px] shrink-0 bg-dark-surface text-dark-on-surface border-r border-dark-outline/40 flex flex-col justify-between p-gutter-md -translate-x-full lg:translate-x-0 transition-transform duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen|||lg:h-[1024px]===lg:h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-dark-outline/40">
+          <a href="../index.html" class="flex items-center gap-gutter-sm text-on-forest-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+            <svg class="w-8 h-8 text-on-forest-shadow shrink-0" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M32 52C32 52 8 36.5 8 19.5C8 11.5 14.2 6 21.5 6C26.4 6 30.2 8.7 32 12.6C33.8 8.7 37.6 6 42.5 6C49.8 6 56 11.5 56 19.5C56 36.5 32 52 32 52Z" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M21 15C24.5 18.5 29.5 25 32 31C34.5 25 39.5 18.5 43 15" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <div class="flex flex-col leading-none">
+              <span class="font-headline text-label-sm uppercase text-on-forest-shadow">VISUALIZE</span>
+              <span class="font-title italic text-body-md text-dark-on-surface-variant">Photography CMS</span>
+            </div>
+          </a>
+          <button id="sidebar-close-btn" type="button" aria-label="Close sidebar" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border border-dark-outline text-on-forest-shadow">
+            <span class="material-symbols-outlined text-body-md">close</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-1.5" aria-label="Workspace modules">
+          <a href="overview.html" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-on-forest-shadow transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="index.html" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-on-forest-shadow transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">sell</span>
+            <span>Packages &amp; Pricing</span>
+          </a>
+          <a href="galleries.html" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-on-forest-shadow transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">photo_library</span>
+            <span>Galleries &amp; Hero Media</span>
+          </a>
+          <a href="contacts.html" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-on-forest-shadow transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">chat</span>
+            <span>Contacts &amp; WhatsApp</span>
+          </a>
+          <a href="testimonials.html" aria-current="page" class="w-full flex items-center gap-gutter-sm rounded-full px-4 py-2.5 font-body text-body-md text-left bg-primary text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">format_quote</span>
+            <span>Testimonials &amp; Copy</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-dark-outline/40">
+        <a href="../index.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between rounded-full border border-dark-outline px-4 py-2 font-body text-label-lg text-on-forest-shadow hover:bg-dark-surface-container transition-colors">
+          <span>View Live Site</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+        </a>
+        <p class="font-body text-body-md text-dark-on-surface-variant px-2 truncate">visualize-website-web.vercel.app</p>
+        <div class="flex items-center gap-gutter-sm px-2 pt-1">
+          <div class="w-9 h-9 rounded-full bg-dark-surface-container border border-dark-outline flex items-center justify-center font-label text-label-sm text-on-forest-shadow shrink-0">VP</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-body text-label-lg text-on-forest-shadow truncate">Studio Owner</span>
+            <span class="font-body text-body-md text-dark-on-surface-variant truncate">Admin · Est. 2020</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Sticky Top Action Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline px-page-margin py-gutter-md">
+        <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline text-light-on-surface">
+              <span class="material-symbols-outlined text-body-lg">menu</span>
+            </button>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm uppercase text-accent">CMS / Content Manager</span>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 class="font-headline text-title-md md:text-headline-lg-mobile uppercase text-light-on-surface">Testimonials &amp; Copy</h1>
+                <span id="sync-status-badge" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline bg-soft-mist/60 px-3 py-0.5 font-body text-label-lg text-light-on-surface">
+                  <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-primary"></span>
+                  <span id="sync-status-text">All changes synced</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button id="discard-btn" type="button" class="inline-flex items-center justify-center rounded-full border border-light-outline bg-light-surface text-light-on-surface px-5 py-2 font-body text-label-lg transition-colors duration-state-change hover:border-primary">Discard</button>
+            <button id="publish-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-2 font-body text-label-lg transition-colors duration-state-change hover:bg-accent">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">publish</span>
+              <span>Save &amp; Publish Changes</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin pb-24">
+        <div class="max-w-[1200px] mx-auto flex flex-col gap-gutter-xl">
+
+          <!-- Client Testimonials Editor -->
+          <section class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline/60 pb-gutter-md">
+              <div>
+                <span class="font-label text-label-sm uppercase text-accent">Our Clients Carousel</span>
+                <h2 class="font-title text-headline-md text-light-on-surface">Client Testimonials</h2>
+              </div>
+              <button id="add-testimonial-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2 font-body text-label-lg hover:bg-accent transition-colors">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                <span>Add Testimonial</span>
+              </button>
+            </div>
+
+            <div id="testimonials-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+          </section>
+
+          <!-- Trust Stats, Why Visualize & Your Journey Copy -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-start">
+            <section class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="border-b border-light-outline/60 pb-gutter-sm">
+                <span class="font-label text-label-sm uppercase text-accent">Homepage Editorial Copy</span>
+                <h2 class="font-title text-headline-md text-light-on-surface">Trust Stats &amp; Why Visualize</h2>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <input type="text" value="Est. 2020" aria-label="Trust stat 1" class="rounded border border-light-outline px-3 py-2 font-label text-label-sm uppercase">
+                <input type="text" value="500+ Moments Captured" aria-label="Trust stat 2" class="rounded border border-light-outline px-3 py-2 font-label text-label-sm uppercase">
+                <input type="text" value="All-in-One Coverage" aria-label="Trust stat 3" class="rounded border border-light-outline px-3 py-2 font-label text-label-sm uppercase">
+              </div>
+              <div class="flex flex-col gap-2 pt-2">
+                <input type="text" value="Candid Storytelling — Natural, unscripted moments captured with quiet elegance." aria-label="Why Visualize pillar 1" class="rounded border border-light-outline px-3 py-2 font-body text-body-md">
+                <input type="text" value="Fast Turnaround — Instant WCC stories on the day &amp; Google Drive delivery." aria-label="Why Visualize pillar 2" class="rounded border border-light-outline px-3 py-2 font-body text-body-md">
+                <input type="text" value="Transparent Pricing — All-inclusive packages with clear deliverables." aria-label="Why Visualize pillar 3" class="rounded border border-light-outline px-3 py-2 font-body text-body-md">
+                <input type="text" value="Dedicated Team — Experienced photographers, videographers &amp; WCC." aria-label="Why Visualize pillar 4" class="rounded border border-light-outline px-3 py-2 font-body text-body-md">
+              </div>
+            </section>
+
+            <section class="rounded-md border border-light-outline bg-light-surface p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="border-b border-light-outline/60 pb-gutter-sm">
+                <span class="font-label text-label-sm uppercase text-accent">How It Works</span>
+                <h2 class="font-title text-headline-md text-light-on-surface">Your Journey (4 Steps)</h2>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-label text-label-sm uppercase text-accent w-14 shrink-0">Step 1</span>
+                  <input type="text" value="Inquiry — Share your event date, location, and preferred package." aria-label="Step 1" class="flex-1 rounded border border-light-outline px-3 py-2 font-body text-body-md">
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="font-label text-label-sm uppercase text-accent w-14 shrink-0">Step 2</span>
+                  <input type="text" value="Consultation — Align on moodboard, rundown, and timeline via WhatsApp." aria-label="Step 2" class="flex-1 rounded border border-light-outline px-3 py-2 font-body text-body-md">
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="font-label text-label-sm uppercase text-accent w-14 shrink-0">Step 3</span>
+                  <input type="text" value="Shoot Day — Unhurried, attentive coverage from morning prep to celebration." aria-label="Step 3" class="flex-1 rounded border border-light-outline px-3 py-2 font-body text-body-md">
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="font-label text-label-sm uppercase text-accent w-14 shrink-0">Step 4</span>
+                  <input type="text" value="Delivery — Curated edits delivered cleanly via Google Drive &amp; prints." aria-label="Step 4" class="flex-1 rounded border border-light-outline px-3 py-2 font-body text-body-md">
+                </div>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="cms-toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 rounded-full bg-dark-surface text-on-forest-shadow border border-dark-outline px-5 py-3 font-body text-label-lg shadow-lg flex items-center gap-2">
+    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+    <span id="cms-toast-text">Changes published to live website.</span>
+  </div>
+
+  <script>
+    const testimonialsData = [
+      {
+        name: 'Nadia & Bagas',
+        location: 'Jakarta Selatan',
+        service: 'Wedding & WCC',
+        quote: 'Timnya tenang banget waktu Akad sampai Resepsi. Reels WCC langsung jadi malam itu juga, hasilnya aesthetic dan natural.',
+        visible: true
+      },
+      {
+        name: 'Raka & Dinda',
+        location: 'Bandung & Bali',
+        service: 'Pre-wedding',
+        quote: 'Kami berdua kaku di depan kamera, tapi diarahkan dengan santai banget. Foto di hutan pinus dan pantainya terasa effortless.',
+        visible: true
+      },
+      {
+        name: 'Aulia Putri',
+        location: 'Depok, UI',
+        service: 'Graduation / Wisuda',
+        quote: 'Sesi wisuda bareng orang tua dan sahabat berjalan lancar tanpa buru-buru. Semua file rapi di Google Drive.',
+        visible: true
+      },
+      {
+        name: 'Tasya & Farhan',
+        location: 'Tangerang Selatan',
+        service: 'Engagement',
+        quote: 'Detail kebaya, cincin, sampai ekspresi keluarga pas lamaran tertangkap semua dengan tone warna yang hangat dan bersih.',
+        visible: true
+      }
+    ];
+
+    const sidebar = document.getElementById('cms-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    function openSidebar() { sidebar.classList.remove('-translate-x-full'); backdrop.removeAttribute('hidden'); }
+    function closeSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.setAttribute('hidden', ''); }
+    document.getElementById('sidebar-open-btn').addEventListener('click', openSidebar);
+    document.getElementById('sidebar-close-btn').addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+
+    const syncBadge = document.getElementById('sync-status-badge');
+    const syncDot = document.getElementById('sync-status-dot');
+    const syncText = document.getElementById('sync-status-text');
+    const toastEl = document.getElementById('cms-toast');
+    const toastText = document.getElementById('cms-toast-text');
+    let toastTimer = null;
+
+    function setDirty(isDirty) {
+      if (isDirty) {
+        syncDot.className = 'w-2 h-2 rounded-full bg-accent';
+        syncText.textContent = 'Unsaved edits';
+        syncBadge.className = 'inline-flex items-center gap-1.5 rounded-full border border-accent bg-accent/10 px-3 py-0.5 font-body text-label-lg text-light-on-surface';
+      } else {
+        syncDot.className = 'w-2 h-2 rounded-full bg-primary';
+        syncText.textContent = 'All changes synced';
+        syncBadge.className = 'inline-flex items-center gap-1.5 rounded-full border border-light-outline bg-soft-mist/60 px-3 py-0.5 font-body text-label-lg text-light-on-surface';
+      }
+    }
+
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toastEl.removeAttribute('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.setAttribute('hidden', ''), 2800);
+    }
+
+    document.addEventListener('input', (e) => { if (e.target.closest('main')) setDirty(true); });
+    document.getElementById('publish-btn').addEventListener('click', () => { setDirty(false); showToast('Testimonials & editorial copy published.'); });
+    document.getElementById('discard-btn').addEventListener('click', () => { renderTestimonials(); setDirty(false); showToast('Unsaved edits discarded.'); });
+
+    const testimonialsList = document.getElementById('testimonials-list');
+    function renderTestimonials() {
+      testimonialsList.innerHTML = '';
+      testimonialsData.forEach((t, idx) => {
+        const card = document.createElement('article');
+        card.className = 'rounded border border-light-outline bg-soft-mist/30 p-gutter-md flex flex-col gap-gutter-sm';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <input type="text" value="${t.name}" aria-label="Client name" class="flex-1 rounded border border-light-outline bg-light-surface px-3 py-1.5 font-body text-label-lg text-light-on-surface">
+            <label class="inline-flex items-center gap-1.5 font-body text-label-lg text-light-on-surface-variant cursor-pointer">
+              <input type="checkbox" ${t.visible ? 'checked' : ''} data-test-vis="${idx}" class="rounded border-light-outline text-primary focus:ring-primary">
+              <span>Visible</span>
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" value="${t.location}" aria-label="City or campus" class="rounded border border-light-outline bg-light-surface px-3 py-1.5 font-body text-body-md">
+            <input type="text" value="${t.service}" aria-label="Service badge" class="rounded border border-light-outline bg-light-surface px-3 py-1.5 font-label text-label-sm uppercase text-accent">
+          </div>
+          <textarea rows="3" aria-label="Client quote" class="rounded border border-light-outline bg-light-surface px-3 py-2 font-title italic text-title-lg text-light-on-surface">${t.quote}</textarea>
+        `;
+        testimonialsList.appendChild(card);
+      });
+    }
+
+    document.getElementById('add-testimonial-btn').addEventListener('click', () => {
+      testimonialsData.push({
+        name: 'New Client',
+        location: 'Jakarta',
+        service: 'Wedding',
+        quote: 'Pelayanan ramah dan hasil foto sangat memuaskan.',
+        visible: true
+      });
+      setDirty(true);
+      renderTestimonials();
+    });
+
+    renderTestimonials();
+  </script>
+
+
+  <script src="cms-live.js"></script>
+</body></html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — VISUALIZE Photography CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2A3B28',
+        'on-primary': '#FFFFFF',
+        'accent': '#7A734E',
+        'on-accent': '#FFFFFF',
+        'forest-shadow': '#0D130E',
+        'on-forest-shadow': '#FFFFFF',
+        'soft-mist': '#EAEAEA',
+        'on-soft-mist': '#1F2420',
+        'outline-subtle': '#C2C8C0',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F2420',
+        'light-surface-container': '#EAEAEA',
+        'light-on-surface-variant': '#424842',
+        'light-outline': '#C2C8C0',
+        'dark-surface': '#0D130E',
+        'dark-on-surface': '#E5E7E4',
+        'dark-surface-container': '#171D18',
+        'dark-on-surface-variant': '#C2C8C0',
+        'dark-outline': '#5A6059',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '0.2em', fontWeight: '300' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0.18em', fontWeight: '300' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0.18em', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0.15em', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.12em', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.16em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '700ms',
+        'image-hover': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'image-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-hover': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <main class="relative min-h-[1024px] flex flex-col items-center justify-center px-page-margin py-12 bg-dark-surface overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Subtle Topographic Botanical Contour Lines -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full text-primary/35" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M-120 180C120 80 340 260 580 170C820 80 1040 250 1320 140C1440 92 1520 120 1580 150" stroke="currentColor" stroke-width="1.2"></path>
+      <path d="M-140 240C110 140 330 320 590 230C850 140 1060 310 1340 200C1460 152 1540 180 1600 210" stroke="currentColor" stroke-width="1"></path>
+      <path d="M-100 310C150 210 380 390 640 290C900 190 1100 370 1380 260C1480 220 1550 250 1610 280" stroke="currentColor" stroke-width="0.9"></path>
+      <path d="M-80 620C160 520 390 700 660 590C930 480 1140 660 1420 550C1510 515 1560 535 1620 560" stroke="currentColor" stroke-width="1.2"></path>
+      <path d="M-120 690C130 590 360 770 630 660C900 550 1110 730 1390 620C1490 580 1550 605 1610 635" stroke="currentColor" stroke-width="1"></path>
+      <path d="M-160 760C100 660 330 840 600 730C870 620 1080 800 1360 690C1470 645 1540 675 1600 705" stroke="currentColor" stroke-width="0.8"></path>
+      <ellipse cx="220" cy="180" rx="180" ry="110" transform="rotate(-12 220 180)" stroke="currentColor" stroke-width="0.8"></ellipse>
+      <ellipse cx="1220" cy="710" rx="220" ry="130" transform="rotate(14 1220 710)" stroke="currentColor" stroke-width="0.8"></ellipse>
+    </svg>
+
+    <!-- Centered Glassmorphic Login Card -->
+    <div class="relative z-10 w-full max-w-[440px] flex flex-col items-center gap-gutter-lg">
+
+      <section aria-label="Studio CMS Sign In" class="w-full rounded-md border border-dark-outline/70 bg-dark-surface-container/85 backdrop-blur-md p-gutter-xl flex flex-col gap-gutter-lg shadow-2xl">
+        <!-- Centered Continuous-Stroke V-Heart Emblem + Wordmark + Subtitle -->
+        <header class="flex flex-col items-center text-center gap-gutter-sm">
+          <svg class="w-11 h-11 text-on-forest-shadow" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 52C32 52 8 36.5 8 19.5C8 11.5 14.2 6 21.5 6C26.4 6 30.2 8.7 32 12.6C33.8 8.7 37.6 6 42.5 6C49.8 6 56 11.5 56 19.5C56 36.5 32 52 32 52Z" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M20.5 14.5C24.5 18.5 29.5 25 32 31.5C34.5 25 39.5 18.5 43.5 14.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <div class="flex flex-col items-center gap-1">
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-forest-shadow">VISUALIZE</h1>
+            <p class="font-title italic text-headline-md text-dark-on-surface-variant">Studio Content Manager</p>
+          </div>
+        </header>
+
+        <!-- Login Form -->
+        <form id="cms-login-form" class="flex flex-col gap-gutter-md" novalidate>
+          <!-- Email / Username -->
+          <div class="flex flex-col gap-1.5">
+            <label for="login-email" class="font-label text-label-sm uppercase text-dark-on-surface-variant">Email / Username</label>
+            <input id="login-email" name="email" type="text" autocomplete="username" placeholder="info@visualize.photo" value="info@visualize.photo" required class="w-full rounded border border-dark-outline bg-dark-surface/75 px-4 py-3 font-body text-body-md text-on-forest-shadow placeholder:text-dark-on-surface-variant/60 focus:border-on-forest-shadow focus:ring-on-forest-shadow transition-colors duration-state-change">
+          </div>
+
+          <!-- Password with Show/Hide Eye Toggle -->
+          <div class="flex flex-col gap-1.5">
+            <label for="login-password" class="font-label text-label-sm uppercase text-dark-on-surface-variant">Password</label>
+            <div class="relative">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your studio password" value="visualize2020" required class="w-full rounded border border-dark-outline bg-dark-surface/75 pl-4 pr-12 py-3 font-body text-body-md text-on-forest-shadow placeholder:text-dark-on-surface-variant/60 focus:border-on-forest-shadow focus:ring-on-forest-shadow transition-colors duration-state-change">
+              <button id="toggle-password-btn" type="button" aria-label="Show password" aria-pressed="false" class="absolute inset-y-0 right-0 px-3.5 inline-flex items-center justify-center text-dark-on-surface-variant hover:text-on-forest-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-forest-shadow rounded-r">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-body-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remember This Device -->
+          <div class="flex items-center justify-between pt-1">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <input id="remember-device" type="checkbox" checked class="w-4 h-4 rounded border-dark-outline bg-dark-surface text-primary focus:ring-on-forest-shadow">
+              <span class="font-body text-body-md text-dark-on-surface-variant">Remember this device</span>
+            </label>
+          </div>
+
+          <!-- Validation / Status Feedback -->
+          <p id="login-feedback" hidden role="status" aria-live="polite" class="font-body text-body-md text-on-forest-shadow text-center"></p>
+
+          <!-- Pill-Shaped Primary Button -->
+          <a href="index.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-1 w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3.5 font-body text-label-lg uppercase transition-colors duration-state-change hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-forest-shadow">
+            <span data-design-text-token="label-lg">Sign In to Studio CMS</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </form>
+      </section>
+
+      <!-- Subtle Back to Public Website Link -->
+      <a href="../index.html" class="inline-flex items-center gap-1.5 font-body text-body-md text-dark-on-surface-variant hover:text-on-forest-shadow transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-forest-shadow rounded-sm px-2 py-1">
+        <span aria-hidden="true">←</span>
+        <span>Back to Public Website</span>
+      </a>
+
+    </div>
+  </main>
+
+  <script>
+    const pwdInput = document.getElementById('login-password');
+    const toggleBtn = document.getElementById('toggle-password-btn');
+    const toggleIcon = document.getElementById('toggle-password-icon');
+
+    toggleBtn.addEventListener('click', () => {
+      const isHidden = pwdInput.type === 'password';
+      pwdInput.type = isHidden ? 'text' : 'password';
+      toggleIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+      toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      toggleBtn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+    });
+  </script>
+
+
+  <script src="cms-live.js"></script>
+</body></html>
