@@ -147,8 +147,228 @@
     });
 
     navList.addEventListener('mouseleave', () => {
+      if (servicesDropdown && servicesDropdown.classList.contains('is-open') && servicesNavLink) {
+        movePillTo(servicesNavLink, 0);
+        return;
+      }
       if (activeNavLink) movePillTo(activeNavLink, 0);
     });
+
+    // Interactive Services Dropdown Menu (Desktop & Mobile)
+    const SERVICE_ITEMS = [
+      {
+        title: 'Wedding & Bundle Packages',
+        sub: 'Akad, Resepsi & All-in-One · From Rp 1.500.000',
+        icon: 'favorite',
+        href: 'wedding_photography_bundle_packages.html',
+        file: 'wedding_photography_bundle_packages.html',
+      },
+      {
+        title: 'Pre-wedding Photography',
+        sub: 'Outdoor Nusantara & Indoor · From Rp 1.000.000',
+        icon: 'photo_camera',
+        href: 'pre_wedding_photography.html',
+        file: 'pre_wedding_photography.html',
+      },
+      {
+        title: 'Photoshoot Session',
+        sub: 'Lamaran, Family, Birthday & Maternity · From Rp 800.000',
+        icon: 'groups',
+        href: 'photoshoot_engagement_birthday_family_maternity.html',
+        file: 'photoshoot_engagement_birthday_family_maternity.html',
+      },
+      {
+        title: 'Graduation / Wisuda',
+        sub: 'Personal & Family Campus · From Rp 450.000',
+        icon: 'school',
+        href: 'graduation_wisuda.html',
+        file: 'graduation_wisuda.html',
+      },
+      {
+        title: 'WCC – Wedding Content Creator',
+        sub: 'Reels & Stories iPhone 13 · From Rp 400.000',
+        icon: 'smartphone',
+        href: 'index.html?tab=wcc#price-list',
+        wccSpecial: true,
+      },
+      {
+        title: 'Wedding Video & Add-ons',
+        sub: 'Cinematic Film & Siraman · From Rp 200.000',
+        icon: 'videocam',
+        href: 'wedding_photography_bundle_packages.html#addons',
+        addonsSpecial: true,
+      },
+    ];
+
+    const currentPath = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    const isHomePage = currentPath === '' || currentPath === 'index.html';
+
+    let servicesDropdown = null;
+    const servicesNavLink = navLinks.find(
+      (a) => (a.textContent || '').trim().toLowerCase() === 'services'
+    );
+
+    function closeServicesDropdown() {
+      if (!servicesDropdown || !servicesNavLink) return;
+      servicesDropdown.classList.remove('is-open');
+      servicesNavLink.setAttribute('aria-expanded', 'false');
+      if (activeNavLink && !navList.matches(':hover')) {
+        movePillTo(activeNavLink, 0);
+      }
+    }
+
+    if (servicesNavLink) {
+      const servicesLi = servicesNavLink.parentElement;
+      servicesNavLink.setAttribute('aria-haspopup', 'true');
+      servicesNavLink.setAttribute('aria-expanded', 'false');
+      servicesNavLink.innerHTML =
+        '<span>Services</span><span class="material-symbols-outlined vp-services-chevron" aria-hidden="true">expand_more</span>';
+
+      servicesDropdown = document.createElement('div');
+      servicesDropdown.id = 'vp-services-dropdown';
+      servicesDropdown.setAttribute('role', 'menu');
+      servicesDropdown.setAttribute('aria-label', 'Services list');
+
+      const itemsHtml = SERVICE_ITEMS.map((item) => {
+        const isCurrent = item.file && currentPath === item.file.toLowerCase();
+        return `
+          <a href="${item.href}" role="menuitem" class="vp-dd-item${isCurrent ? ' is-current-page' : ''}" data-wcc="${item.wccSpecial ? '1' : ''}">
+            <span class="vp-dd-icon"><span class="material-symbols-outlined" aria-hidden="true">${item.icon}</span></span>
+            <span class="vp-dd-text">
+              <span class="vp-dd-title">${item.title}</span>
+              <span class="vp-dd-sub">${item.sub}</span>
+            </span>
+          </a>
+        `;
+      }).join('');
+
+      servicesDropdown.innerHTML = `
+        <div class="vp-dd-header font-label">Pilih Layanan</div>
+        <div class="vp-dd-list">${itemsHtml}</div>
+        <div class="vp-dd-footer">
+          <a href="${isHomePage ? '#services' : 'index.html#services'}" role="menuitem" class="vp-dd-all" data-all-services="1">
+            <span>Lihat Ringkasan Semua Layanan</span>
+            <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      `;
+
+      servicesLi.appendChild(servicesDropdown);
+
+      servicesNavLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const willOpen = !servicesDropdown.classList.contains('is-open');
+        if (willOpen) {
+          servicesDropdown.classList.add('is-open');
+          servicesNavLink.setAttribute('aria-expanded', 'true');
+          movePillTo(servicesNavLink, 0);
+        } else {
+          closeServicesDropdown();
+        }
+      });
+
+      servicesDropdown.querySelectorAll('a').forEach((ddLink) => {
+        ddLink.addEventListener('click', (e) => {
+          if (isHomePage && ddLink.getAttribute('data-wcc') === '1') {
+            const wccTab = document.getElementById('ptab-wcc');
+            const priceSec = document.getElementById('price-list');
+            if (wccTab && priceSec) {
+              e.preventDefault();
+              wccTab.click();
+              closeServicesDropdown();
+              priceSec.scrollIntoView({ behavior: 'smooth' });
+              return;
+            }
+          }
+          closeServicesDropdown();
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!servicesLi.contains(e.target)) {
+          closeServicesDropdown();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeServicesDropdown();
+        }
+      });
+    }
+
+    // Mobile Menu Expandable Services List
+    const mobileMenuEl = document.getElementById('mobile-menu');
+    const mobileMenuBtnEl = document.getElementById('mobile-menu-btn');
+    if (mobileMenuEl) {
+      const mobileServicesAnchor = Array.from(mobileMenuEl.querySelectorAll('li > a')).find(
+        (a) => (a.textContent || '').trim().toLowerCase() === 'services'
+      );
+      if (mobileServicesAnchor) {
+        const mLi = mobileServicesAnchor.parentElement;
+        const mBtn = document.createElement('button');
+        mBtn.type = 'button';
+        mBtn.className = 'vp-mobile-services-btn font-body';
+        mBtn.setAttribute('aria-expanded', 'false');
+        mBtn.innerHTML =
+          '<span>Services</span><span class="material-symbols-outlined vp-services-chevron" aria-hidden="true">expand_more</span>';
+
+        const mSub = document.createElement('div');
+        mSub.className = 'vp-mobile-services-list';
+        mSub.hidden = true;
+        mSub.innerHTML =
+          SERVICE_ITEMS.map((item) => {
+            const isCurrent = item.file && currentPath === item.file.toLowerCase();
+            return `
+              <a href="${item.href}" class="vp-mobile-services-link font-body${isCurrent ? ' is-current-page' : ''}" data-wcc="${item.wccSpecial ? '1' : ''}">
+                <span class="material-symbols-outlined" style="font-size:17px" aria-hidden="true">${item.icon}</span>
+                <span>${item.title}</span>
+              </a>
+            `;
+          }).join('') +
+          `
+            <a href="${isHomePage ? '#services' : 'index.html#services'}" class="vp-mobile-services-link font-body" style="color:#C2B883">
+              <span class="material-symbols-outlined" style="font-size:17px" aria-hidden="true">apps</span>
+              <span>Semua Layanan (Overview)</span>
+            </a>
+          `;
+
+        mLi.replaceChild(mBtn, mobileServicesAnchor);
+        mLi.appendChild(mSub);
+
+        mBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = mSub.hidden;
+          mSub.hidden = !open;
+          mBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+        mSub.querySelectorAll('a').forEach((mLink) => {
+          mLink.addEventListener('click', (e) => {
+            if (isHomePage && mLink.getAttribute('data-wcc') === '1') {
+              const wccTab = document.getElementById('ptab-wcc');
+              const priceSec = document.getElementById('price-list');
+              if (wccTab && priceSec) {
+                e.preventDefault();
+                wccTab.click();
+                priceSec.scrollIntoView({ behavior: 'smooth' });
+              }
+            }
+            mobileMenuEl.setAttribute('hidden', '');
+            if (mobileMenuBtnEl) mobileMenuBtnEl.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+    }
+
+    // Auto-open WCC price tab if navigated via ?tab=wcc#price-list
+    if (isHomePage && window.location.search.includes('tab=wcc')) {
+      const wccTab = document.getElementById('ptab-wcc');
+      if (wccTab) {
+        requestAnimationFrame(() => wccTab.click());
+      }
+    }
 
     // Scroll-spy for same-page hash targets
     const hashTargets = navLinks
@@ -164,6 +384,7 @@
 
     function syncActiveSectionOnScroll() {
       if (!hashTargets.length) return;
+      if (servicesDropdown && servicesDropdown.classList.contains('is-open')) return;
       const probeY = window.scrollY + 180;
       let matched = hashTargets[0].link;
       for (const item of hashTargets) {

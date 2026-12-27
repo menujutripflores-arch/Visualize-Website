@@ -75,12 +75,15 @@ header.vp-floating-header {
     box-shadow: 0 16px 38px -12px rgba(31, 36, 32, 0.14);
   }
 
-  header.vp-floating-header.is-floating.on-light-section nav a,
-  header.vp-floating-header.is-floating.on-light-section nav span:not(.vp-keep-color) {
+  header.vp-floating-header.is-floating.on-light-section > nav > a,
+  header.vp-floating-header.is-floating.on-light-section > nav > a span:not(.vp-keep-color),
+  header.vp-floating-header.is-floating.on-light-section .vp-nav-track > li > a,
+  header.vp-floating-header.is-floating.on-light-section .vp-nav-track > li > a span:not(.vp-keep-color) {
     color: #1F2420;
   }
 
-  header.vp-floating-header.is-floating.on-light-section nav ul li a.is-nav-active {
+  header.vp-floating-header.is-floating.on-light-section .vp-nav-track > li > a.is-nav-active,
+  header.vp-floating-header.is-floating.on-light-section .vp-nav-track > li > a.is-nav-active span {
     color: #FFFFFF !important;
   }
 
@@ -108,15 +111,245 @@ header.vp-floating-header {
 }
 
 .vp-nav-track > li > a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   padding: 6px 14px;
   border-radius: 9999px;
   text-decoration: none !important;
   transition: color 0.25s ease;
 }
 
-.vp-nav-track > li > a.is-nav-active {
+.vp-nav-track > li > a.is-nav-active,
+.vp-nav-track > li > a.is-nav-active span {
   color: #FFFFFF !important;
+}
+
+.vp-services-chevron {
+  font-size: 16px !important;
+  transition: transform 0.32s var(--vp-spring);
+}
+
+a[aria-expanded="true"] .vp-services-chevron,
+button[aria-expanded="true"] .vp-services-chevron {
+  transform: rotate(180deg);
+}
+
+/* Desktop Services Glassmorphic Dropdown Menu */
+#vp-services-dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  width: 340px;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(16, 22, 17, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(194, 200, 192, 0.22);
+  box-shadow: 0 24px 52px -12px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -8px) scale(0.96);
+  transform-origin: top center;
+  transition:
+    opacity 0.24s ease,
+    transform 0.34s var(--vp-spring),
+    visibility 0.24s ease;
+  z-index: 80;
+}
+
+#vp-services-dropdown.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0) scale(1);
+}
+
+header.on-light-section #vp-services-dropdown {
+  background: rgba(255, 255, 255, 0.97);
+  border-color: rgba(42, 59, 40, 0.16);
+  box-shadow: 0 24px 50px -12px rgba(31, 36, 32, 0.2);
+}
+
+.vp-dd-header {
+  padding: 6px 10px 8px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #C2B883;
+  border-bottom: 1px solid rgba(194, 200, 192, 0.14);
+  margin-bottom: 6px;
+}
+
+header.on-light-section .vp-dd-header {
+  color: #7A734E;
+  border-bottom-color: rgba(42, 59, 40, 0.1);
+}
+
+.vp-dd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.vp-dd-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.vp-dd-item:hover,
+.vp-dd-item:focus-visible {
+  background: rgba(42, 59, 40, 0.5);
+  transform: translateX(3px);
+  outline: none;
+}
+
+header.on-light-section .vp-dd-item:hover,
+header.on-light-section .vp-dd-item:focus-visible {
+  background: rgba(42, 59, 40, 0.08);
+}
+
+.vp-dd-item.is-current-page {
+  background: rgba(42, 59, 40, 0.35);
+  border: 1px solid rgba(194, 184, 131, 0.32);
+}
+
+header.on-light-section .vp-dd-item.is-current-page {
+  background: rgba(42, 59, 40, 0.09);
+  border-color: rgba(42, 59, 40, 0.24);
+}
+
+.vp-dd-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(42, 59, 40, 0.55);
+  color: #EAEAEA;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+header.on-light-section .vp-dd-icon {
+  background: rgba(42, 59, 40, 0.1);
+  color: #2A3B28;
+}
+
+.vp-dd-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.vp-dd-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #FFFFFF;
+}
+
+header.on-light-section .vp-dd-title {
+  color: #1F2420;
+}
+
+.vp-dd-sub {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #C2C8C0;
+}
+
+header.on-light-section .vp-dd-sub {
+  color: #5A6059;
+}
+
+.vp-dd-footer {
+  margin-top: 6px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(194, 200, 192, 0.14);
+}
+
+header.on-light-section .vp-dd-footer {
+  border-top-color: rgba(42, 59, 40, 0.1);
+}
+
+.vp-dd-all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #EAEAEA;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.vp-dd-all:hover {
+  background: rgba(122, 115, 78, 0.28);
+  color: #FFFFFF;
+}
+
+header.on-light-section .vp-dd-all {
+  color: #2A3B28;
+}
+
+header.on-light-section .vp-dd-all:hover {
+  background: rgba(42, 59, 40, 0.09);
+}
+
+/* Mobile Drawer Expandable Services Submenu */
+.vp-mobile-services-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  color: #E5E7E4;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.vp-mobile-services-list {
+  margin-top: 8px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(194, 200, 192, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vp-mobile-services-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  color: #C2C8C0;
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.vp-mobile-services-link:hover,
+.vp-mobile-services-link.is-current-page {
+  color: #FFFFFF;
+  background: rgba(42, 59, 40, 0.45);
 }
 
 #vp-nav-pill {
