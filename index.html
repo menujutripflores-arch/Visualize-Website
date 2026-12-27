@@ -125,6 +125,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       .tab-panel-fade { animation: none; }
     }
   </style>
+  <link rel="stylesheet" href="animations.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
 
@@ -320,6 +321,90 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </div>
     </section>
+
+    <!-- Organic Wave Divider into 3D Curated Album Folders -->
+    <div class="bg-light-surface leading-none overflow-hidden">
+      <svg class="w-full h-10 md:h-14 text-dark-surface block" viewBox="0 0 1440 80" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+        <path d="M0,44 C340,4 720,84 1080,30 C1260,6 1380,26 1440,40 L1440,80 L0,80 Z"></path>
+      </svg>
+    </div>
+
+    <!-- 3D Interactive Album Folders Showcase -->
+    <section id="curated-albums" class="py-14 md:py-20 bg-dark-surface text-dark-on-surface vp-topo-dark overflow-hidden">
+      <div class="max-w-[1140px] mx-auto px-page-margin">
+        <header class="reveal-on-scroll flex flex-col items-center text-center gap-gutter-sm mb-14">
+          <span class="font-label text-label-sm uppercase text-dark-on-surface-variant tracking-widest">Interactive Archives</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-forest-shadow text-balance">CURATED ALBUMS</h2>
+          <p class="font-title italic text-headline-md text-dark-on-surface-variant">Hover an album folder to peek inside our Nusantara stories</p>
+        </header>
+
+        <div class="vp-folder-grid pt-6">
+          <!-- Folder 1: Wedding & Akad -->
+          <a href="wedding_photography_bundle_packages.html" class="vp-folder-card reveal-on-scroll group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Explore Wedding and Akad album packages">
+            <div class="vp-folder-back" aria-hidden="true"></div>
+            <div class="vp-folder-photos" aria-hidden="true">
+              <div class="vp-folder-photo"><img src="images/01-twilight-garden-wedding.jpg" alt="" loading="lazy"></div>
+              <div class="vp-folder-photo"><img src="images/02-javanese-akad.jpg" alt="" loading="lazy"></div>
+              <div class="vp-folder-photo"><img src="images/09-minang-resepsi.jpg" alt="" loading="lazy"></div>
+            </div>
+            <div class="vp-folder-front flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">5 Packages</span>
+                <h3 class="font-title text-title-lg text-on-forest-shadow">Wedding &amp; Nusantara</h3>
+              </div>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-on-forest-shadow/30 text-on-forest-shadow transition-transform duration-300 group-hover:translate-x-1">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_outward</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- Folder 2: Pre-wedding Nusantara -->
+          <a href="pre_wedding_photography.html" class="vp-folder-card reveal-on-scroll group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Explore Pre-wedding Nusantara album packages">
+            <div class="vp-folder-back" aria-hidden="true"></div>
+            <div class="vp-folder-photos" aria-hidden="true">
+              <div class="vp-folder-photo"><img src="images/12-tenun-meadow-prewedding.jpg" alt="" loading="lazy"></div>
+              <div class="vp-folder-photo"><img src="images/11-bali-coastline-prewedding.jpg" alt="" loading="lazy"></div>
+              <div class="vp-folder-photo"><img src="images/14-flores-cliff-prewedding.jpg" alt="" loading="lazy"></div>
+            </div>
+            <div class="vp-folder-front flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">Bali · Flores · Pine</span>
+                <h3 class="font-title text-title-lg text-on-forest-shadow">Pre-wedding Stories</h3>
+              </div>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-on-forest-shadow/30 text-on-forest-shadow transition-transform duration-300 group-hover:translate-x-1">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_outward</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- Folder 3: Wisuda & Milestones -->
+          <a href="photoshoot_engagement_birthday_family_maternity.html" class="vp-folder-card reveal-on-scroll group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Explore Lamaran, Maternity and Wisuda album packages">
+            <div class="vp-folder-back" aria-hidden="true"></div>
+            <div class="vp-folder-photos" aria-hidden="true">
+              <div class="vp-folder-photo"><img src="images/16-lamaran-kebaya-couple.jpg" alt="" loading="lazy"></div>
+              <div class="vp-folder-photo"><img src="images/06-campus-wisuda-family.jpg" alt="" loading="lazy"></div>
+              <div class="vp-folder-photo"><img src="images/05-botanical-maternity.jpg" alt="" loading="lazy"></div>
+            </div>
+            <div class="vp-folder-front flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">Lamaran · Wisuda</span>
+                <h3 class="font-title text-title-lg text-on-forest-shadow">Milestone Sessions</h3>
+              </div>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-on-forest-shadow/30 text-on-forest-shadow transition-transform duration-300 group-hover:translate-x-1">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_outward</span>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organic Wave Divider out of 3D Folders -->
+    <div class="bg-soft-mist/50 leading-none overflow-hidden">
+      <svg class="w-full h-10 md:h-14 text-dark-surface block" viewBox="0 0 1440 80" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+        <path d="M0,0 L1440,0 L1440,34 C1120,76 760,10 420,48 C220,70 90,54 0,30 Z"></path>
+      </svg>
+    </div>
 
     <!-- Filterable Portfolio Gallery -->
     <section id="portfolio" class="py-12 md:py-section bg-soft-mist/50">
@@ -1147,14 +1232,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     }
 
-    // Gentle hero parallax
-    const heroImg = document.getElementById('hero-parallax-img');
-    window.addEventListener('scroll', () => {
-      if (!heroImg) return;
-      const offset = Math.min(window.scrollY * 0.15, 60);
-      heroImg.style.transform = `scale(1.05) translateY(${offset}px)`;
-    }, { passive: true });
-
     // Scroll reveal
     const revealEls = document.querySelectorAll('.reveal-on-scroll');
     if ('IntersectionObserver' in window) {
@@ -1321,4 +1398,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+  <script src="animations.js"></script>
 </body></html>
