@@ -161,47 +161,63 @@
       if (activeNavLink) movePillTo(activeNavLink, 0);
     });
 
-    // Interactive Services Dropdown Menu (Desktop & Mobile)
+    // Interactive Services Dropdown Menu — Hover Curtain Unfurl & Bespoke Fine-Line Editorial SVGs
+    const ELEGANT_ICONS = {
+      wedding: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.4" cy="14.2" r="4.6"/><circle cx="14.6" cy="14.2" r="4.6"/><path d="M12 3.8L14.1 6.1L12 8.4L9.9 6.1Z"/><path d="M12 2.2V3.8"/></svg>`,
+      prewedding: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="3.2"/><path d="M14.3 9.7L19.1 9.2"/><path d="M15.2 12.6L17.9 17.1"/><path d="M11.9 15.2L9.2 19.8"/><path d="M9.7 14.3L4.9 14.8"/><path d="M8.8 11.4L6.1 6.9"/><path d="M12.1 8.8L14.8 4.2"/></svg>`,
+      photoshoot: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 19.8V10.6C6.2 7.4 8.8 4.8 12 4.8C15.2 4.8 17.8 7.4 17.8 10.6V19.8H6.2Z"/><path d="M12 17.2V10.8"/><path d="M12 13.8C10.2 13.8 9.2 12.5 9.2 11.2C10.6 11.2 11.8 12.2 12 13.8Z"/><path d="M12 12.4C13.7 12.4 14.8 11.2 14.8 9.9C13.4 9.9 12.2 10.9 12 12.4Z"/></svg>`,
+      graduation: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 19.2C6.4 17.4 4.8 14.2 5.2 10.2C5.4 8.1 6.5 6.2 8.2 4.8"/><path d="M14.5 19.2C17.6 17.4 19.2 14.2 18.8 10.2C18.6 8.1 17.5 6.2 15.8 4.8"/><path d="M5.3 12.8L7.6 11.7"/><path d="M5.9 9.2L8.3 8.6"/><path d="M18.7 12.8L16.4 11.7"/><path d="M18.1 9.2L15.7 8.6"/><path d="M12 7.4L14.2 9.6L12 11.8L9.8 9.6Z"/><path d="M10.2 19.6C11.3 18.7 12.7 18.7 13.8 19.6"/></svg>`,
+      wcc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3.5" width="10" height="17" rx="2.4"/><line x1="10.6" y1="5.8" x2="13.4" y2="5.8"/><path d="M12 9.2L12.7 11.1L14.6 11.8L12.7 12.5L12 14.4L11.3 12.5L9.4 11.8L11.3 11.1Z"/></svg>`,
+      video: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M6.2 8.2H7.6"/><path d="M16.4 8.2H17.8"/><path d="M6.2 15.8H7.6"/><path d="M16.4 15.8H17.8"/><path d="M10.5 9.7L14.7 12L10.5 14.3V9.7Z"/></svg>`,
+      overview: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="6.2" height="6.2" rx="1.4"/><rect x="13.3" y="4.5" width="6.2" height="6.2" rx="1.4"/><rect x="4.5" y="13.3" width="6.2" height="6.2" rx="1.4"/><rect x="13.3" y="13.3" width="6.2" height="6.2" rx="1.4"/></svg>`,
+    };
+
     const SERVICE_ITEMS = [
       {
         title: 'Wedding & Bundle Packages',
-        sub: 'Akad, Resepsi & All-in-One · From Rp 1.500.000',
-        icon: 'favorite',
+        sub: 'Akad, Resepsi & All-in-One',
+        price: 'Rp 1.500.000',
+        svg: ELEGANT_ICONS.wedding,
         href: 'wedding_photography_bundle_packages.html',
         file: 'wedding_photography_bundle_packages.html',
       },
       {
         title: 'Pre-wedding Photography',
-        sub: 'Outdoor Nusantara & Indoor · From Rp 1.000.000',
-        icon: 'photo_camera',
+        sub: 'Outdoor Nusantara & Indoor',
+        price: 'Rp 1.000.000',
+        svg: ELEGANT_ICONS.prewedding,
         href: 'pre_wedding_photography.html',
         file: 'pre_wedding_photography.html',
       },
       {
         title: 'Photoshoot Session',
-        sub: 'Lamaran, Family, Birthday & Maternity · From Rp 800.000',
-        icon: 'groups',
+        sub: 'Lamaran, Family, Birthday & Maternity',
+        price: 'Rp 800.000',
+        svg: ELEGANT_ICONS.photoshoot,
         href: 'photoshoot_engagement_birthday_family_maternity.html',
         file: 'photoshoot_engagement_birthday_family_maternity.html',
       },
       {
         title: 'Graduation / Wisuda',
-        sub: 'Personal & Family Campus · From Rp 450.000',
-        icon: 'school',
+        sub: 'Personal & Family Campus',
+        price: 'Rp 450.000',
+        svg: ELEGANT_ICONS.graduation,
         href: 'graduation_wisuda.html',
         file: 'graduation_wisuda.html',
       },
       {
         title: 'WCC – Wedding Content Creator',
-        sub: 'Reels & Stories iPhone 13 · From Rp 400.000',
-        icon: 'smartphone',
+        sub: 'Instant Reels & Stories · iPhone 13',
+        price: 'Rp 400.000',
+        svg: ELEGANT_ICONS.wcc,
         href: 'index.html?tab=wcc#price-list',
         wccSpecial: true,
       },
       {
         title: 'Wedding Video & Add-ons',
-        sub: 'Cinematic Film & Siraman · From Rp 200.000',
-        icon: 'videocam',
+        sub: 'Cinematic Film & Siraman',
+        price: 'Rp 200.000',
+        svg: ELEGANT_ICONS.video,
         href: 'wedding_photography_bundle_packages.html#addons',
         addonsSpecial: true,
       },
@@ -211,17 +227,40 @@
     const isHomePage = currentPath === '' || currentPath === 'index.html';
 
     let servicesDropdown = null;
+    let closeDropdownTimer = null;
     const servicesNavLink = navLinks.find(
       (a) => (a.textContent || '').trim().toLowerCase() === 'services'
     );
 
+    function openServicesDropdown() {
+      if (!servicesDropdown || !servicesNavLink) return;
+      if (closeDropdownTimer) {
+        clearTimeout(closeDropdownTimer);
+        closeDropdownTimer = null;
+      }
+      servicesDropdown.classList.add('is-open');
+      servicesNavLink.setAttribute('aria-expanded', 'true');
+      movePillTo(servicesNavLink, 0);
+    }
+
     function closeServicesDropdown() {
       if (!servicesDropdown || !servicesNavLink) return;
+      if (closeDropdownTimer) {
+        clearTimeout(closeDropdownTimer);
+        closeDropdownTimer = null;
+      }
       servicesDropdown.classList.remove('is-open');
       servicesNavLink.setAttribute('aria-expanded', 'false');
       if (activeNavLink && !navList.matches(':hover')) {
         movePillTo(activeNavLink, 0);
       }
+    }
+
+    function scheduleCloseServicesDropdown() {
+      if (closeDropdownTimer) clearTimeout(closeDropdownTimer);
+      closeDropdownTimer = setTimeout(() => {
+        closeServicesDropdown();
+      }, 150);
     }
 
     if (servicesNavLink) {
@@ -236,42 +275,65 @@
       servicesDropdown.setAttribute('role', 'menu');
       servicesDropdown.setAttribute('aria-label', 'Services list');
 
-      const itemsHtml = SERVICE_ITEMS.map((item) => {
+      const itemsHtml = SERVICE_ITEMS.map((item, idx) => {
         const isCurrent = item.file && currentPath === item.file.toLowerCase();
         return `
-          <a href="${item.href}" role="menuitem" class="vp-dd-item${isCurrent ? ' is-current-page' : ''}" data-wcc="${item.wccSpecial ? '1' : ''}">
-            <span class="vp-dd-icon"><span class="material-symbols-outlined" aria-hidden="true">${item.icon}</span></span>
+          <a href="${item.href}" role="menuitem" style="--dd-i:${idx}" class="vp-dd-item${isCurrent ? ' is-current-page' : ''}" data-wcc="${item.wccSpecial ? '1' : ''}">
+            <span class="vp-dd-icon">${item.svg}</span>
             <span class="vp-dd-text">
               <span class="vp-dd-title">${item.title}</span>
               <span class="vp-dd-sub">${item.sub}</span>
             </span>
+            <span class="vp-dd-price">${item.price}</span>
           </a>
         `;
       }).join('');
 
       servicesDropdown.innerHTML = `
-        <div class="vp-dd-header font-label">Pilih Layanan</div>
-        <div class="vp-dd-list">${itemsHtml}</div>
-        <div class="vp-dd-footer">
-          <a href="${isHomePage ? '#services' : 'index.html#services'}" role="menuitem" class="vp-dd-all" data-all-services="1">
-            <span>Lihat Ringkasan Semua Layanan</span>
-            <span class="material-symbols-outlined" style="font-size:16px" aria-hidden="true">arrow_forward</span>
-          </a>
+        <div class="vp-dd-curtain">
+          <div class="vp-dd-header font-label">
+            <span>Pilih Layanan</span>
+            <span style="opacity:0.65;letter-spacing:0.12em">Starting From</span>
+          </div>
+          <div class="vp-dd-list">${itemsHtml}</div>
+          <div class="vp-dd-footer">
+            <a href="${isHomePage ? '#services' : 'index.html#services'}" role="menuitem" class="vp-dd-all" data-all-services="1">
+              <span>Lihat Ringkasan Semua Layanan</span>
+              <span class="material-symbols-outlined" style="font-size:15px" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
         </div>
       `;
 
       servicesLi.appendChild(servicesDropdown);
 
+      // Automatic silky hover unfurl without needing to click
+      servicesLi.addEventListener('mouseenter', openServicesDropdown);
+      servicesLi.addEventListener('mouseleave', scheduleCloseServicesDropdown);
+      servicesNavLink.addEventListener('focus', openServicesDropdown);
+
+      // Close immediately if user hovers a sibling top-level nav item
+      navLinks.forEach((otherLink) => {
+        if (otherLink !== servicesNavLink) {
+          otherLink.addEventListener('mouseenter', () => {
+            if (servicesDropdown.classList.contains('is-open')) {
+              servicesDropdown.classList.remove('is-open');
+              servicesNavLink.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+      });
+
+      // Touch tablet fallback & keyboard toggle on click
       servicesNavLink.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const willOpen = !servicesDropdown.classList.contains('is-open');
-        if (willOpen) {
-          servicesDropdown.classList.add('is-open');
-          servicesNavLink.setAttribute('aria-expanded', 'true');
-          movePillTo(servicesNavLink, 0);
-        } else {
-          closeServicesDropdown();
+        if (!isFinePointer) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (servicesDropdown.classList.contains('is-open')) {
+            closeServicesDropdown();
+          } else {
+            openServicesDropdown();
+          }
         }
       });
 
@@ -305,7 +367,7 @@
       });
     }
 
-    // Mobile Menu Expandable Services List
+    // Mobile Menu Expandable Services List with Smooth Curtain Grid Motion & Fine-Line Icons
     const mobileMenuEl = document.getElementById('mobile-menu');
     const mobileMenuBtnEl = document.getElementById('mobile-menu-btn');
     if (mobileMenuEl) {
@@ -323,32 +385,32 @@
 
         const mSub = document.createElement('div');
         mSub.className = 'vp-mobile-services-list';
-        mSub.hidden = true;
-        mSub.innerHTML =
+        mSub.innerHTML = `<div class="vp-mobile-services-inner">${
           SERVICE_ITEMS.map((item) => {
             const isCurrent = item.file && currentPath === item.file.toLowerCase();
             return `
               <a href="${item.href}" class="vp-mobile-services-link font-body${isCurrent ? ' is-current-page' : ''}" data-wcc="${item.wccSpecial ? '1' : ''}">
-                <span class="material-symbols-outlined" style="font-size:17px" aria-hidden="true">${item.icon}</span>
+                ${item.svg}
                 <span>${item.title}</span>
               </a>
             `;
           }).join('') +
           `
-            <a href="${isHomePage ? '#services' : 'index.html#services'}" class="vp-mobile-services-link font-body" style="color:#C2B883">
-              <span class="material-symbols-outlined" style="font-size:17px" aria-hidden="true">apps</span>
+            <a href="${isHomePage ? '#services' : 'index.html#services'}" class="vp-mobile-services-link font-body" style="color:#DFD3A8">
+              ${ELEGANT_ICONS.overview}
               <span>Semua Layanan (Overview)</span>
             </a>
-          `;
+          `
+        }</div>`;
 
         mLi.replaceChild(mBtn, mobileServicesAnchor);
         mLi.appendChild(mSub);
 
         mBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          const open = mSub.hidden;
-          mSub.hidden = !open;
-          mBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          const willOpen = !mSub.classList.contains('is-open');
+          mSub.classList.toggle('is-open', willOpen);
+          mBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
         });
 
         mSub.querySelectorAll('a').forEach((mLink) => {
@@ -376,6 +438,26 @@
         requestAnimationFrame(() => wccTab.click());
       }
     }
+
+    // Upgrade Homepage #services cards with matching bespoke fine-line SVG medallions
+    const GLYPH_MAP = {
+      favorite: ELEGANT_ICONS.wedding,
+      photo_camera: ELEGANT_ICONS.prewedding,
+      smartphone: ELEGANT_ICONS.wcc,
+      groups: ELEGANT_ICONS.photoshoot,
+      school: ELEGANT_ICONS.graduation,
+      videocam: ELEGANT_ICONS.video,
+    };
+    document.querySelectorAll('#services [data-component-type="card"] .material-symbols-outlined').forEach((sp) => {
+      const key = (sp.textContent || '').trim();
+      if (GLYPH_MAP[key]) {
+        const badge = document.createElement('span');
+        badge.className = 'vp-service-card-emblem';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.innerHTML = GLYPH_MAP[key];
+        sp.replaceWith(badge);
+      }
+    });
 
     // Scroll-spy for same-page hash targets
     const hashTargets = navLinks
