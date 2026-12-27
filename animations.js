@@ -354,12 +354,14 @@
     }
   });
 
-  // 8. Staggered Pop Cascade When Switching Filter / Price Tabs
+  // 8. Gallery Max-3 Preview + "Show More" Full Gallery Toggle + Staggered Pop Cascade
+  const MAX_PREVIEW_PHOTOS = 3;
+
   function triggerStaggerPop(items) {
     if (prefersReduced) return;
     let visibleIdx = 0;
     items.forEach((el) => {
-      if (el.hasAttribute('hidden')) return;
+      if (el.hasAttribute('hidden') || el.hasAttribute('data-vp-collapsed')) return;
       el.classList.remove('vp-pop-in');
       void el.offsetWidth;
       el.style.animationDelay = `${Math.min(visibleIdx * 65, 360)}ms`;
@@ -368,13 +370,102 @@
     });
   }
 
-  document.querySelectorAll('.portfolio-filter-btn, .ps-filter-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      requestAnimationFrame(() => {
-        const items = document.querySelectorAll('.portfolio-item, .ps-gallery-item');
-        triggerStaggerPop(Array.from(items));
+  // Wire every gallery grid containing figure[role="button"]
+  document.querySelectorAll('main section .grid').forEach((grid) => {
+    const allFigures = Array.from(grid.querySelectorAll('figure[role="button"]'));
+    if (allFigures.length === 0) return;
+
+    const section = grid.closest('section');
+    let isExpanded = false;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'vp-show-more-wrap';
+
+    const meta = document.createElement('span');
+    meta.className = 'vp-show-more-meta font-label';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'vp-show-more-btn font-body';
+    btn.setAttribute('aria-expanded', 'false');
+
+    wrap.appendChild(meta);
+    wrap.appendChild(btn);
+    grid.insertAdjacentElement('afterend', wrap);
+
+    function syncPreview(animateNewlyShown) {
+      const matching = [];
+      allFigures.forEach((fig) => {
+        if (fig.hasAttribute('hidden')) {
+          fig.removeAttribute('data-vp-collapsed');
+        } else {
+          matching.push(fig);
+        }
       });
+
+      if (matching.length <= MAX_PREVIEW_PHOTOS) {
+        matching.forEach((fig) => {
+          fig.removeAttribute('data-vp-collapsed');
+          fig.classList.add('is-visible');
+        });
+        wrap.hidden = true;
+        return;
+      }
+
+      wrap.hidden = false;
+      const newlyRevealed = [];
+
+      matching.forEach((fig, idx) => {
+        if (!isExpanded && idx >= MAX_PREVIEW_PHOTOS) {
+          fig.setAttribute('data-vp-collapsed', 'true');
+        } else {
+          const wasCollapsed = fig.hasAttribute('data-vp-collapsed');
+          fig.removeAttribute('data-vp-collapsed');
+          fig.classList.add('is-visible');
+          if (wasCollapsed) newlyRevealed.push(fig);
+        }
+      });
+
+      if (isExpanded) {
+        meta.textContent = `Showing ${matching.length} of ${matching.length} Photos`;
+        btn.innerHTML =
+          '<span>Show Less</span><span class="material-symbols-outlined vp-show-more-icon" aria-hidden="true">expand_less</span>';
+        btn.setAttribute('aria-expanded', 'true');
+        if (animateNewlyShown && newlyRevealed.length) {
+          triggerStaggerPop(newlyRevealed);
+        }
+      } else {
+        meta.textContent = `Previewing ${MAX_PREVIEW_PHOTOS} of ${matching.length} Photos`;
+        btn.innerHTML =
+          '<span>Show More — Full Gallery</span><span class="material-symbols-outlined vp-show-more-icon" aria-hidden="true">expand_more</span>';
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    btn.addEventListener('click', () => {
+      isExpanded = !isExpanded;
+      syncPreview(true);
+      if (!isExpanded && section) {
+        const rect = grid.getBoundingClientRect();
+        if (rect.top < 0) {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
     });
+
+    if (section) {
+      section.querySelectorAll('.portfolio-filter-btn, .ps-filter-btn').forEach((fBtn) => {
+        fBtn.addEventListener('click', () => {
+          isExpanded = false;
+          requestAnimationFrame(() => {
+            syncPreview(false);
+            triggerStaggerPop(allFigures);
+          });
+        });
+      });
+    }
+
+    syncPreview(false);
   });
 
   document.querySelectorAll('.price-tab-btn, .w-tab-btn').forEach((btn) => {

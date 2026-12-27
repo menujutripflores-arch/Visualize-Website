@@ -426,9 +426,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="button" role="tab" aria-selected="false" data-filter="graduation" class="portfolio-filter-btn rounded-full border border-light-outline bg-light-surface text-light-on-surface px-5 py-2 font-body text-label-lg transition-colors duration-state-change hover:border-accent">Graduation</button>
         </div>
 
-        <!-- Masonry-Balanced Grid -->
+        <!-- Masonry-Balanced Grid (6 curated photos per service category) -->
         <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
-          <figure data-category="wedding" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Wedding Akad photo">
+          <figure data-category="wedding" data-categories="all,wedding,wcc" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Wedding Akad photo">
             <div class="aspect-[3/4] overflow-hidden">
               <img src="images/02-javanese-akad.jpg" alt="Intimate Akad wedding portrait" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
             </div>
@@ -438,7 +438,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </figcaption>
           </figure>
 
-          <figure data-category="prewedding" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Pre-wedding forest photo">
+          <figure data-category="prewedding" data-categories="all,prewedding" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Pre-wedding forest photo">
             <div class="aspect-[3/4] overflow-hidden">
               <img src="images/03-pine-forest-prewedding.jpg" alt="Pre-wedding couple in misty pine forest" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
             </div>
@@ -448,7 +448,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </figcaption>
           </figure>
 
-          <figure data-category="wcc" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open WCC behind the scenes photo">
+          <figure data-category="wcc" data-categories="all,wcc,wedding" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open WCC behind the scenes photo">
             <div class="aspect-[3/4] overflow-hidden">
               <img src="images/04-bridal-morning-melati.jpg" alt="Behind-the-scenes bride portrait shot on phone" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
             </div>
@@ -458,9 +458,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </figcaption>
           </figure>
 
-          <figure data-category="maternity" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Maternity conservatory photo">
+          <figure data-category="maternity" data-categories="all,maternity,photoshoot" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Maternity conservatory photo">
             <div class="aspect-[4/3] overflow-hidden">
-              <img src="images/05-botanical-maternity.jpg" alt="Maternity portrait in botanical conservatory" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+              <img src="images/05-botanical-maternity.jpg" alt="Maternity portrait in botanical conservatory" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
             </div>
             <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
               <span class="font-title text-title-lg text-light-on-surface">Botanical Maternity</span>
@@ -468,9 +468,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </figcaption>
           </figure>
 
-          <figure data-category="graduation" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Graduation campus photo">
+          <figure data-category="graduation" data-categories="all,graduation" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Graduation campus photo">
             <div class="aspect-[4/3] overflow-hidden">
-              <img src="images/06-campus-wisuda-family.jpg" alt="University graduation family portrait" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+              <img src="images/06-campus-wisuda-family.jpg" alt="University graduation family portrait" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
             </div>
             <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
               <span class="font-title text-title-lg text-light-on-surface">Campus Wisuda</span>
@@ -478,13 +478,214 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </figcaption>
           </figure>
 
-          <figure data-category="photoshoot" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Engagement Lamaran photo">
-            <div class="aspect-square overflow-hidden">
-              <img src="images/07-lamaran-ring-exchange.jpg" alt="Intimate engagement ring exchange" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+          <figure data-category="photoshoot" data-categories="all,photoshoot,wedding,wcc" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Engagement Lamaran photo">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="images/07-lamaran-ring-exchange.jpg" alt="Intimate engagement ring exchange" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
             </div>
             <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
               <span class="font-title text-title-lg text-light-on-surface">Intimate Lamaran</span>
               <span class="font-label text-label-sm uppercase text-accent">Photoshoot</span>
+            </figcaption>
+          </figure>
+
+          <!-- Additional Service Gallery Items (6 per service tab) -->
+          <figure hidden data-category="wedding" data-categories="wedding,wcc" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Minang Songket Resepsi photo">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img src="images/09-minang-resepsi.jpg" alt="Evening Resepsi celebration in Minang Songket" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Minang Songket Resepsi</span>
+              <span class="font-label text-label-sm uppercase text-accent">Wedding</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="wedding" data-categories="wedding" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Joglo Pendopo Wedding photo">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="images/08-wedding-pendopo-banner.jpg" alt="Outdoor Nusantara Joglo Pendopo wedding ceremony" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Joglo Pendopo Vows</span>
+              <span class="font-label text-label-sm uppercase text-accent">Wedding</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="wedding" data-categories="wedding,wcc" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Anggrek Bulan bouquet and wedding bands photo">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="images/10-anggrek-wedding-rings.jpg" alt="Anggrek Bulan orchid bouquet and gold wedding rings" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Anggrek &amp; Rings</span>
+              <span class="font-label text-label-sm uppercase text-accent">Details</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="prewedding" data-categories="prewedding,wcc" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Twilight Banyan Garden walk photo">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="images/01-twilight-garden-wedding.jpg" alt="Indonesian couple walking beneath banyan trees at twilight" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Twilight Banyan Walk</span>
+              <span class="font-label text-label-sm uppercase text-accent">Garden</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="prewedding" data-categories="prewedding" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Misty Bali Coastline Pre-wedding photo">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="images/11-bali-coastline-prewedding.jpg" alt="Misty Bali black-sand coastline pre-wedding" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Misty Bali Coast</span>
+              <span class="font-label text-label-sm uppercase text-accent">Pre-wedding</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="prewedding" data-categories="prewedding" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Tenun Ikat Meadow Pre-wedding photo">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img src="images/12-tenun-meadow-prewedding.jpg" alt="Indonesian couple in Tenun Ikat shawl on misty highland meadow" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Tenun Highland</span>
+              <span class="font-label text-label-sm uppercase text-accent">Pre-wedding</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="prewedding" data-categories="prewedding" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Heritage Window Kebaya Pre-wedding photo">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img src="images/13-heritage-window-prewedding.jpg" alt="Indoor heritage wooden window portrait in Sundanese Kebaya Kutubaru" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Heritage Kebaya</span>
+              <span class="font-label text-label-sm uppercase text-accent">Pre-wedding</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="prewedding" data-categories="prewedding" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Flores Dusk Overlook Pre-wedding photo">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="images/14-flores-cliff-prewedding.jpg" alt="Labuan Bajo Flores dusk coastal hills pre-wedding" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Flores Dusk Hills</span>
+              <span class="font-label text-label-sm uppercase text-accent">Pre-wedding</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="photoshoot" data-categories="photoshoot" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Lamaran Kebaya Session photo">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="images/16-lamaran-kebaya-couple.jpg" alt="Indonesian engagement Lamaran couple in kebaya and batik" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Lamaran Kebaya</span>
+              <span class="font-label text-label-sm uppercase text-accent">Photoshoot</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="photoshoot" data-categories="photoshoot,maternity" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Sunday Botanical Garden photo">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img src="images/17-botanical-garden-portrait.jpg" alt="Indonesian couple portrait in sunlit botanical garden" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Sunday Botanical</span>
+              <span class="font-label text-label-sm uppercase text-accent">Photoshoot</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="photoshoot" data-categories="photoshoot" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Golden Milestone Celebration photo">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img src="images/18-milestone-celebration.jpg" alt="Joyful candid milestone celebration portrait" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Golden Milestone</span>
+              <span class="font-label text-label-sm uppercase text-accent">Photoshoot</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="photoshoot" data-categories="photoshoot,maternity" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Morning Pine Light portrait">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="images/15b-morning-light-portrait.jpg" alt="Morning forest light couple portrait" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Morning Light</span>
+              <span class="font-label text-label-sm uppercase text-accent">Photoshoot</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="maternity" data-categories="maternity" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Greenhouse Maternity Embrace photo">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img src="images/25-maternity-couple-close.jpg" alt="Close portrait of expecting Indonesian parents in glasshouse" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Greenhouse Embrace</span>
+              <span class="font-label text-label-sm uppercase text-accent">Maternity</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="maternity" data-categories="maternity" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Gentle Maternity Detail photo">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="images/26-maternity-cradle-detail.jpg" alt="Expecting parents gently holding baby bump" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Gentle Waiting</span>
+              <span class="font-label text-label-sm uppercase text-accent">Maternity</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="maternity" data-categories="maternity" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Conservatory Glasshouse Portrait">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="images/15-conservatory-banner.jpg" alt="Tropical glasshouse conservatory portrait" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Conservatory Glow</span>
+              <span class="font-label text-label-sm uppercase text-accent">Maternity</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="graduation" data-categories="graduation" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Personal Campus Wisuda Portrait">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="images/20-wisuda-personal-portrait.jpg" alt="Indonesian university graduate solo portrait on campus" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Campus Portrait</span>
+              <span class="font-label text-label-sm uppercase text-accent">Graduation</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="graduation" data-categories="graduation" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Wisuda Bouquet Celebration photo">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="images/21-wisuda-bouquet-celebration.jpg" alt="Graduation flower bouquet and kebaya detail" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Wisuda Bouquet</span>
+              <span class="font-label text-label-sm uppercase text-accent">Graduation</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="graduation" data-categories="graduation" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Father and Graduate Portrait">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="images/22-wisuda-father-batik.jpg" alt="Proud Indonesian father in batik tulis with graduate" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Father’s Pride</span>
+              <span class="font-label text-label-sm uppercase text-accent">Graduation</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="graduation" data-categories="graduation" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Mother and Graduate Portrait">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="images/23-wisuda-mother-kebaya.jpg" alt="Smiling Indonesian mother in kebaya hijab with graduate" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Mother’s Blessing</span>
+              <span class="font-label text-label-sm uppercase text-accent">Graduation</span>
+            </figcaption>
+          </figure>
+
+          <figure hidden data-category="graduation" data-categories="graduation" class="portfolio-item group relative overflow-hidden rounded bg-light-surface border border-light-outline cursor-pointer" tabindex="0" role="button" aria-label="Open Shaded Campus Pendopo Walk photo">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="images/24-wisuda-campus-pendopo.jpg" alt="Tree-lined Indonesian university campus pendopo walk" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" loading="lazy">
+            </div>
+            <figcaption class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-lg text-light-on-surface">Campus Pendopo</span>
+              <span class="font-label text-label-sm uppercase text-accent">Graduation</span>
             </figcaption>
           </figure>
         </div>
@@ -1262,8 +1463,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         btn.className = 'portfolio-filter-btn rounded-full bg-primary text-on-primary px-5 py-2 font-body text-label-lg transition-colors duration-state-change';
 
         portfolioItems.forEach((item) => {
-          const cat = item.getAttribute('data-category');
-          if (filter === 'all' || cat === filter) {
+          const cats = (item.getAttribute('data-categories') || item.getAttribute('data-category') || '')
+            .split(',')
+            .map((s) => s.trim());
+          if (cats.includes(filter)) {
             item.removeAttribute('hidden');
           } else {
             item.setAttribute('hidden', '');
