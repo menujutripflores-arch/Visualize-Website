@@ -133,29 +133,52 @@ header.vp-floating-header {
   opacity: 0;
 }
 
-/* Cute Floating Shutter-Spirit Companion Perched on Active Pill */
+/* Romantic Interlocking Wedding Rings & Beating Heart Companion */
 #vp-nav-mascot {
   position: absolute;
-  top: -17px;
+  top: -19px;
   left: 0;
-  width: 24px;
-  height: 22px;
+  width: 32px;
+  height: 26px;
   z-index: 4;
   pointer-events: none;
   opacity: 0;
   transition: transform 0.52s var(--vp-spring), opacity 0.3s ease;
-  filter: drop-shadow(0 3px 6px rgba(13, 19, 14, 0.35));
+  filter: drop-shadow(0 3px 6px rgba(13, 19, 14, 0.28));
 }
 
 #vp-nav-mascot svg {
   width: 100%;
   height: 100%;
-  animation: vpMascotBob 2.6s ease-in-out infinite;
+  overflow: visible;
+  animation: vpMascotBob 2.8s ease-in-out infinite;
+}
+
+#vp-nav-mascot .vp-romantic-heart {
+  transform-origin: 16px 8px;
+  animation: vpHeartPulse 1.8s ease-in-out infinite;
+}
+
+#vp-nav-mascot .vp-romantic-sparkle {
+  transform-origin: center;
+  animation: vpSparkleTwinkle 2.2s ease-in-out infinite;
 }
 
 @keyframes vpMascotBob {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-3px) rotate(2deg); }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes vpHeartPulse {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.16); }
+  55% { transform: scale(0.98); }
+  75% { transform: scale(1.1); }
+}
+
+@keyframes vpSparkleTwinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
 }
 
 /* 4. Hero Staggered Entrance & Botanical Side Vignette Framing */

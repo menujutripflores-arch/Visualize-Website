@@ -64,18 +64,39 @@
     navPill.setAttribute('aria-hidden', 'true');
     navList.appendChild(navPill);
 
-    // Minimalist smiling Shutter-Spirit mascot perched above active nav pill
+    // Romantic interlocking wedding rings & beating rose heart companion
     navMascot = document.createElement('div');
     navMascot.id = 'vp-nav-mascot';
     navMascot.setAttribute('aria-hidden', 'true');
     navMascot.innerHTML = `
-      <svg viewBox="0 0 36 34" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M7 17C7 10.3726 11.9249 5 18 5C24.0751 5 29 10.3726 29 17V28.2C29 29.3 27.7 29.9 26.8 29.2L24.5 27.3C23.8 26.7 22.8 26.7 22.1 27.3L19.3 29.5C18.5 30.1 17.5 30.1 16.7 29.5L13.9 27.3C13.2 26.7 12.2 26.7 11.5 27.3L9.2 29.2C8.3 29.9 7 29.3 7 28.2V17Z" fill="#FFFFFF" stroke="#2A3B28" stroke-width="2"/>
-        <circle cx="14.2" cy="15.2" r="1.7" fill="#1F2420"/>
-        <circle cx="21.8" cy="15.2" r="1.7" fill="#1F2420"/>
-        <path d="M15.4 19.2C16.3 20.3 19.7 20.3 20.6 19.2" stroke="#1F2420" stroke-width="1.7" stroke-linecap="round"/>
-        <circle cx="11.8" cy="17.6" r="1.3" fill="#C2B883" fill-opacity="0.75"/>
-        <circle cx="24.2" cy="17.6" r="1.3" fill="#C2B883" fill-opacity="0.75"/>
+      <svg viewBox="0 0 32 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="vpGoldRing" x1="6" y1="12" x2="26" y2="24" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F6E2A8"/>
+            <stop offset="50%" stop-color="#D4AF63"/>
+            <stop offset="100%" stop-color="#9C7A38"/>
+          </linearGradient>
+          <linearGradient id="vpRoseHeart" x1="11" y1="2" x2="21" y2="13" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F06A78"/>
+            <stop offset="100%" stop-color="#C83E4D"/>
+          </linearGradient>
+        </defs>
+        <!-- Left & Right Interlocking Golden Wedding Rings -->
+        <circle cx="12.6" cy="18.2" r="5.2" stroke="#FFFFFF" stroke-width="3.2" stroke-opacity="0.85"/>
+        <circle cx="19.4" cy="18.2" r="5.2" stroke="#FFFFFF" stroke-width="3.2" stroke-opacity="0.85"/>
+        <circle cx="12.6" cy="18.2" r="5.2" stroke="url(#vpGoldRing)" stroke-width="2.1"/>
+        <circle cx="19.4" cy="18.2" r="5.2" stroke="url(#vpGoldRing)" stroke-width="2.1"/>
+        <!-- Interlock overlap arc -->
+        <path d="M15.8 14.1 A 5.2 5.2 0 0 1 17.8 18.2" stroke="url(#vpGoldRing)" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Tiny Diamond Solitaire on Right Ring -->
+        <path d="M21.8 12.2 L23.1 13.5 L21.8 14.8 L20.5 13.5 Z" fill="#FFFFFF" stroke="#B69148" stroke-width="0.8"/>
+        <!-- Floating Romantic Beating Heart -->
+        <g class="vp-romantic-heart">
+          <path d="M16 12.8C16 12.8 9.8 8.9 9.8 5.2C9.8 3.3 11.3 1.9 13.1 1.9C14.3 1.9 15.4 2.6 16 3.6C16.6 2.6 17.7 1.9 18.9 1.9C20.7 1.9 22.2 3.3 22.2 5.2C22.2 8.9 16 12.8 16 12.8Z" fill="url(#vpRoseHeart)" stroke="#FFFFFF" stroke-width="1.3" stroke-linejoin="round"/>
+        </g>
+        <!-- Tiny Golden Sparkles -->
+        <path class="vp-romantic-sparkle" d="M5.5 6.5 L6.2 8 L7.7 8.7 L6.2 9.4 L5.5 10.9 L4.8 9.4 L3.3 8.7 L4.8 8 Z" fill="#D4AF63"/>
+        <path class="vp-romantic-sparkle" d="M26.5 5.5 L27.1 6.8 L28.4 7.4 L27.1 8 L26.5 9.3 L25.9 8 L24.6 7.4 L25.9 6.8 Z" fill="#D4AF63"/>
       </svg>
     `;
     navList.appendChild(navMascot);
@@ -94,7 +115,7 @@
       navPill.style.opacity = '1';
 
       if (navMascot) {
-        const mascotX = x + linkRect.width / 2 - 12;
+        const mascotX = x + linkRect.width / 2 - 16;
         const deg = typeof tiltDeg === 'number' ? tiltDeg : 0;
         navMascot.style.transform = `translateX(${mascotX}px) rotate(${deg}deg)`;
         navMascot.style.opacity = '1';
@@ -119,7 +140,7 @@
           if (navMascot && link.matches(':hover')) {
             const trackRect = navList.getBoundingClientRect();
             const r = link.getBoundingClientRect();
-            navMascot.style.transform = `translateX(${r.left - trackRect.left + r.width / 2 - 12}px) rotate(0deg)`;
+            navMascot.style.transform = `translateX(${r.left - trackRect.left + r.width / 2 - 16}px) rotate(0deg)`;
           }
         }, 260);
       });
