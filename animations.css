@@ -366,52 +366,68 @@ header.on-light-section .vp-dd-all:hover {
   opacity: 0;
 }
 
-/* Romantic Interlocking Wedding Rings & Beating Heart Companion */
+/* Minimalist Analog Rangefinder Camera + Heart Shutter Flash Companion */
 #vp-nav-mascot {
   position: absolute;
-  top: -19px;
+  top: -17px;
   left: 0;
-  width: 32px;
-  height: 26px;
+  width: 28px;
+  height: 22px;
   z-index: 4;
   pointer-events: none;
   opacity: 0;
-  transition: transform 0.52s var(--vp-spring), opacity 0.3s ease;
-  filter: drop-shadow(0 3px 6px rgba(13, 19, 14, 0.28));
+  transition: transform 0.5s var(--vp-spring), opacity 0.3s ease;
+  filter: drop-shadow(0 2px 5px rgba(13, 19, 14, 0.24));
 }
 
 #vp-nav-mascot svg {
   width: 100%;
   height: 100%;
   overflow: visible;
-  animation: vpMascotBob 2.8s ease-in-out infinite;
+  animation: vpCameraFloat 3s ease-in-out infinite;
 }
 
-#vp-nav-mascot .vp-romantic-heart {
-  transform-origin: 16px 8px;
-  animation: vpHeartPulse 1.8s ease-in-out infinite;
+#vp-nav-mascot .vp-lens-heart {
+  transform-origin: 13.5px 13.3px;
+  animation: vpLensBreath 2.6s ease-in-out infinite;
 }
 
-#vp-nav-mascot .vp-romantic-sparkle {
-  transform-origin: center;
-  animation: vpSparkleTwinkle 2.2s ease-in-out infinite;
+#vp-nav-mascot .vp-shutter-flash {
+  opacity: 0;
+  transform-origin: 22px 4px;
 }
 
-@keyframes vpMascotBob {
+#vp-nav-mascot.is-snapping .vp-shutter-flash {
+  animation: vpShutterSnap 0.52s ease-out forwards;
+}
+
+#vp-nav-mascot.is-snapping .vp-shutter-btn {
+  transform: translateY(0.9px);
+}
+
+@keyframes vpCameraFloat {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-2.5px); }
+  50% { transform: translateY(-2px); }
 }
 
-@keyframes vpHeartPulse {
+@keyframes vpLensBreath {
   0%, 100% { transform: scale(1); }
-  30% { transform: scale(1.16); }
-  55% { transform: scale(0.98); }
-  75% { transform: scale(1.1); }
+  50% { transform: scale(1.12); }
 }
 
-@keyframes vpSparkleTwinkle {
-  0%, 100% { opacity: 0.45; transform: scale(0.85); }
-  50% { opacity: 1; transform: scale(1.15); }
+@keyframes vpShutterSnap {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) translateY(3px);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.18) translateY(-1px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9) translateY(-5px);
+  }
 }
 
 /* 4. Hero Staggered Entrance & Botanical Side Vignette Framing */

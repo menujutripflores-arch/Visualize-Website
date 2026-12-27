@@ -64,44 +64,50 @@
     navPill.setAttribute('aria-hidden', 'true');
     navList.appendChild(navPill);
 
-    // Romantic interlocking wedding rings & beating rose heart companion
+    // Minimalist vintage rangefinder analog camera + subtle heart lens & shutter flash
     navMascot = document.createElement('div');
     navMascot.id = 'vp-nav-mascot';
     navMascot.setAttribute('aria-hidden', 'true');
     navMascot.innerHTML = `
-      <svg viewBox="0 0 32 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="vpGoldRing" x1="6" y1="12" x2="26" y2="24" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#F6E2A8"/>
-            <stop offset="50%" stop-color="#D4AF63"/>
-            <stop offset="100%" stop-color="#9C7A38"/>
-          </linearGradient>
-          <linearGradient id="vpRoseHeart" x1="11" y1="2" x2="21" y2="13" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#F06A78"/>
-            <stop offset="100%" stop-color="#C83E4D"/>
-          </linearGradient>
-        </defs>
-        <!-- Left & Right Interlocking Golden Wedding Rings -->
-        <circle cx="12.6" cy="18.2" r="5.2" stroke="#FFFFFF" stroke-width="3.2" stroke-opacity="0.85"/>
-        <circle cx="19.4" cy="18.2" r="5.2" stroke="#FFFFFF" stroke-width="3.2" stroke-opacity="0.85"/>
-        <circle cx="12.6" cy="18.2" r="5.2" stroke="url(#vpGoldRing)" stroke-width="2.1"/>
-        <circle cx="19.4" cy="18.2" r="5.2" stroke="url(#vpGoldRing)" stroke-width="2.1"/>
-        <!-- Interlock overlap arc -->
-        <path d="M15.8 14.1 A 5.2 5.2 0 0 1 17.8 18.2" stroke="url(#vpGoldRing)" stroke-width="2.2" stroke-linecap="round"/>
-        <!-- Tiny Diamond Solitaire on Right Ring -->
-        <path d="M21.8 12.2 L23.1 13.5 L21.8 14.8 L20.5 13.5 Z" fill="#FFFFFF" stroke="#B69148" stroke-width="0.8"/>
-        <!-- Floating Romantic Beating Heart -->
-        <g class="vp-romantic-heart">
-          <path d="M16 12.8C16 12.8 9.8 8.9 9.8 5.2C9.8 3.3 11.3 1.9 13.1 1.9C14.3 1.9 15.4 2.6 16 3.6C16.6 2.6 17.7 1.9 18.9 1.9C20.7 1.9 22.2 3.3 22.2 5.2C22.2 8.9 16 12.8 16 12.8Z" fill="url(#vpRoseHeart)" stroke="#FFFFFF" stroke-width="1.3" stroke-linejoin="round"/>
+      <svg viewBox="0 0 28 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Top Shutter Button & Hotshoe -->
+        <rect class="vp-shutter-btn" x="6.2" y="4.1" width="3.6" height="2" rx="0.8" fill="#C2B883" stroke="#2A3B28" stroke-width="1.1"/>
+        <path d="M11.2 6L12.3 4.2H16.7L17.8 6H11.2Z" fill="#7A734E" stroke="#2A3B28" stroke-width="1.2" stroke-linejoin="round"/>
+        <!-- Camera Rangefinder Body -->
+        <rect x="3.5" y="6" width="21" height="13.5" rx="3" fill="#FAF9F5" stroke="#2A3B28" stroke-width="1.5"/>
+        <!-- Olive-Brass Top Rangefinder Strip -->
+        <path d="M3.5 9C3.5 7.34315 4.84315 6 6.5 6H21.5C23.1569 6 24.5 7.34315 24.5 9V9.6H3.5V9Z" fill="#E8E4D5"/>
+        <line x1="4.2" y1="9.6" x2="23.8" y2="9.6" stroke="#2A3B28" stroke-width="1.1" stroke-opacity="0.35"/>
+        <!-- Viewfinder Window -->
+        <rect x="19.2" y="7.1" width="3" height="1.6" rx="0.5" fill="#2A3B28"/>
+        <!-- Prime Lens Outer & Inner Ring -->
+        <circle cx="13.5" cy="13.4" r="4.5" fill="#2A3B28"/>
+        <circle cx="13.5" cy="13.4" r="3.4" fill="#171D18" stroke="#C2B883" stroke-width="1"/>
+        <!-- Subtle Romantic Heart Aperture Inside Lens -->
+        <path class="vp-lens-heart" d="M13.5 15.2C13.5 15.2 11.2 13.7 11.2 12.3C11.2 11.6 11.8 11.1 12.4 11.1C12.9 11.1 13.3 11.4 13.5 11.8C13.7 11.4 14.1 11.1 14.6 11.1C15.2 11.1 15.8 11.6 15.8 12.3C15.8 13.7 13.5 15.2 13.5 15.2Z" fill="#D97B7B"/>
+        <!-- Lens Glass Glint -->
+        <circle cx="12" cy="11.8" r="0.65" fill="#FFFFFF" fill-opacity="0.85"/>
+        <!-- Shutter Flash Sparkle + Tiny Heart Burst on Tab Move -->
+        <g class="vp-shutter-flash">
+          <path d="M22.5 0.6L23.1 2.2L24.7 2.8L23.1 3.4L22.5 5L21.9 3.4L20.3 2.8L21.9 2.2Z" fill="#D4AF63" stroke="#FFFFFF" stroke-width="0.5"/>
+          <path d="M18.6 3.9C18.6 3.9 17.2 3 17.2 2.1C17.2 1.6 17.6 1.3 18 1.3C18.3 1.3 18.5 1.5 18.6 1.7C18.7 1.5 18.9 1.3 19.2 1.3C19.6 1.3 20 1.6 20 2.1C20 3 18.6 3.9 18.6 3.9Z" fill="#D97B7B"/>
         </g>
-        <!-- Tiny Golden Sparkles -->
-        <path class="vp-romantic-sparkle" d="M5.5 6.5 L6.2 8 L7.7 8.7 L6.2 9.4 L5.5 10.9 L4.8 9.4 L3.3 8.7 L4.8 8 Z" fill="#D4AF63"/>
-        <path class="vp-romantic-sparkle" d="M26.5 5.5 L27.1 6.8 L28.4 7.4 L27.1 8 L26.5 9.3 L25.9 8 L24.6 7.4 L25.9 6.8 Z" fill="#D4AF63"/>
       </svg>
     `;
     navList.appendChild(navMascot);
 
     const navLinks = Array.from(navList.querySelectorAll('li > a'));
+    let lastSnappedLink = null;
+
+    function triggerShutterSnap(linkEl) {
+      if (!navMascot || linkEl === lastSnappedLink) return;
+      const shouldFlash = lastSnappedLink !== null;
+      lastSnappedLink = linkEl;
+      if (!shouldFlash || prefersReduced) return;
+      navMascot.classList.remove('is-snapping');
+      void navMascot.offsetWidth;
+      navMascot.classList.add('is-snapping');
+    }
 
     function movePillTo(linkEl, tiltDeg) {
       if (!linkEl || !navPill || !navList) return;
@@ -115,10 +121,11 @@
       navPill.style.opacity = '1';
 
       if (navMascot) {
-        const mascotX = x + linkRect.width / 2 - 16;
+        const mascotX = x + linkRect.width / 2 - 14;
         const deg = typeof tiltDeg === 'number' ? tiltDeg : 0;
         navMascot.style.transform = `translateX(${mascotX}px) rotate(${deg}deg)`;
         navMascot.style.opacity = '1';
+        triggerShutterSnap(linkEl);
       }
 
       navLinks.forEach((a) => a.classList.toggle('is-nav-active', a === linkEl));
@@ -133,14 +140,14 @@
     navLinks.forEach((link) => {
       link.addEventListener('mouseenter', () => {
         const rect = link.getBoundingClientRect();
-        const lean = rect.left > lastX ? 7 : rect.left < lastX ? -7 : 0;
+        const lean = rect.left > lastX ? 5 : rect.left < lastX ? -5 : 0;
         lastX = rect.left;
         movePillTo(link, lean);
         setTimeout(() => {
           if (navMascot && link.matches(':hover')) {
             const trackRect = navList.getBoundingClientRect();
             const r = link.getBoundingClientRect();
-            navMascot.style.transform = `translateX(${r.left - trackRect.left + r.width / 2 - 16}px) rotate(0deg)`;
+            navMascot.style.transform = `translateX(${r.left - trackRect.left + r.width / 2 - 14}px) rotate(0deg)`;
           }
         }, 260);
       });
